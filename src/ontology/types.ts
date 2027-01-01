@@ -7,6 +7,7 @@ export const NodeSchema = z.object({
   type: z.enum([
     "HSCode", "ECCN", "Country", "Part", "Product", "Company", "Order",
     "TariffMeasure", "ControlMeasure", "ListedParty", "RegulationChange",
+    "ControlReason", "ScreeningList", "LegalDocument", "CfrPart",
   ]),
   name: z.string(),
   props: z.record(z.string(), z.unknown()),

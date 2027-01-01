@@ -15,3 +15,6 @@
 | 추가 패키지: `pg`, `yaml` | 명세에 드라이버와 YAML 파서가 빠져 있었음 |
 | 실무자 인터뷰 전 규칙은 모두 DEV_ASSUMPTION | 인터뷰를 하지 않았으므로 PRACTITIONER_INTERVIEW를 쓰지 않음 |
 | TypeScript 5.9 | 7.1은 Next와 ESLint가 쓰는 JS API를 제공하지 않음 |
+| 공개 데이터를 별도 층(`reference`)으로 저장 | 실제 데이터 9만 관계가 가상 주문의 영향 계산을 바꾸지 않게. 엔진은 `core`만 읽음 |
+| 참조 층을 `fixtures/public_graph.json.gz`(3MB)로 커밋 | DB 없는 데모와 CI에서도 같은 데이터를 펼쳐 보기 위해 |
+| 이웃 관계는 한 번에 유형별 40개까지만 전송 | 한 나라에 등재 대상이 수천 건이라 화면과 전송량을 지키기 위해. 전체 수는 함께 표시 |

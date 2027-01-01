@@ -1,7 +1,8 @@
-/** fetch -> normalize -> fixtures/staged. Usage: pnpm ingest [hts|csl|reg|fr] (default: all, in parallel). */
+/** fetch -> normalize -> fixtures/staged. Usage: pnpm ingest [reg|hts|csl|ear|frdocs|fr] (default: all, in parallel). */
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { download, htmlToText, sha256 } from "../src/ingest/http.ts";
+import { parseCcl, parseChart, parseCsl, parseFr, parseHts } from "../src/ingest/public.ts";
 import { parseCsv } from "../src/ontology/csv.ts";
 import type { Source } from "../src/ontology/types.ts";
 
@@ -79,30 +80,51 @@ function countryGroups(xml: string) {
 }
 
 async function hts(): Promise<Source[]> {
-  const chapters = [["7401", "7419", "74"], ["8401", "8487", "84"], ["8501", "8549", "85"]] as const;
-  const all = (await Promise.all(chapters.map(async ([a, b, c]) => {
-    const { bytes, hash } = await download(`https://hts.usitc.gov/reststop/exportList?from=${a}&to=${b}&format=JSON&styles=false`, raw("hts", `ch${c}.json`));
-    const rows = JSON.parse(bytes.toString()) as { htsno: string; description: string; general: string; indent: string }[];
-    return { hash, rows: rows.filter((r) => r.htsno).map((r) => ({ code: r.htsno, description: htmlToText(r.description), general: r.general ?? "", indent: Number(r.indent) })) };
-  }))).flat();
+  const all = await Promise.all([["0101", "4999", "a"], ["5001", "9999", "b"]].map(async ([a, b, n]) => {
+    const { bytes, hash } = await download(`https://hts.usitc.gov/reststop/exportList?from=${a}&to=${b}&format=JSON&styles=false`, raw("hts", `part_${n}.json`));
+    return { hash, rows: parseHts(JSON.parse(bytes.toString())) };
+  }));
   const rows = all.flatMap((a) => a.rows);
+  if (rows.length < 25_000) throw new Error(`HTS has only ${rows.length} coded rows`);
   writeFileSync("data/staged/hts.json", JSON.stringify(rows));
-  const used = new Set(parseCsv((await import("node:fs")).readFileSync("seed/plm/items.csv", "utf8")).map((i) => i.hts10!).filter(Boolean));
-  const subset = rows.filter((r) => [...used].some((u) => u === r.code || u.startsWith(r.code + ".")));
+  const used = new Set(parseCsv(readFileSync("seed/plm/items.csv", "utf8")).map((i) => i.hts10!).filter(Boolean));
+  const subset = rows.filter((r) => [...used].some((u) => u === r.code || u.startsWith(r.code + "."))).map(({ code, description, general, indent }) => ({ code, description, general, indent }));
   const missing = [...used].filter((u) => !rows.some((r) => r.code === u));
   if (missing.length) throw new Error(`Seed HTS codes missing from the official schedule: ${missing.join(", ")}`);
   writeFileSync("fixtures/staged/hts_subset.json", JSON.stringify(subset, null, 1) + "\n");
-  report.push(`- hts: ${rows.length} rows in chapters 74/84/85, all ${used.size} seed codes found`);
-  return [{ id: "src_hts", title: "Harmonized Tariff Schedule of the United States, chapters 74, 84, 85", url: "https://hts.usitc.gov/", tier: 1, kind: "DATASET", note: "", retrievedAt: day, contentHash: sha256(all.map((a) => a.hash).join()), file: null }];
+  report.push(`- hts: ${rows.length} coded rows in all chapters, all ${used.size} seed codes found`);
+  return [{ id: "src_hts", title: "Harmonized Tariff Schedule of the United States", url: "https://hts.usitc.gov/", tier: 1, kind: "DATASET", note: "", retrievedAt: day, contentHash: sha256(all.map((a) => a.hash).join()), file: null }];
 }
 
 async function csl(): Promise<Source[]> {
   const { bytes, hash } = await download("https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.csv", raw("csl", "consolidated.csv"));
-  const rows = parseCsv(bytes.toString()).map((r) => ({ id: r._id!, list: r.source!, name: r.name!, aliases: r.alt_names!.split(";").map((s) => s.trim()).filter(Boolean), address: r.addresses!, listedAt: r.start_date!, url: r.source_list_url! }));
+  const rows = parseCsl(parseCsv(bytes.toString()));
   if (rows.length < 10_000) throw new Error(`CSL has only ${rows.length} rows`);
   writeFileSync("data/staged/csl.json", JSON.stringify(rows));
   report.push(`- csl: ${rows.length} listed parties`);
   return [{ id: "src_csl", title: "Consolidated Screening List (ITA)", url: "https://www.trade.gov/consolidated-screening-list", tier: 1, kind: "DATASET", note: "일치 시 공식 목록·연방관보로 재확인 필요.", retrievedAt: day, contentHash: hash, file: null }];
+}
+
+/** Commerce Control List and Commerce Country Chart. */
+async function ear(): Promise<Source[]> {
+  const [ccl, chart] = await Promise.all([download(`${ECFR}?part=774`, raw("ccl", "part774.xml")), download(`${ECFR}?part=738`, raw("chart", "part738.xml"))]);
+  const entries = parseCcl(ccl.bytes.toString()), rows = parseChart(chart.bytes.toString());
+  writeFileSync("data/staged/ccl.json", JSON.stringify(entries)); writeFileSync("data/staged/chart.json", JSON.stringify(rows));
+  report.push(`- ear: ${entries.length} ECCNs, ${rows.length} countries in the Country Chart`);
+  const s = { tier: 1, kind: "REGULATION_TEXT", retrievedAt: day, file: null } as const;
+  return [{ ...s, id: "src_ccl", title: "EAR Supplement No. 1 to Part 774: Commerce Control List (eCFR 2026-12-30)", url: "https://www.ecfr.gov/current/title-15/part-774", contentHash: ccl.hash, note: "" },
+    { ...s, id: "src_chart", title: "EAR Supplement No. 1 to Part 738: Commerce Country Chart (eCFR 2026-12-30)", url: "https://www.ecfr.gov/current/title-15/part-738", contentHash: chart.hash, note: "X는 그 통제 사유로 허가가 필요하다는 표시. 허가 예외와 다른 통제는 따로 확인해야 함." }];
+}
+
+/** Published documents: every BIS rule in the API, and presidential documents that adjust imports. */
+async function frdocs(): Promise<Source[]> {
+  const fields = ["document_number", "title", "citation", "volume", "start_page", "end_page", "publication_date", "effective_on", "type", "html_url", "cfr_references"].map((f) => `&fields[]=${f}`).join("");
+  const get = async (name: string, cond: string) => { const { bytes, hash } = await download(`https://www.federalregister.gov/api/v1/documents.json?per_page=1000${cond}${fields}`, raw("frdocs", `${name}.json`)); const j = JSON.parse(bytes.toString()) as { count: number; results: Record<string, unknown>[] }; if (j.count > j.results.length) throw new Error(`${name}: ${j.count} documents need paging`); return { docs: parseFr(j), hash }; };
+  const [bis, pres] = await Promise.all([get("bis", "&conditions[agencies][]=industry-and-security-bureau&conditions[type][]=RULE"), get("imports", `&conditions[type][]=PRESDOCU&conditions[term]=${encodeURIComponent('"Adjusting Imports"')}`)]);
+  const docs = [...bis.docs, ...pres.docs.filter((d) => /\badjust/i.test(d.title) && /\bimports?\b/i.test(d.title))];
+  writeFileSync("data/staged/fr_docs.json", JSON.stringify(docs));
+  report.push(`- frdocs: ${bis.docs.length} BIS rules, ${docs.length - bis.docs.length} presidential documents adjusting imports`);
+  return [{ id: "src_fr_docs", title: "Federal Register: BIS rules and presidential import adjustments", url: "https://www.federalregister.gov/developers/documentation/api/v1", tier: 1, kind: "DATASET", note: "", retrievedAt: day, contentHash: sha256(bis.hash + pres.hash), file: null }];
 }
 
 /** fr_watcher: lists candidate changes only. A person decides which become a RegulationChange. */
@@ -119,10 +141,9 @@ async function fr(): Promise<Source[]> {
   return [{ id: "src_fr", title: "Federal Register API", url: "https://www.federalregister.gov/developers/documentation/api/v1", tier: 1, kind: "DATASET", note: "", retrievedAt: day, contentHash: sha256(h), file: "fixtures/staged/fr_candidates.json" }];
 }
 
-const jobs = { reg, hts, csl, fr };
+const jobs = { reg, hts, csl, ear, frdocs, fr };
 const pick = process.argv.slice(2).filter((a): a is keyof typeof jobs => a in jobs);
 const results = await Promise.all((pick.length ? pick : (Object.keys(jobs) as (keyof typeof jobs)[])).map((k) => jobs[k]()));
-const { existsSync, readFileSync } = await import("node:fs");
 const prev: Source[] = existsSync("fixtures/staged/sources.json") ? JSON.parse(readFileSync("fixtures/staged/sources.json", "utf8")) : [];
 const merged = new Map(prev.map((s) => [s.id, s])); for (const s of results.flat()) merged.set(s.id, s);
 writeFileSync("fixtures/staged/sources.json", JSON.stringify([...merged.values()].sort((a, b) => a.id.localeCompare(b.id)), null, 1) + "\n");

@@ -30,10 +30,40 @@ test("the whole queue can be reviewed with the keyboard", async ({ page }) => {
 });
 test("every page fits 1280px, shows the disclaimer and has no console errors", async ({ page }) => {
   const errors: string[] = []; page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); }); page.on("pageerror", (e) => errors.push(e.message));
-  for (const p of ["/changes", "/changes/chg_copper_articles_2026_04/graph", "/changes/chg_listing_sim/graph", "/changes/chg_ecma_watch/report", "/review", "/eval", "/systems", "/styleguide"]) {
+  for (const p of ["/changes", "/changes/chg_copper_articles_2026_04/graph", "/changes/chg_listing_sim/graph", "/changes/chg_ecma_watch/report", "/review", "/eval", "/systems", "/ontology", "/styleguide"]) {
     await page.goto(p); await expect(page.getByText("SIMULATED 데이터")).toBeVisible(); await expect(page.locator("footer")).toContainText("자문이 아니에요");
     expect(await page.evaluate(() => document.documentElement.scrollWidth), p).toBeLessThanOrEqual(1280);
     expect((await page.content()).match(/palantir|foundry|gotham/i), p).toBeNull();
   }
   expect(errors).toEqual([]);
+});
+test("the ontology tree expands, re-roots and shows the type map", async ({ page }) => {
+  await page.goto("/ontology");
+  await expect(page.locator(".tnode", { hasText: "Qinghe Xingtu" })).toBeVisible();
+  // Cards stay inside the canvas once the view has settled.
+  await expect.poll(async () => { const c = (await page.locator(".canvas").boundingBox())!, r = (await page.locator(".tnode.root").boundingBox())!; return r.x - c.x; }).toBeGreaterThan(10);
+  const before = await page.locator(".tnode").count();
+  await page.getByRole("button", { name: "GPU 추론 서버 4-Way 관계 펼치기" }).click(); await page.locator(".tgroup button", { hasText: "구성 부품" }).click();
+  await expect(page.locator(".tnode", { hasText: "가속기 캐리어" })).toBeVisible(); expect(await page.locator(".tnode").count()).toBeGreaterThan(before);
+  await page.locator(".tnode .body", { hasText: "Rheintal Rechenwerk" }).click(); await page.getByRole("button", { name: /중심으로 보기/ }).click();
+  await expect(page).toHaveURL(/root=co_C05/); await expect(page.locator(".tnode.root")).toContainText("Rheintal Rechenwerk");
+  await page.getByText("관계 구조", { exact: true }).click(); await expect(page.locator(".snode")).toHaveCount(15);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
+});
+test("public facts can be searched and followed from an ECCN to a country", async ({ page }) => {
+  await page.goto("/ontology?root=eccn_3A001");
+  await expect(page.locator(".tnode.root")).toContainText("3A001");
+  await page.getByRole("button", { name: "NS 2 관계 펼치기" }).click(); await page.locator(".tgroup button", { hasText: "허가 필요 국가" }).click();
+  await expect(page.locator(".tnode", { hasText: "국가" }).first()).toBeVisible();
+  await page.getByLabel("객체 찾기").fill("huawei"); await page.locator(".otree .bp6-tree-node-content", { hasText: "Huawei Technologies Co., Ltd" }).first().click();
+  await expect(page.locator(".tnode.root")).toContainText("Huawei"); await expect(page.locator(".tgroup", { hasText: "오른 목록" })).toBeVisible();
+});
+for (const rate of [1, 6]) test(`server and browser render the same page at ${rate}x CPU slowdown`, async ({ page }) => {
+  const errors: string[] = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate });
+  for (const path of ["/ontology", "/ontology?root=eccn_3A001", "/changes", "/review", "/systems"]) { await page.goto(path); await expect(page.locator("footer")).toBeVisible(); await page.waitForTimeout(400); expect(errors, path).toEqual([]); }
+});
+test("an unknown object link falls back with an explanation", async ({ page }) => {
+  await page.goto("/ontology?root=nope");
+  await expect(page.getByRole("status")).toContainText("찾는 객체를 불러오지 못해"); await expect(page.locator(".tnode.root")).toContainText("SO-0021");
 });

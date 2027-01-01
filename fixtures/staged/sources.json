@@ -33,6 +33,28 @@
   "file": "fixtures/sources/src_bis_ifr.txt"
  },
  {
+  "tier": 1,
+  "kind": "REGULATION_TEXT",
+  "retrievedAt": "2027-01-01",
+  "file": null,
+  "id": "src_ccl",
+  "title": "EAR Supplement No. 1 to Part 774: Commerce Control List (eCFR 2026-12-30)",
+  "url": "https://www.ecfr.gov/current/title-15/part-774",
+  "contentHash": "e1fadba2c32c927d67034a11cdf5030f973dd54c457670a82667492119418e7f",
+  "note": ""
+ },
+ {
+  "tier": 1,
+  "kind": "REGULATION_TEXT",
+  "retrievedAt": "2027-01-01",
+  "file": null,
+  "id": "src_chart",
+  "title": "EAR Supplement No. 1 to Part 738: Commerce Country Chart (eCFR 2026-12-30)",
+  "url": "https://www.ecfr.gov/current/title-15/part-738",
+  "contentHash": "f08f9a3b8f6c504337147605b024bb7eb962ae11f62f541a626e1a31669e7a7b",
+  "note": "X는 그 통제 사유로 허가가 필요하다는 표시. 허가 예외와 다른 통제는 따로 확인해야 함."
+ },
+ {
   "id": "src_country_groups",
   "title": "EAR Supplement No. 1 to Part 740: Country Groups (eCFR 2026-12-30)",
   "url": "https://www.ecfr.gov/current/title-15/part-740",
@@ -88,14 +110,25 @@
   "file": "fixtures/staged/fr_candidates.json"
  },
  {
+  "id": "src_fr_docs",
+  "title": "Federal Register: BIS rules and presidential import adjustments",
+  "url": "https://www.federalregister.gov/developers/documentation/api/v1",
+  "tier": 1,
+  "kind": "DATASET",
+  "note": "",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "7b3227f58c3b4d1ea786445f4d5ec3b75602cf1196597c8e35c200cb33c0af7c",
+  "file": null
+ },
+ {
   "id": "src_hts",
-  "title": "Harmonized Tariff Schedule of the United States, chapters 74, 84, 85",
+  "title": "Harmonized Tariff Schedule of the United States",
   "url": "https://hts.usitc.gov/",
   "tier": 1,
   "kind": "DATASET",
   "note": "",
   "retrievedAt": "2027-01-01",
-  "contentHash": "45a0d96c82c176194717a255a08e8820cdfd93846d025b8827eed28b28788fd9",
+  "contentHash": "d7ee58d4c3c2571b6247d1fd8b49ffd7f0d4fdec5d691008112da0c8e7b2bf59",
   "file": null
  },
  {
