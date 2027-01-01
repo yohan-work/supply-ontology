@@ -1,0 +1,145 @@
+[
+ {
+  "id": "src_annex_11021",
+  "title": "Metals Annexes I-A, I-B, IV: HTSUS note 16 (2026-04)",
+  "url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/Metals-ANNEXES-I-A-I-B-II-III-IV.pdf",
+  "tier": 1,
+  "kind": "REGULATION_TEXT",
+  "note": "",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "9657a6c4589e1013ecebbc9eaf04db0ab865efde25ddfe81c463b29e5f0180f7",
+  "file": "fixtures/sources/src_annex_11021.txt"
+ },
+ {
+  "id": "src_annex_2026_12",
+  "title": "Annex: HTSUS 9903.82.27 refined copper (2026-12-30)",
+  "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/2026Copper232.prc_.ANNEX_.pdf",
+  "tier": 1,
+  "kind": "REGULATION_TEXT",
+  "note": "",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "403421f8c4ee170c2cea1ec1d78a7c26827c5269a7c7a7ac88f23f0455544eed",
+  "file": "fixtures/sources/src_annex_2026_12.txt"
+ },
+ {
+  "id": "src_bis_ifr",
+  "title": "Addressing Remote Access to Advanced Semiconductors, 91 FR 74970 (2026-11-19)",
+  "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
+  "tier": 1,
+  "kind": "REGULATION_TEXT",
+  "note": "",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "9b18bfbd4695e24efd953dd79834b46879b2eca31f4fde61b9ff1d2a23854a2d",
+  "file": "fixtures/sources/src_bis_ifr.txt"
+ },
+ {
+  "id": "src_country_groups",
+  "title": "EAR Supplement No. 1 to Part 740: Country Groups (eCFR 2026-12-30)",
+  "url": "https://www.ecfr.gov/current/title-15/part-740",
+  "tier": 1,
+  "kind": "REGULATION_TEXT",
+  "note": "",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "bb6d3f124e6062dbcf9a42cb69dd28943ac47c17645be6c976b713cb9cae7c2f",
+  "file": "fixtures/staged/country_groups.json"
+ },
+ {
+  "id": "src_csl",
+  "title": "Consolidated Screening List (ITA)",
+  "url": "https://www.trade.gov/consolidated-screening-list",
+  "tier": 1,
+  "kind": "DATASET",
+  "note": "일치 시 공식 목록·연방관보로 재확인 필요.",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "30d40e5603d1c9c0a0b3dda2c09af9b143badc681196b2955b2b4a84a93e13d9",
+  "file": null
+ },
+ {
+  "id": "src_ear_742_6",
+  "title": "15 CFR 742.6 Regional stability (eCFR 2026-12-30)",
+  "url": "https://www.ecfr.gov/current/title-15/section-742.6",
+  "tier": 1,
+  "kind": "REGULATION_TEXT",
+  "note": "",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "6a0519419545c3a6b3c807ca626aaa66e66d48eafef16bc9dc0ae2eaf4dc29db",
+  "file": "fixtures/sources/src_ear_742_6.txt"
+ },
+ {
+  "id": "src_ear_744_23",
+  "title": "15 CFR 744.23 Advanced computing end use controls (eCFR 2026-12-30)",
+  "url": "https://www.ecfr.gov/current/title-15/section-744.23",
+  "tier": 1,
+  "kind": "REGULATION_TEXT",
+  "note": "",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "a1447dd8cf40f28cc15b3dd1a902b920bc226ec992a8348130084d74e82e4726",
+  "file": "fixtures/sources/src_ear_744_23.txt"
+ },
+ {
+  "id": "src_fr",
+  "title": "Federal Register API",
+  "url": "https://www.federalregister.gov/developers/documentation/api/v1",
+  "tier": 1,
+  "kind": "DATASET",
+  "note": "",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "cc17111f2365618b05cf3ce4a1307cca3edf98d6fee854be7558f739be2f7a94",
+  "file": "fixtures/staged/fr_candidates.json"
+ },
+ {
+  "id": "src_hts",
+  "title": "Harmonized Tariff Schedule of the United States, chapters 74, 84, 85",
+  "url": "https://hts.usitc.gov/",
+  "tier": 1,
+  "kind": "DATASET",
+  "note": "",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "45a0d96c82c176194717a255a08e8820cdfd93846d025b8827eed28b28788fd9",
+  "file": null
+ },
+ {
+  "id": "src_ofac_401",
+  "title": "OFAC FAQ 401: 50 Percent Rule, indirect ownership",
+  "url": "https://ofac.treasury.gov/faqs/401",
+  "tier": 1,
+  "kind": "GUIDANCE",
+  "note": "",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "44cf3ef51e7a969a0041fcd70c77cb414ad43e8744261f8e7ec71d310560bcfb",
+  "file": "fixtures/sources/src_ofac_401.txt"
+ },
+ {
+  "id": "src_proc_11021",
+  "title": "Strengthening Actions Taken to Adjust Imports of Aluminum, Steel, and Copper (2026-04-02)",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/04/strengthening-actions-taken-to-adjust-imports-of-aluminum-steel-and-copper-into-the-united-states/",
+  "tier": 1,
+  "kind": "REGULATION_TEXT",
+  "note": "",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "cc10b62675709a9e44f17715939688724c33224bb147b28c5e64c3468266d719",
+  "file": "fixtures/sources/src_proc_11021.txt"
+ },
+ {
+  "id": "src_proc_2026_12",
+  "title": "Further Strengthening Actions Taken to Adjust Imports of Copper into the United States (2026-12-30)",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+  "tier": 1,
+  "kind": "REGULATION_TEXT",
+  "note": "",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "01b844073a360efd0a6da1aef957b831bd369bc4f4ce9e2b19b0f319e217ef1b",
+  "file": "fixtures/sources/src_proc_2026_12.txt"
+ },
+ {
+  "id": "src_s6088",
+  "title": "S. 6088 Export Controls Modernization Act of 2026 (Enrolled Bill)",
+  "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+  "tier": 1,
+  "kind": "REGULATION_TEXT",
+  "note": "통과본 원문. 발효 사실과 Public Law 번호는 1차 출처에서 확인하지 못함.",
+  "retrievedAt": "2027-01-01",
+  "contentHash": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
+  "file": "fixtures/sources/src_s6088.txt"
+ }
+]

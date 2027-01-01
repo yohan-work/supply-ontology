@@ -1,0 +1,137 @@
+# Reviewed regulation facts. Every quote is checked against fixtures/sources at load time.
+- id: chg_copper_refined_2027
+  title: 미국 정련동·동합금 괴 15% 관세 시행
+  authority: White House · Section 232
+  kind: TARIFF
+  published_at: "2026-12-30"
+  effective_at: "2027-01-01"
+  origin: PUBLIC
+  source_ids: [src_proc_2026_12, src_annex_2026_12]
+  summary: 정련동 4개, 동합금 괴 3개 세번에 15%, 2028-01-01부터 30%가 붙어요. 버스바·케이블 같은 가공품은 이 조치의 대상이 아니에요.
+  gaps: []
+  tariffs:
+    - id: tm_refined_15
+      heading: 9903.82.27
+      label: 정련동 15% (2027년)
+      jurisdiction: US
+      hs_prefixes: [7403.11.00, 7403.12.00, 7403.13.00, 7403.19.00, 7403.21.00, 7403.22.00, 7403.29.01]
+      rate: 0.15
+      basis: FULL_CUSTOMS_VALUE
+      effective_from: "2027-01-01"
+      effective_to: "2028-01-01"
+      min_metal: null
+      source_id: src_proc_2026_12
+      quote: "all imports of refined copper products, as set forth in the Annex to this proclamation, shall be subject to a 15 percent tariff."
+    - id: tm_refined_30
+      heading: 9903.82.27
+      label: 정련동 30% (2028년부터)
+      jurisdiction: US
+      hs_prefixes: [7403.11.00, 7403.12.00, 7403.13.00, 7403.19.00, 7403.21.00, 7403.22.00, 7403.29.01]
+      rate: 0.30
+      basis: FULL_CUSTOMS_VALUE
+      effective_from: "2028-01-01"
+      effective_to: null
+      min_metal: null
+      source_id: src_proc_2026_12
+      quote: "shall be subject to a 30 percent tariff with respect to goods entered for consumption"
+- id: chg_copper_articles_2026_04
+  title: 동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)
+  authority: White House · Section 232
+  kind: TARIFF
+  published_at: "2026-04-02"
+  effective_at: "2026-04-06"
+  origin: PUBLIC
+  source_ids: [src_proc_11021, src_annex_11021]
+  summary: 동 바·선·판·관 등은 50%, 절연 전선 일부는 동 무게가 15% 이상일 때 25%예요. 동 함량이 아니라 전체 과세가격에 곱해요.
+  gaps: []
+  tariffs:
+    - id: tm_copper_50
+      heading: Note 16(c)(v)
+      label: 동 제품 50%
+      jurisdiction: US
+      hs_prefixes_from: { source: src_annex_11021, start: "(v) Articles of copper:", end: "(vi) Derivative aluminum articles:" }
+      rate: 0.50
+      basis: FULL_CUSTOMS_VALUE
+      effective_from: "2026-04-06"
+      effective_to: null
+      min_metal: { metal: copper, pct: 15 }
+      source_id: src_proc_11021
+      quote: "(a) 50 percent, unless a lower rate of duty applies pursuant to clause (2)(b) or (2)(c) of this proclamation"
+    - id: tm_copper_25
+      heading: Note 16(c)(viii)
+      label: 동 전선류 25%
+      jurisdiction: US
+      hs_prefixes_from: { source: src_annex_11021, start: "(viii) Articles of copper:", end: "(ix) Derivative aluminum articles:" }
+      rate: 0.25
+      basis: FULL_CUSTOMS_VALUE
+      effective_from: "2026-04-06"
+      effective_to: null
+      min_metal: { metal: copper, pct: 15 }
+      source_id: src_proc_11021
+      quote: "(a) 25 percent, unless a lower rate of duty applies pursuant to clause (3)(b)"
+- id: chg_ai_chip_2026_11
+  title: 첨단 AI 칩 목적지·최종 모회사 통제 개편
+  authority: BIS · EAR 742.6, 744.23
+  kind: CONTROL
+  published_at: "2026-11-19"
+  effective_at: "2026-11-19"
+  origin: PUBLIC
+  source_ids: [src_bis_ifr, src_ear_742_6, src_ear_744_23, src_country_groups]
+  summary: 싱가포르·말레이시아 등 5개국이 목적지 통제에 추가됐어요. 그 밖의 나라도 최종 사용자의 본사나 최종 모회사가 D:5 국가·마카오면 라이선스가 필요해요.
+  gaps: []
+  controls:
+    - id: cm_dest_listed
+      label: 5개국 목적지 통제
+      eccn_prefixes: [3A090, 4A090]
+      eccn_excluded: [3A090.c]
+      effective_from: "2026-11-19"
+      test: DEST_LISTED
+      destinations: [ID, MY, SG, BR, TH]
+      policy: 건별 심사
+      source_id: src_ear_742_6
+      quote: "Indonesia, Malaysia, Singapore, Brazil, and Thailand."
+    - id: cm_dest_group_d
+      label: 국가그룹 D:1·D:4·D:5 목적지 통제
+      eccn_prefixes: [3A090, 4A090]
+      eccn_excluded: [3A090.c]
+      effective_from: "2026-11-19"
+      test: DEST_GROUP_D
+      destinations: [AE]
+      policy: 승인 추정 (D:5·마카오는 거부 추정)
+      source_id: src_ear_742_6
+      quote: "A destination in Country Groups D:1, D:4, or D:5 (excluding destinations also specified in Country Groups A:5 or A:6) or the United Arab Emirates"
+    - id: cm_parent_d5
+      label: D:5·마카오 본사 또는 최종 모회사 통제
+      eccn_prefixes: [3A090, 4A090]
+      eccn_excluded: [3A090.c]
+      effective_from: "2026-11-19"
+      test: PARENT_D5
+      destinations: []
+      policy: 거부 추정
+      source_id: src_ear_744_23
+      quote: "for an entity that is headquartered in, or whose ultimate parent company is headquartered in, either Macau or a destination specified in Country Group D:5"
+- id: chg_listing_sim
+  title: "[가상] 제재 목록 신규 등재 2건"
+  authority: SIMULATED 목록
+  kind: LIST
+  published_at: "2027-01-01"
+  effective_at: "2027-01-01"
+  origin: SIMULATED
+  source_ids: [src_ofac_401, src_seed]
+  summary: 데모용 가상 등재예요. 공급처 한 곳이 직접 일치하고, 다른 한 곳은 두 등재 대상의 지분 합계로 걸려요.
+  gaps: []
+  listed:
+    - { id: lp_sim_1, list_name: SIMULATED SDN, name: "Jinhai Tonglian Copper Industry Co., Ltd.", aliases: ["Jinhai Tonglian Copper"], address: "88 Yangben Rd., Ningbo", country: CN, listed_at: "2027-01-01", origin: SIMULATED }
+    - { id: lp_sim_2, list_name: SIMULATED SDN, name: "Volkhov Meridian Trading House", aliases: [], address: "", country: RU, listed_at: "2027-01-01", origin: SIMULATED }
+- id: chg_ecma_watch
+  title: Export Controls Modernization Act of 2026 (S. 6088)
+  authority: U.S. Congress
+  kind: WATCH
+  published_at: "2026-12-22"
+  effective_at: null
+  origin: PUBLIC
+  source_ids: [src_s6088]
+  summary: 양원 통과본은 원문으로 확인했어요. 발효는 보도만 있고 1차 출처로 확인하지 못해 영향 계산에서 뺐어요.
+  gaps:
+    - 발효일과 Public Law 번호를 1차 출처에서 확인하지 못함
+    - 통과본에서 읽은 범위에 ultimate parent company의 지분율 정의가 없음

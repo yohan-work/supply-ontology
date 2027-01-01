@@ -1,0 +1,182 @@
+[
+ {
+  "code": "7403",
+  "description": "Refined copper and copper alloys, unwrought (other than master alloys of heading 7405):",
+  "general": "",
+  "indent": 0
+ },
+ {
+  "code": "7403.11.00.00",
+  "description": "Cathodes and sections of cathodes",
+  "general": "1%",
+  "indent": 2
+ },
+ {
+  "code": "7403.13.00.00",
+  "description": "Billets",
+  "general": "1%",
+  "indent": 2
+ },
+ {
+  "code": "7407",
+  "description": "Copper bars, rods and profiles:",
+  "general": "",
+  "indent": 0
+ },
+ {
+  "code": "7407.10",
+  "description": "Of refined copper:",
+  "general": "",
+  "indent": 1
+ },
+ {
+  "code": "7407.10.50",
+  "description": "Bars and rods",
+  "general": "1%",
+  "indent": 2
+ },
+ {
+  "code": "7407.10.50.10",
+  "description": "Having a rectangular cross section",
+  "general": "",
+  "indent": 3
+ },
+ {
+  "code": "8419",
+  "description": "Machinery, plant or laboratory equipment, whether or not electrically heated (excluding furnaces, ovens and other equipment of heading 8514), for the treatment of materials by a process involving a change of temperature such as heating, cooking, roasting, distilling, rectifying, sterilizing, pasteurizing, steaming, drying, evaporating, vaporizing, condensing or cooling, other than machinery or plant of a kind used for domestic purposes; instantaneous or storage water heaters, nonelectric; parts thereof:",
+  "general": "",
+  "indent": 0
+ },
+ {
+  "code": "8419.50",
+  "description": "Heat exchange units:",
+  "general": "",
+  "indent": 1
+ },
+ {
+  "code": "8419.50.50.00",
+  "description": "Other",
+  "general": "Free",
+  "indent": 2
+ },
+ {
+  "code": "8471",
+  "description": "Automatic data processing machines and units thereof; magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included:",
+  "general": "",
+  "indent": 0
+ },
+ {
+  "code": "8471.50.01",
+  "description": "Processing units other than those of subheading 8471.41 or 8471.49, whether or not containing in the same housing one or two of the following types of unit: storage units, input units, output units",
+  "general": "Free",
+  "indent": 1
+ },
+ {
+  "code": "8471.50.01.50",
+  "description": "Other",
+  "general": "",
+  "indent": 2
+ },
+ {
+  "code": "8473",
+  "description": "Parts and accessories (other than covers, carrying cases and the like) suitable for use solely or principally with machines of headings 8470 to 8472:",
+  "general": "",
+  "indent": 0
+ },
+ {
+  "code": "8473.30",
+  "description": "Parts and accessories of the machines of heading 8471:",
+  "general": "",
+  "indent": 1
+ },
+ {
+  "code": "8473.30.11",
+  "description": "Printed circuit assemblies",
+  "general": "Free",
+  "indent": 3
+ },
+ {
+  "code": "8473.30.11.40",
+  "description": "Memory modules suitable for use solely or principally with machines of heading 8471",
+  "general": "",
+  "indent": 4
+ },
+ {
+  "code": "8473.30.11.80",
+  "description": "Other",
+  "general": "",
+  "indent": 4
+ },
+ {
+  "code": "8504",
+  "description": "Electrical transformers, static converters (for example, rectifiers) and inductors; parts thereof:",
+  "general": "",
+  "indent": 0
+ },
+ {
+  "code": "8504.40",
+  "description": "Static converters:",
+  "general": "",
+  "indent": 1
+ },
+ {
+  "code": "8504.40.95",
+  "description": "Other",
+  "general": "Free",
+  "indent": 2
+ },
+ {
+  "code": "8504.40.95.80",
+  "description": "Other",
+  "general": "",
+  "indent": 3
+ },
+ {
+  "code": "8537",
+  "description": "Boards, panels, consoles, desks, cabinets and other bases, equipped with two or more apparatus of heading 8535 or 8536, for electric control or the distribution of electricity, including those incorporating instruments or apparatus of chapter 90, and numerical control apparatus, other than switching apparatus of heading 8517:",
+  "general": "",
+  "indent": 0
+ },
+ {
+  "code": "8537.10",
+  "description": "For a voltage not exceeding 1,000 V:",
+  "general": "",
+  "indent": 1
+ },
+ {
+  "code": "8537.10.91",
+  "description": "Other",
+  "general": "2.7%",
+  "indent": 3
+ },
+ {
+  "code": "8537.10.91.70",
+  "description": "Other",
+  "general": "",
+  "indent": 5
+ },
+ {
+  "code": "8544",
+  "description": "Insulated (including enameled or anodized) wire, cable (including coaxial cable) and other insulated electric conductors, whether or not fitted with connectors; optical fiber cables, made up of individually sheathed fibers, whether or not assembled with electric conductors or fitted with connectors:",
+  "general": "",
+  "indent": 0
+ },
+ {
+  "code": "8544.42",
+  "description": "Fitted with connectors:",
+  "general": "",
+  "indent": 2
+ },
+ {
+  "code": "8544.42.90",
+  "description": "Other",
+  "general": "2.6%",
+  "indent": 4
+ },
+ {
+  "code": "8544.42.90.90",
+  "description": "Other",
+  "general": "",
+  "indent": 5
+ }
+]
