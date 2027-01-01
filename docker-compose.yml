@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: tradegraph-db
+    environment:
+      POSTGRES_USER: tradegraph
+      POSTGRES_PASSWORD: tradegraph
+      POSTGRES_DB: tradegraph
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - tradegraph-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "tradegraph"]
+      interval: 2s
+      retries: 20
+volumes:
+  tradegraph-data:

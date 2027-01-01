@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": []
+  },
+  "include": [
+    "src",
+    "scripts",
+    "tests",
+    "e2e",
+    "*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next"
+  ]
+}
