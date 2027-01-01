@@ -1,0 +1,11 @@
+account_id,account_name,billing_country,registration_no,tier,account_owner
+A-101,Northvale Cloudworks,US,US-NV-1001,Strategic,영업1팀
+A-102,Pinecrest Hyperscale Labs,US,,Strategic,영업1팀
+A-103,MERLION VECTOR COMPUTE,SG,SG-MV-1003,Growth,영업2팀
+A-104,Straits Lattice Hosting,SG,,Growth,영업2팀
+A-105,Rheintal Rechenwerk,DE,DE-RR-1005,Growth,영업3팀
+A-106,Donaublick Datenhaus,DE,,Standard,영업3팀
+A-107,Saigon Delta Cloudworks,VN,VN-SD-1007,Growth,영업2팀
+A-108,Kansai Mirai Gridworks,JP,,Standard,영업2팀
+A-109,Poldervaart Nodeworks,NL,NL-PN-1009,Standard,영업3팀
+A-110,Kestrel Ridge Datahall,MY,,Growth,영업2팀

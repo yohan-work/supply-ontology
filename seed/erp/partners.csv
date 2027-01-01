@@ -1,0 +1,25 @@
+code,name,role,country,registration_no,address
+HB00,한빛서버텍,SELF,KR,KR-HB-0001,경기도 가상시 테스트로 1
+HB01,Hanbit Servertech America Inc.,SELF,US,US-HB-0001,1 Sample Industrial Way Testville TX
+C01,Northvale Cloudworks Inc.,CUSTOMER,US,US-NV-1001,100 Example Plaza Testville OH
+C02,Pinecrest Hyperscale Labs LLC,CUSTOMER,US,US-PC-1002,22 Placeholder Road Sampleton OR
+C03,Merlion Vector Compute Pte. Ltd.,CUSTOMER,SG,SG-MV-1003,8 Specimen Crescent Singapore
+C04,Straits Lattice Hosting Pte. Ltd.,CUSTOMER,SG,SG-SL-1004,15 Specimen Link Singapore
+C05,Rheintal Rechenwerk GmbH,CUSTOMER,DE,DE-RR-1005,Musterstrasse 5 Beispielstadt
+C06,Donaublick Datenhaus GmbH,CUSTOMER,DE,DE-DD-1006,Musterweg 12 Beispielheim
+C07,Saigon Delta Cloudworks JSC,CUSTOMER,VN,VN-SD-1007,7 Duong Mau Thu Duc
+C08,Kansai Mirai Gridworks K.K.,CUSTOMER,JP,JP-KM-1008,3-1 Sample-cho Osaka
+C09,Poldervaart Nodeworks B.V.,CUSTOMER,NL,NL-PN-1009,Voorbeeldlaan 9 Testdam
+C10,Kestrel Ridge Datahall Sdn. Bhd.,CUSTOMER,MY,MY-KR-1010,11 Jalan Contoh Cyberjaya
+S01,Jinhai Tonglian Copper Co. Ltd.,SUPPLIER,CN,CN-JT-2001,88 Yangben Road Ningbo
+S02,Andes Cobrizo Refineria SpA,SUPPLIER,CL,CL-AC-2002,Avenida Ejemplo 200 Antofagasta
+S03,Daon Precision Metals Co. Ltd.,SUPPLIER,KR,KR-DP-2003,인천광역시 가상구 예시로 3
+S04,Formosa Arcway Boards Co. Ltd.,SUPPLIER,TW,TW-FA-2004,4 Sample Road Hsinchu
+S05,Silverbrook Accelerator Corp.,SUPPLIER,US,US-SA-2005,500 Mockup Drive Sampleton CA
+S06,Hansol Wiregram Co. Ltd.,SUPPLIER,KR,KR-HW-2006,경상북도 가상시 예시길 6
+S07,Meridian Fjordlink Components B.V.,SUPPLIER,NL,NL-MF-2007,Voorbeeldkade 70 Testhaven
+S08,Mirae Thermalworks Co. Ltd.,SUPPLIER,KR,KR-MT-2008,충청남도 가상시 예시로 8
+S09,Tanglin Memory Supply Pte. Ltd.,SUPPLIER,SG,SG-TM-2009,9 Specimen Avenue Singapore
+S10,Shizunami Connector K.K.,SUPPLIER,JP,JP-SC-2010,2-10 Sample Shizuoka
+S11,Byeolbit Chassis Co. Ltd.,SUPPLIER,KR,KR-BC-2011,경기도 가상시 예시로 11
+S12,Oakhurst Powertrain Supply LLC,SUPPLIER,US,US-OP-2012,12 Placeholder Ave Testville MI
