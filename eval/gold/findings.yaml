@@ -1,0 +1,17 @@
+# Written by hand from the source texts and seed rows, before looking at engine output for the edge cases.
+chg_copper_refined_2027:
+  hit: { PO-0001: 59400, PO-0003: 47250, PO-0004: 63600 }
+  gap: []
+  miss: [PO-0002, PO-0005, PO-0006, SO-0001, SO-0002, SO-0003, SO-0006, SO-0008]
+chg_copper_articles_2026_04:
+  hit: { SO-0001: 186000, SO-0002: 84000, SO-0003: 127200, SO-0008: 43125 }
+  gap: [SO-0005]
+  miss: [SO-0004, SO-0006, SO-0007, SO-0009, SO-0013, SO-0020, SO-0023, PO-0001]
+chg_ai_chip_2026_11:
+  hit: { SO-0010: null, SO-0012: null, SO-0015: null, SO-0019: null, SO-0021: null }
+  gap: [SO-0018]
+  miss: [SO-0006, SO-0009, SO-0011, SO-0014, SO-0016, SO-0017, SO-0022]
+chg_listing_sim:
+  hit: { PO-0003: null, PO-0006: null, co_S01: null, co_S07: null, co_RU-VM-3004: null }
+  gap: []
+  miss: [PO-0001, PO-0005, co_S02, co_S03]

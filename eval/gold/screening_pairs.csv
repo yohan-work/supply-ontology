@@ -1,0 +1,41 @@
+name,country,listed_name,listed_country,label
+"Jinhai Tonglian Copper Co., Ltd.",CN,"Jinhai Tonglian Copper Industry Co. Ltd",CN,MATCH
+"Volkov Meridian Trading",RU,"Volkhov Meridian Trading",RU,MATCH
+"Baotian Yunhe Electronics Ltd",CN,"Bao Tian Yunhe Electronics Co., Ltd.",CN,MATCH
+"Zarya Polyus OOO",RU,"Zaria Polyus",RU,MATCH
+"Al-Noor Saffron Shipping LLC",AE,"Al Noor Saffron Shipping",AE,MATCH
+"Petrograd Lumen Optics",RU,"PETROGRAD LUMEN OPTICS OOO",RU,MATCH
+"Shenlan Haixing Semiconductor",CN,"Shenlan Haixing Semiconductor Corporation",CN,MATCH
+"Korvath Dynamics Inc",US,"Korvath Dynamics Incorporated",US,MATCH
+"Tehran Alborz Negin Co",IR,"Tehran Alborz-Negin Company",IR,MATCH
+"Xinyue Lanting Technology",CN,"Xin Yue Lanting Technology Co",CN,MATCH
+"Mirovia Aerolink GmbH",DE,"Mirovia Aero Link",DE,MATCH
+"Hwaseong Taepyeong Trading",KP,"Hwasong Taepyeong Trading Corp",KP,MATCH
+"Novaya Kedr Logistics",RU,"Novaia Kedr Logistics",RU,MATCH
+"Santoral Brezza S.p.A.",IT,"Santoral Brezza",IT,MATCH
+"Qasr Zumurrud General Trading",AE,"Qasr Zumurud General Trading LLC",AE,MATCH
+"Yilan Chenguang Precision",TW,"Yilan Chenguang Precision Co., Ltd.",TW,MATCH
+"Ostrava Delfin Components s.a.",CZ,"Ostrava Delfin Components",CZ,MATCH
+"Dalgrev Marine B.V.",NL,"Dalgrev Marine BV",NL,MATCH
+"Longquan Beichen Group",CN,"Longquan Beichen Holding Group Limited",CN,MATCH
+"Kirin Falke Avionics",JP,"Kirin-Falke Avionics K.K.",JP,MATCH
+"Silver Oak Technology",US,"Blue Harbor Technology",US,NO_MATCH
+"Hanil Electronics",KR,"Daesung Electronics",KR,NO_MATCH
+"Global Trading International",AE,"Global Shipping International",AE,NO_MATCH
+"Sunrise Semiconductor",TW,"Moonlight Semiconductor",TW,NO_MATCH
+"Orion Metals Group",DE,"Atlas Metals Group",DE,NO_MATCH
+"Pacific Data Systems",SG,"Arctic Data Systems",SG,NO_MATCH
+"Greenfield Power Supply",US,"Brownstone Power Supply",US,NO_MATCH
+"Apex Copper Industries",CL,"Zenith Copper Industries",CL,NO_MATCH
+"Nordwind Logistics",DE,"Sudwind Logistics",DE,NO_MATCH
+"Crystal Cloud Computing",JP,"Granite Cloud Computing",JP,NO_MATCH
+"Evergreen Precision Components",TW,"Redwood Precision Components",TW,NO_MATCH
+"Alpha Energy Holdings",NL,"Omega Energy Holdings",NL,NO_MATCH
+"Maple Digital Solutions",CA,"Birch Digital Solutions",CA,NO_MATCH
+"Falcon Networks",AE,"Heron Networks",AE,NO_MATCH
+"Diamond Materials Supply",KR,"Emerald Materials Supply",KR,NO_MATCH
+"Aster Lumina Co., Ltd.",KR,"Aster Lumina LLC",RU,NO_MATCH
+"Brightwater Optics",NZ,"Brightwater Optics Ltd",CN,NO_MATCH
+"Solara Vantis Inc",US,"Solara Vantis OOO",RU,NO_MATCH
+"Kitewell Instruments",GB,"Kitewell Instruments Co",IR,NO_MATCH
+"Tamarind Quay Shipping",SG,"Tamarind Quay Shipping",KP,NO_MATCH

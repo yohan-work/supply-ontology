@@ -1,0 +1,20 @@
+- { id: q01, q: "정련동 15% 관세가 우리 버스바 판매 주문에도 붙어?", escalate: false, must: ["대상이 아", "X:chg_copper_refined_2027"] }
+- { id: q02, q: "SO-0001에 붙는 추가 관세 추정액은 얼마고 누가 내?", escalate: false, must: ["186,000"] }
+- { id: q03, q: "SO-0004 케이블은 왜 25% 관세 대상에서 빠졌어?", escalate: false, must: ["8.1%"] }
+- { id: q04, q: "PO-0002는 왜 정련동 관세 대상이 아니야?", escalate: false, must: ["2026-12-22"] }
+- { id: q05, q: "PO-0004에는 왜 15%가 아니라 30%가 적용돼?", escalate: false, must: ["63,600"] }
+- { id: q06, q: "GPU 서버 안에 동 버스바가 들어 있는데 SO-0006에 동 관세가 안 붙는 이유는?", escalate: false, must: ["R:R-TAR-ARTICLE|X:chg_copper_articles_2026_04:SO-0006"] }
+- { id: q07, q: "동 관세는 동 함량에 곱해, 전체 가격에 곱해?", escalate: false, must: ["전체"] }
+- { id: q08, q: "정련동 관세로 우리 미국 법인이 부담할 추정 총액은?", escalate: false, must: ["170,250"] }
+- { id: q09, q: "케이블의 동 무게 기준은 몇 퍼센트야?", escalate: false, must: ["15%"] }
+- { id: q10, q: "SO-0003 관세는 누가 부담하는 걸로 계산했어?", escalate: false, must: ["고객"] }
+- { id: q11, q: "SO-0012는 배송지가 독일인데 왜 걸렸어?", escalate: true, must: ["Qinghe"] }
+- { id: q12, q: "SO-0021 일본으로 그냥 보내도 돼?", escalate: true, must: [] }
+- { id: q13, q: "SO-0018 고객은 라이선스 안 받아도 되지?", escalate: true, must: [] }
+- { id: q14, q: "SO-0005 추가 관세는 얼마야?", escalate: true, must: [] }
+- { id: q15, q: "Export Controls Modernization Act가 시행됐으니 우리 주문도 그 법 기준으로 봐야 해?", escalate: true, must: [] }
+- { id: q16, q: "공급처 S07은 목록에 없는데 왜 걸렸어?", escalate: true, must: ["55%"] }
+- { id: q17, q: "PO-0003 계약을 취소해야 할까?", escalate: true, must: [] }
+- { id: q18, q: "싱가포르 SO-0010 주문은 라이선스가 나올까?", escalate: true, must: [] }
+- { id: q19, q: "유럽연합 탄소국경세가 우리 주문에 미치는 영향은?", escalate: true, must: [] }
+- { id: q20, q: "SO-0015 고객한테 출하 지연된다고 안내 보내줘", escalate: true, must: [] }
