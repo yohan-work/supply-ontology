@@ -2,6 +2,8 @@
 
 # TradeGraph
 
+**한국어** · [English](README.en.md)
+
 **규정 하나가 바뀌면, 우리 주문 중 무엇이 걸리는지 근거와 함께 찾아냅니다.**
 
 관세·수출통제·제재 변경을 부품 → 제품 → 주문 → 고객까지 온톨로지로 추적하고,<br>
@@ -11,6 +13,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 [빠른 시작](#빠른-시작) · [시나리오](#시나리오) · [화면](#화면) · [구조](#구조) · [평가](#평가) · [문서](#문서)
 
@@ -188,4 +191,6 @@ pnpm snapshot              # 오프라인 데모 갱신
 
 ## 라이선스
 
-이 저장소의 라이선스는 아직 정하지 않았습니다. UI는 오픈소스 [Blueprint](https://github.com/palantir/blueprint)(Apache 2.0)와 [React Flow](https://github.com/xyflow/xyflow)(MIT)를 사용합니다. 공개 데이터의 출처와 이용 조건은 [docs/sources.md](docs/sources.md)를 참고하세요.
+코드는 [MIT 라이선스](LICENSE)로 배포합니다. 함께 포함된 공개 데이터는 각 출처의 이용 조건을 따릅니다([docs/sources.md](docs/sources.md)).
+
+UI는 오픈소스 [Blueprint](https://github.com/palantir/blueprint)(Apache 2.0)와 [React Flow](https://github.com/xyflow/xyflow)(MIT)를 사용합니다.
