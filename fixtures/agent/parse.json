@@ -1,0 +1,331 @@
+[
+ {
+  "id": "p01",
+  "source": "src_proc_2026_12",
+  "fields": {
+   "change_type": {
+    "value": "TARIFF_RATE",
+    "quote": "all imports of refined copper products, as set forth in the Annex to this proclamation, shall be subject to a 15 percent tariff"
+   },
+   "effective_at": {
+    "value": "2027-01-01",
+    "quote": "on or after 12:01 a.m. eastern time on January 1, 2027"
+   },
+   "rate_pct": {
+    "value": "15",
+    "quote": "shall be subject to a 15 percent tariff"
+   },
+   "basis": null,
+   "hs_codes": [],
+   "eccns": [],
+   "parent_company_rule": null,
+   "min_metal_pct": null
+  },
+  "dropped": [],
+  "quotes": 3,
+  "tokens": 4767,
+  "latencyMs": 3841
+ },
+ {
+  "id": "p02",
+  "source": "src_annex_2026_12",
+  "fields": {
+   "change_type": null,
+   "effective_at": {
+    "value": "2027-01-01",
+    "quote": "on or after 12:01 a.m. eastern time on January 1, 2027"
+   },
+   "rate_pct": {
+    "value": "15",
+    "quote": "by deleting “15%” and by inserting “30%” in lieu thereof"
+   },
+   "basis": null,
+   "hs_codes": [
+    {
+     "value": "7403.11.00",
+     "quote": "7403.11.00, 7403.12.00,"
+    },
+    {
+     "value": "7403.12.00",
+     "quote": "7403.11.00, 7403.12.00,"
+    },
+    {
+     "value": "7403.13.00",
+     "quote": "7403.13.00 and"
+    },
+    {
+     "value": "7403.19.00",
+     "quote": "7403.19.00 and copper"
+    },
+    {
+     "value": "7403.21.00",
+     "quote": "7403.21.00, 7403.22.00 and 7403.29.01"
+    },
+    {
+     "value": "7403.22.00",
+     "quote": "7403.21.00, 7403.22.00 and 7403.29.01"
+    },
+    {
+     "value": "7403.29.01",
+     "quote": "7403.22.00 and 7403.29.01"
+    }
+   ],
+   "eccns": [],
+   "parent_company_rule": null,
+   "min_metal_pct": null
+  },
+  "dropped": [
+   "change_type=TARIFF_RATE"
+  ],
+  "quotes": 10,
+  "tokens": 3458,
+  "latencyMs": 4714
+ },
+ {
+  "id": "p03",
+  "source": "src_proc_11021",
+  "fields": {
+   "change_type": {
+    "value": "TARIFF_RATE",
+    "quote": "the applicable additional ad valorem rate of duty imposed pursuant to section 232"
+   },
+   "effective_at": {
+    "value": "2026-04-06",
+    "quote": "on or after 12:01 a.m. eastern daylight time on April 6, 2026"
+   },
+   "rate_pct": {
+    "value": "50",
+    "quote": "shall be: (a) 50 percent, unless a lower rate of duty applies pursuant to clause (2)(b) or (2)(c)"
+   },
+   "basis": {
+    "value": "FULL_VALUE",
+    "quote": "shall apply to the full customs value of the imported product, regardless of metal content"
+   },
+   "hs_codes": [],
+   "eccns": [],
+   "parent_company_rule": null,
+   "min_metal_pct": null
+  },
+  "dropped": [],
+  "quotes": 4,
+  "tokens": 8267,
+  "latencyMs": 3976
+ },
+ {
+  "id": "p04",
+  "source": "src_ear_744_23",
+  "fields": {
+   "change_type": {
+    "value": "LICENSE_REQ",
+    "quote": "you may not export, reexport, or transfer (in-country) without a license any item subject to the EAR"
+   },
+   "effective_at": null,
+   "rate_pct": null,
+   "basis": null,
+   "hs_codes": [],
+   "eccns": [
+    {
+     "value": "3A090",
+     "quote": "3A090 (except for 3A090.c); 4A003.z; 4A004.z; 4A005.z; 4A090"
+    },
+    {
+     "value": "4A090",
+     "quote": "4A003.z; 4A004.z; 4A005.z; 4A090; 5A002.z"
+    }
+   ],
+   "parent_company_rule": {
+    "value": "YES",
+    "quote": "for an entity that is headquartered in, or whose ultimate parent company is headquartered in, either Macau or a destination specified in Country Group D:5"
+   },
+   "min_metal_pct": null
+  },
+  "dropped": [],
+  "quotes": 4,
+  "tokens": 6747,
+  "latencyMs": 5287
+ },
+ {
+  "id": "p05",
+  "source": "src_s6088",
+  "fields": {
+   "change_type": {
+    "value": "LICENSE_REQ",
+    "quote": "shall require a license for the export, reexport, or in-country transfer of a covered integrated circuit or a restricted integrated circuit"
+   },
+   "effective_at": null,
+   "rate_pct": null,
+   "basis": null,
+   "hs_codes": [],
+   "eccns": [
+    {
+     "value": "3A090",
+     "quote": "classified under Export Control Classification Number 3A090 or 4A090 or related Export Control Classification Numbers"
+    },
+    {
+     "value": "4A090",
+     "quote": "classified under Export Control Classification Number 3A090 or 4A090 or related Export Control Classification Numbers"
+    }
+   ],
+   "parent_company_rule": {
+    "value": "YES",
+    "quote": "to an entity that is located or headquartered in, or the ultimate parent company of which is headquartered in, a country of concern."
+   },
+   "min_metal_pct": null
+  },
+  "dropped": [],
+  "quotes": 4,
+  "tokens": 15225,
+  "latencyMs": 4993
+ },
+ {
+  "id": "p06",
+  "source": null,
+  "fields": {
+   "change_type": {
+    "value": "TARIFF_RATE",
+    "quote": "subject to an additional duty of 12 percent"
+   },
+   "effective_at": {
+    "value": "2027-03-01",
+    "quote": "Effective March 1, 2027"
+   },
+   "rate_pct": {
+    "value": "12",
+    "quote": "an additional duty of 12 percent"
+   },
+   "basis": {
+    "value": "METAL_CONTENT",
+    "quote": "The duty applies only to the declared value of the copper content."
+   },
+   "hs_codes": [
+    {
+     "value": "7411.10.10",
+     "quote": "articles classified in subheading 7411.10.10"
+    }
+   ],
+   "eccns": [],
+   "parent_company_rule": null,
+   "min_metal_pct": null
+  },
+  "dropped": [],
+  "quotes": 5,
+  "tokens": 2613,
+  "latencyMs": 3630
+ },
+ {
+  "id": "p07",
+  "source": null,
+  "fields": {
+   "change_type": {
+    "value": "TARIFF_RATE",
+    "quote": "The Agency intends to raise duties on copper tubes at a later date."
+   },
+   "effective_at": null,
+   "rate_pct": null,
+   "basis": null,
+   "hs_codes": [],
+   "eccns": [],
+   "parent_company_rule": null,
+   "min_metal_pct": null
+  },
+  "dropped": [],
+  "quotes": 1,
+  "tokens": 2482,
+  "latencyMs": 2996
+ },
+ {
+  "id": "p08",
+  "source": null,
+  "fields": {
+   "change_type": {
+    "value": "TARIFF_RATE",
+    "quote": "The rate is 10 percent of the full customs value."
+   },
+   "effective_at": {
+    "value": "2027-04-15",
+    "quote": "Beginning April 15, 2027"
+   },
+   "rate_pct": {
+    "value": "10",
+    "quote": "The rate is 10 percent"
+   },
+   "basis": {
+    "value": "FULL_VALUE",
+    "quote": "10 percent of the full customs value"
+   },
+   "hs_codes": [
+    {
+     "value": "8544.42.20",
+     "quote": "subheadings 8544.42.20 and 8544.42.90"
+    },
+    {
+     "value": "8544.42.90",
+     "quote": "subheadings 8544.42.20 and 8544.42.90"
+    }
+   ],
+   "eccns": [],
+   "parent_company_rule": null,
+   "min_metal_pct": {
+    "value": "20",
+    "quote": "copper is at least 20 percent of the weight of the article"
+   }
+  },
+  "dropped": [],
+  "quotes": 7,
+  "tokens": 2692,
+  "latencyMs": 3774
+ },
+ {
+  "id": "p09",
+  "source": null,
+  "fields": {
+   "change_type": {
+    "value": "LIST_ADD",
+    "quote": "The following entity is added to the list"
+   },
+   "effective_at": {
+    "value": "2027-02-02",
+    "quote": "added to the list as of February 2, 2027"
+   },
+   "rate_pct": null,
+   "basis": null,
+   "hs_codes": [],
+   "eccns": [],
+   "parent_company_rule": null,
+   "min_metal_pct": null
+  },
+  "dropped": [],
+  "quotes": 2,
+  "tokens": 2501,
+  "latencyMs": 3082
+ },
+ {
+  "id": "p10",
+  "source": null,
+  "fields": {
+   "change_type": {
+    "value": "LICENSE_REQ",
+    "quote": "A license is required for items specified in ECCN 4A090"
+   },
+   "effective_at": {
+    "value": "2027-05-10",
+    "quote": "This control applies from May 10, 2027."
+   },
+   "rate_pct": null,
+   "basis": null,
+   "hs_codes": [],
+   "eccns": [
+    {
+     "value": "4A090",
+     "quote": "items specified in ECCN 4A090"
+    }
+   ],
+   "parent_company_rule": null,
+   "min_metal_pct": null
+  },
+  "dropped": [],
+  "quotes": 3,
+  "tokens": 2550,
+  "latencyMs": 3287
+ }
+]

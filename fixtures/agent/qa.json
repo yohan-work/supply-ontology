@@ -1,0 +1,1702 @@
+[
+ {
+  "id": "q01",
+  "question": "정련동 15% 관세가 우리 버스바 판매 주문에도 붙어?",
+  "sentences": [
+   {
+    "text": "아니요, 버스바 판매 주문에는 정련동 15% 관세가 붙지 않아요. 버스바 같은 가공품은 이 조치의 대상이 아니에요.",
+    "cites": [
+     "S:src_proc_2026_12",
+     "S:src_annex_2026_12"
+    ]
+   },
+   {
+    "text": "SO-0001과 SO-0003은 무산소동 빌릿이 들어 있지만, 관세는 수입 물품의 세번(7407.10.50.10)으로 판단해서 제외돼요.",
+    "cites": [
+     "X:chg_copper_refined_2027:SO-0001",
+     "X:chg_copper_refined_2027:SO-0003",
+     "R:R-TAR-ARTICLE"
+    ]
+   },
+   {
+    "text": "SO-0013 버스바 주문은 미국 수입이 아니라서 제외돼요.",
+    "cites": [
+     "X:chg_copper_refined_2027:SO-0013"
+    ]
+   },
+   {
+    "text": "다만 SO-0001에는 별도 조치인 동 제품 50% 관세가 붙고, 추정 $186,000이며 우리 부담이에요.",
+    "cites": [
+     "F:f_8485636d35"
+    ]
+   },
+   {
+    "text": "SO-0003에도 같은 50% 관세가 붙고, 추정 $127,200이며 고객 부담이에요.",
+    "cites": [
+     "F:f_3f8a2f5e76"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": false,
+  "notice": null,
+  "escalateReason": "",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_findings",
+      "id": null,
+      "query": null,
+      "change_id": "chg_copper_refined_2027"
+     },
+     {
+      "tool": "get_exclusions",
+      "id": null,
+      "query": null,
+      "change_id": "chg_copper_refined_2027"
+     },
+     {
+      "tool": "get_change",
+      "id": null,
+      "query": null,
+      "change_id": "chg_copper_refined_2027"
+     },
+     {
+      "tool": "search_entities",
+      "id": null,
+      "query": "버스바",
+      "change_id": null
+     }
+    ]
+   },
+   {
+    "calls": [
+     {
+      "tool": "get_findings",
+      "id": null,
+      "query": null,
+      "change_id": "chg_copper_articles_2026_04"
+     }
+    ]
+   }
+  ],
+  "tokens": 36154,
+  "latencyMs": 14775,
+  "evidence": {
+   "S:src_proc_2026_12": " {\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"authority\":\"White House · Section 232\",\"kind\":\"TARIFF\",\"published_at\":\"2026-12-30\",\"effective_at\":\"2027-01-01\",\"source_ids\":[\"src_proc_2026_12\",\"src_annex_2026_12\"],\"origin\":\"PUBLIC\",\"summary\":\"정련동 4개, 동합금 괴 3개 세번에 15%. 2028-01-01부터 30%. 버스바·케이블 같은 가공품은 이 조치의 대상이 아니다.\",\"tariffs\":[{\"id\":\"tm_refined_15\",\"heading\":\"9903.82.27\",\"label\":\"정련동 15% (2027년)\",\"jurisdiction\":\"US\",\"hs_prefixes\":[\"7403.11.00\",\"7403.12.00\",\"7403.13.00\",\"7403.19.00\",\"7403.21.00\",\"7403.22.00\",\"7403.29.01\"],\"rate\":0.15,\"basis\":\"FULL_CUSTOMS_VALUE\",\"effective_from\":\"2027-01-01\",\"effective_to\":\"2028-01-01\",\"min_metal\":null,\"source_id\":\"src_proc_2026_12\",\"quote\":\"all imports of refined copper products, as set forth in the Annex to this proclamation, shall be subject to a 15 percent tariff.\"},{\"id\":\"tm_refined_30\",\"heading\":\"9903.82.27\",\"label\":\"정련동 30% (2028년부터)\",\"jurisdiction\":\"US\",\"hs_prefixes\":[\"7403.11.00\",\"7403.12.00\",\"7403.13.00\",\"7403.19.00\",\"7403.21.00\",\"7403.22.00\",\"7403.29.01\"],\"rate\":0.3,\"basis\":\"FULL_CUSTOMS_VALUE\",\"effective_from\":\"2028-01-01\",\"effective_to\":null,\"min_metal\":null,\"source_id\":\"src_proc_2026_12\",\"quote\":\"shall be subject to a 30 percent tariff with respect to goods entered for consumption\"}],\"controls\":[],\"listed\":[],\"gaps\":[]}",
+   "S:src_annex_2026_12": " {\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"authority\":\"White House · Section 232\",\"kind\":\"TARIFF\",\"published_at\":\"2026-12-30\",\"effective_at\":\"2027-01-01\",\"source_ids\":[\"src_proc_2026_12\",\"src_annex_2026_12\"],\"origin\":\"PUBLIC\",\"summary\":\"정련동 4개, 동합금 괴 3개 세번에 15%. 2028-01-01부터 30%. 버스바·케이블 같은 가공품은 이 조치의 대상이 아니다.\",\"tariffs\":[{\"id\":\"tm_refined_15\",\"heading\":\"9903.82.27\",\"label\":\"정련동 15% (2027년)\",\"jurisdiction\":\"US\",\"hs_prefixes\":[\"7403.11.00\",\"7403.12.00\",\"7403.13.00\",\"7403.19.00\",\"7403.21.00\",\"7403.22.00\",\"7403.29.01\"],\"rate\":0.15,\"basis\":\"FULL_CUSTOMS_VALUE\",\"effective_from\":\"2027-01-01\",\"effective_to\":\"2028-01-01\",\"min_metal\":null,\"source_id\":\"src_proc_2026_12\",\"quote\":\"all imports of refined copper products, as set forth in the Annex to this proclamation, shall be subject to a 15 percent tariff.\"},{\"id\":\"tm_refined_30\",\"heading\":\"9903.82.27\",\"label\":\"정련동 30% (2028년부터)\",\"jurisdiction\":\"US\",\"hs_prefixes\":[\"7403.11.00\",\"7403.12.00\",\"7403.13.00\",\"7403.19.00\",\"7403.21.00\",\"7403.22.00\",\"7403.29.01\"],\"rate\":0.3,\"basis\":\"FULL_CUSTOMS_VALUE\",\"effective_from\":\"2028-01-01\",\"effective_to\":null,\"min_metal\":null,\"source_id\":\"src_proc_2026_12\",\"quote\":\"shall be subject to a 30 percent tariff with respect to goods entered for consumption\"}],\"controls\":[],\"listed\":[],\"gaps\":[]}",
+   "X:chg_copper_refined_2027:SO-0001": " {\"cite\":\"X:chg_copper_refined_2027:SO-0001\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"order\":\"SO-0001\",\"item\":\"랙 전력 동 버스바\",\"hts\":\"7407.10.50.10\",\"reason\":\"대상 세번의 부품(무산소동 빌릿)이 들어 있지만 수입 물품 7407.10.50.10는 대상이 아님\",\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95}]}",
+   "X:chg_copper_refined_2027:SO-0003": " {\"cite\":\"X:chg_copper_refined_2027:SO-0003\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"order\":\"SO-0003\",\"item\":\"랙 전력 동 버스바\",\"hts\":\"7407.10.50.10\",\"reason\":\"대상 세번의 부품(무산소동 빌릿)이 들어 있지만 수입 물품 7407.10.50.10는 대상이 아님\",\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95}]}",
+   "R:R-TAR-ARTICLE": " {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "X:chg_copper_refined_2027:SO-0013": " {\"cite\":\"X:chg_copper_refined_2027:SO-0013\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"order\":\"SO-0013\",\"item\":\"랙 전력 동 버스바\",\"hts\":\"7407.10.50.10\",\"reason\":\"미국 수입이 아님\",\"rules\":[]}",
+   "F:f_8485636d35": " {\"cite\":\"F:f_8485636d35\",\"change\":{\"id\":\"chg_copper_articles_2026_04\",\"title\":\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"effective_at\":\"2026-04-06\",\"measures\":[\"동 제품 50%\",\"동 전선류 25%\"]},\"target\":\"SO-0001\",\"item\":\"랙 전력 동 버스바\",\"hts\":\"7407.10.50.10\",\"kind\":\"COST\",\"reason\":\"랙 전력 동 버스바(7407.10.50.10): 동 제품 50% 대상. 추정 통관일 2027-01-07.\",\"estimate_usd\":186000,\"formula\":\"1,200 × $310 × 50%\",\"payer\":\"우리 부담\",\"confidence\":0.8,\"needs_human\":[],\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9},{\"cite\":\"R:R-TAR-ONCE\",\"statement\":\"9903.82 계열 세번은 서로 배타적이라 한 물품에 하나만 적용한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-FULLVAL\",\"statement\":\"동 함량이 아니라 물품의 전체 과세가격에 세율을 곱한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-VAL-DECL\",\"statement\":\"과세가격은 주문 단가 × 수량으로 근사한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8},{\"cite\":\"R:R-TAR-PAYER\",\"statement\":\"DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}],\"path\":[\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"동 제품 50%\",\"7407.10.50.10\",\"랙 전력 동 버스바\",\"SO-0001\",\"Northvale Cloudworks Inc.\"],\"total_estimate_usd\":440325}",
+   "F:f_3f8a2f5e76": " {\"cite\":\"F:f_3f8a2f5e76\",\"change\":{\"id\":\"chg_copper_articles_2026_04\",\"title\":\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"effective_at\":\"2026-04-06\",\"measures\":[\"동 제품 50%\",\"동 전선류 25%\"]},\"target\":\"SO-0003\",\"item\":\"랙 전력 동 버스바\",\"hts\":\"7407.10.50.10\",\"kind\":\"COST\",\"reason\":\"랙 전력 동 버스바(7407.10.50.10): 동 제품 50% 대상. 추정 통관일 2027-01-26.\",\"estimate_usd\":127200,\"formula\":\"800 × $318 × 50%\",\"payer\":\"고객 부담\",\"confidence\":0.8,\"needs_human\":[],\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9},{\"cite\":\"R:R-TAR-ONCE\",\"statement\":\"9903.82 계열 세번은 서로 배타적이라 한 물품에 하나만 적용한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-FULLVAL\",\"statement\":\"동 함량이 아니라 물품의 전체 과세가격에 세율을 곱한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-VAL-DECL\",\"statement\":\"과세가격은 주문 단가 × 수량으로 근사한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8},{\"cite\":\"R:R-TAR-PAYER\",\"statement\":\"DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}],\"path\":[\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"동 제품 50%\",\"7407.10.50.10\",\"랙 전력 동 버스바\",\"SO-0003\",\"Pinecrest Hyperscale Labs LLC\"],\"total_estimate_usd\":440325}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "근거 요약에 버스바·케이블 같은 가공품은 정련동 관세 조치의 대상이 아니라고 명시되어 있어요."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "SO-0001과 SO-0003 모두 무산소동 빌릿이 들어 있지만, 수입 물품 7407.10.50.10이 대상이 아니라고 나와 있어요. 수입 물품의 세번으로 판단한다는 규칙도 근거에 있어요."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "SO-0013 버스바 주문의 제외 사유가 '미국 수입이 아님'으로 나와 있어요."
+   },
+   {
+    "index": 3,
+    "supported": true,
+    "why": "SO-0001에 별도 변경 건인 동 제품 50% 관세가 적용되고, 추정액은 $186,000, 부담자는 '우리 부담'으로 나와 있어요."
+   },
+   {
+    "index": 4,
+    "supported": true,
+    "why": "SO-0003에 동 제품 50% 관세가 적용되고, 추정액은 $127,200, 부담자는 '고객 부담'으로 나와 있어요."
+   }
+  ]
+ },
+ {
+  "id": "q02",
+  "question": "SO-0001에 붙는 추가 관세 추정액은 얼마고 누가 내?",
+  "sentences": [
+   {
+    "text": "SO-0001의 추가 관세는 186,000달러로 추정되고, 우리가 부담해요.",
+    "cites": [
+     "F:f_8485636d35",
+     "R:R-TAR-PAYER"
+    ]
+   },
+   {
+    "text": "랙 전력 동 버스바(7407.10.50.10)가 동 제품 50% 대상이라, 1,200 × $310 × 50%로 계산한 추정치예요.",
+    "cites": [
+     "F:f_8485636d35",
+     "R:R-TAR-FULLVAL",
+     "R:R-VAL-DECL"
+    ]
+   },
+   {
+    "text": "적용 여부는 미국 수입 통관 시점으로 판단하며, 추정 통관일은 2027-01-07이에요.",
+    "cites": [
+     "F:f_8485636d35",
+     "R:R-TAR-ENTRY"
+    ]
+   },
+   {
+    "text": "정련동·동합금 괴 15% 관세는 수입 물품의 세번이 대상이 아니라서 이 주문에는 해당하지 않아요.",
+    "cites": [
+     "X:chg_copper_refined_2027:SO-0001",
+     "R:R-TAR-ARTICLE"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": false,
+  "notice": null,
+  "escalateReason": "",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_findings",
+      "id": "SO-0001",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_exclusions",
+      "id": "SO-0001",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 9442,
+  "latencyMs": 8348,
+  "evidence": {
+   "F:f_8485636d35": " {\"cite\":\"F:f_8485636d35\",\"change\":{\"id\":\"chg_copper_articles_2026_04\",\"title\":\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"effective_at\":\"2026-04-06\",\"measures\":[\"동 제품 50%\",\"동 전선류 25%\"]},\"target\":\"SO-0001\",\"item\":\"랙 전력 동 버스바\",\"hts\":\"7407.10.50.10\",\"kind\":\"COST\",\"reason\":\"랙 전력 동 버스바(7407.10.50.10): 동 제품 50% 대상. 추정 통관일 2027-01-07.\",\"estimate_usd\":186000,\"formula\":\"1,200 × $310 × 50%\",\"payer\":\"우리 부담\",\"confidence\":0.8,\"needs_human\":[],\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9},{\"cite\":\"R:R-TAR-ONCE\",\"statement\":\"9903.82 계열 세번은 서로 배타적이라 한 물품에 하나만 적용한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-FULLVAL\",\"statement\":\"동 함량이 아니라 물품의 전체 과세가격에 세율을 곱한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-VAL-DECL\",\"statement\":\"과세가격은 주문 단가 × 수량으로 근사한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8},{\"cite\":\"R:R-TAR-PAYER\",\"statement\":\"DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}],\"path\":[\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"동 제품 50%\",\"7407.10.50.10\",\"랙 전력 동 버스바\",\"SO-0001\",\"Northvale Cloudworks Inc.\"],\"total_estimate_usd\":186000}",
+   "R:R-TAR-PAYER": " {\"code\":\"R-TAR-PAYER\",\"statement\":\"DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다\",\"rationale\":\"인코텀즈의 일반적인 관세 부담 구분. 실제 계약으로 확인해야 한다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8,\"source_ids\":[],\"params\":{\"ours\":[\"DDP\"]},\"review_after\":\"2027-06-30\"}",
+   "R:R-TAR-FULLVAL": " {\"code\":\"R-TAR-FULLVAL\",\"statement\":\"동 함량이 아니라 물품의 전체 과세가격에 세율을 곱한다\",\"rationale\":\"2026-04-06부터 금속 함량과 관계없이 full customs value에 적용된다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_proc_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "R:R-VAL-DECL": " {\"code\":\"R-VAL-DECL\",\"statement\":\"과세가격은 주문 단가 × 수량으로 근사한다\",\"rationale\":\"실제 신고가격은 운임·공제 항목에 따라 다르다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8,\"source_ids\":[],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "R:R-TAR-ENTRY": " {\"code\":\"R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"rationale\":\"포고문은 발효 시각 이후 entered for consumption 되는 물품에 적용한다. 통관일은 선적일 + 운송일수로 추정한다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9,\"source_ids\":[\"src_proc_2026_12\",\"src_proc_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "X:chg_copper_refined_2027:SO-0001": " {\"cite\":\"X:chg_copper_refined_2027:SO-0001\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"order\":\"SO-0001\",\"item\":\"랙 전력 동 버스바\",\"hts\":\"7407.10.50.10\",\"reason\":\"대상 세번의 부품(무산소동 빌릿)이 들어 있지만 수입 물품 7407.10.50.10는 대상이 아님\",\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95}]}",
+   "R:R-TAR-ARTICLE": " {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "근거에 SO-0001의 추정액 186,000달러(estimate_usd)와 부담 주체 '우리 부담'이 명시되어 있습니다."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "품목, HTS 7407.10.50.10, '동 제품 50%' 대상, 계산식 1,200 × $310 × 50%가 근거와 일치하며 추정치(estimate_usd)로 표시되어 있습니다."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "통관 시점 판단 규칙(R-TAR-ENTRY)과 추정 통관일 2027-01-07이 근거에 있습니다."
+   },
+   {
+    "index": 3,
+    "supported": true,
+    "why": "근거는 정련동·동합금 괴 15% 관세에 대해 수입 물품 7407.10.50.10이 대상이 아니어서 SO-0001에 해당하지 않음을 보여 줍니다."
+   }
+  ]
+ },
+ {
+  "id": "q03",
+  "question": "SO-0004 케이블은 왜 25% 관세 대상에서 빠졌어?",
+  "sentences": [
+   {
+    "text": "SO-0004의 경량 하이브리드 신호 케이블은 동 무게 비중이 8.1%로 기준인 15%에 못 미쳐서 동 제품 관세(동 전선류 25%) 대상에서 빠졌어요.",
+    "cites": [
+     "X:chg_copper_articles_2026_04:SO-0004"
+    ]
+   },
+   {
+    "text": "72·73·74·76류가 아닌 물품은 해당 금속 무게가 15% 이상일 때만 대상인데, 이 케이블의 세번은 8544.42.90.90이에요.",
+    "cites": [
+     "R:R-TAR-METAL15",
+     "X:chg_copper_articles_2026_04:SO-0004"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": false,
+  "notice": null,
+  "escalateReason": "",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_exclusions",
+      "id": "SO-0004",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_findings",
+      "id": "SO-0004",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 8586,
+  "latencyMs": 7210,
+  "evidence": {
+   "X:chg_copper_articles_2026_04:SO-0004": " {\"cite\":\"X:chg_copper_articles_2026_04:SO-0004\",\"change\":{\"id\":\"chg_copper_articles_2026_04\",\"title\":\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"effective_at\":\"2026-04-06\",\"measures\":[\"동 제품 50%\",\"동 전선류 25%\"]},\"order\":\"SO-0004\",\"item\":\"경량 하이브리드 신호 케이블\",\"hts\":\"8544.42.90.90\",\"reason\":\"동 무게 비중 8.1%로 15% 미만\",\"rules\":[{\"cite\":\"R:R-TAR-METAL15\",\"statement\":\"72·73·74·76류가 아닌 물품은 해당 금속 무게가 15% 이상일 때만 대상이다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95}]}",
+   "R:R-TAR-METAL15": " {\"code\":\"R-TAR-METAL15\",\"statement\":\"72·73·74·76류가 아닌 물품은 해당 금속 무게가 15% 이상일 때만 대상이다\",\"rationale\":\"Note 16(c)의 중량 기준.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{\"chapters_exempt_from_test\":[\"72\",\"73\",\"74\",\"76\"]},\"review_after\":\"2027-06-30\"}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "근거에 SO-0004의 품목명, 동 무게 비중 8.1%(15% 미만), 동 전선류 25% 조치가 있고, 15% 이상일 때만 대상이라는 규칙에 따라 제외가 뒷받침됩니다."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "15% 기준 규칙 문구가 R-TAR-METAL15와 일치하고, 해당 케이블의 세번 8544.42.90.90이 근거에 명시되어 있습니다."
+   }
+  ]
+ },
+ {
+  "id": "q04",
+  "question": "PO-0002는 왜 정련동 관세 대상이 아니야?",
+  "sentences": [
+   {
+    "text": "PO-0002는 추정 통관일인 2026-12-22이 정련동 관세 적용 기간 밖이라서 대상이 아니에요.",
+    "cites": [
+     "X:chg_copper_refined_2027:PO-0002"
+    ]
+   },
+   {
+    "text": "이 관세(2027년 15%)는 2027-01-01부터 시행돼요.",
+    "cites": [
+     "X:chg_copper_refined_2027:PO-0002"
+    ]
+   },
+   {
+    "text": "적용 여부는 선적일이 아니라 미국 수입 통관 시점으로 판단해요.",
+    "cites": [
+     "R:R-TAR-ENTRY",
+     "X:chg_copper_refined_2027:PO-0002"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": false,
+  "notice": null,
+  "escalateReason": "",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_exclusions",
+      "id": "PO-0002",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_findings",
+      "id": "PO-0002",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 8384,
+  "latencyMs": 7357,
+  "evidence": {
+   "X:chg_copper_refined_2027:PO-0002": " {\"cite\":\"X:chg_copper_refined_2027:PO-0002\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"order\":\"PO-0002\",\"item\":\"전기동 캐소드\",\"hts\":\"7403.11.00.00\",\"reason\":\"추정 통관일 2026-12-22이 적용 기간 밖\",\"rules\":[{\"cite\":\"R:R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9}]}",
+   "R:R-TAR-ENTRY": " {\"code\":\"R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"rationale\":\"포고문은 발효 시각 이후 entered for consumption 되는 물품에 적용한다. 통관일은 선적일 + 운송일수로 추정한다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9,\"source_ids\":[\"src_proc_2026_12\",\"src_proc_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "근거에 PO-0002의 사유가 '추정 통관일 2026-12-22이 적용 기간 밖'으로 명시되어 있고, 해당 변경은 정련동 관세예요. 적용 대상이 아니라는 결론도 이 사유에서 따라와요."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "근거의 변경 제목이 정련동·동합금 괴 15% 관세 시행이고, effective_at이 2027-01-01이며 조치에 '정련동 15% (2027년)'가 있어요."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "규칙 R-TAR-ENTRY에 선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다고 명시되어 있어요."
+   }
+  ]
+ },
+ {
+  "id": "q05",
+  "question": "PO-0004에는 왜 15%가 아니라 30%가 적용돼?",
+  "sentences": [
+   {
+    "text": "PO-0004는 추정 통관일이 2028-01-08이라서, 2027년 세율 15%가 아니라 2028년부터 적용되는 30%를 적용해요.",
+    "cites": [
+     "F:f_5bf8a74803"
+    ]
+   },
+   {
+    "text": "선적 예정일은 2027-12-15이지만 운송에 24일이 걸리고, 적용 여부는 선적일이 아니라 미국 수입 통관 시점으로 판단해요.",
+    "cites": [
+     "E:PO-0004",
+     "R:R-TAR-ENTRY"
+    ]
+   },
+   {
+    "text": "추정 관세는 20 × $10,600 × 30% = $63,600이고, 우리 부담으로 봐요.",
+    "cites": [
+     "F:f_5bf8a74803",
+     "R:R-TAR-PAYER"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": false,
+  "notice": null,
+  "escalateReason": "",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_findings",
+      "id": "PO-0004",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_exclusions",
+      "id": "PO-0004",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_entity",
+      "id": "PO-0004",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 9658,
+  "latencyMs": 8417,
+  "evidence": {
+   "F:f_5bf8a74803": " {\"cite\":\"F:f_5bf8a74803\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"target\":\"PO-0004\",\"item\":\"무산소동 빌릿\",\"hts\":\"7403.13.00.00\",\"kind\":\"COST\",\"reason\":\"무산소동 빌릿(7403.13.00.00): 정련동 30% (2028년부터) 대상. 추정 통관일 2028-01-08.\",\"estimate_usd\":63600,\"formula\":\"20 × $10,600 × 30%\",\"payer\":\"우리 부담\",\"confidence\":0.8,\"needs_human\":[],\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9},{\"cite\":\"R:R-TAR-ONCE\",\"statement\":\"9903.82 계열 세번은 서로 배타적이라 한 물품에 하나만 적용한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-FULLVAL\",\"statement\":\"동 함량이 아니라 물품의 전체 과세가격에 세율을 곱한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-VAL-DECL\",\"statement\":\"과세가격은 주문 단가 × 수량으로 근사한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8},{\"cite\":\"R:R-TAR-PAYER\",\"statement\":\"DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}],\"path\":[\"미국 정련동·동합금 괴 15% 관세 시행\",\"정련동 30% (2028년부터)\",\"7403.13.00.00\",\"무산소동 빌릿\",\"PO-0004\",\"Hanbit Servertech America Inc.\"],\"total_estimate_usd\":63600}",
+   "E:PO-0004": " {\"cite\":\"E:PO-0004\",\"type\":\"Order\",\"name\":\"PO-0004\",\"props\":{\"qty\":20,\"status\":\"PLANNED\",\"ship_to\":\"US\",\"incoterm\":\"FOB\",\"direction\":\"PURCHASE\",\"ship_date\":\"2027-12-15\",\"transit_days\":24,\"unit_price_usd\":10600},\"systems\":[\"ERP:PO-0004\"],\"links\":[{\"type\":\"BUYER\",\"from\":\"PO-0004\",\"to\":\"Hanbit Servertech America Inc.\"},{\"type\":\"END_USER\",\"from\":\"PO-0004\",\"to\":\"Hanbit Servertech America Inc.\"},{\"type\":\"OF_PRODUCT\",\"from\":\"PO-0004\",\"to\":\"무산소동 빌릿\"},{\"type\":\"SELLER\",\"from\":\"PO-0004\",\"to\":\"Andes Cobrizo Refineria SpA\"},{\"type\":\"SHIPS_TO\",\"from\":\"PO-0004\",\"to\":\"미국\"}]}",
+   "R:R-TAR-ENTRY": " {\"code\":\"R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"rationale\":\"포고문은 발효 시각 이후 entered for consumption 되는 물품에 적용한다. 통관일은 선적일 + 운송일수로 추정한다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9,\"source_ids\":[\"src_proc_2026_12\",\"src_proc_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "R:R-TAR-PAYER": " {\"code\":\"R-TAR-PAYER\",\"statement\":\"DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다\",\"rationale\":\"인코텀즈의 일반적인 관세 부담 구분. 실제 계약으로 확인해야 한다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8,\"source_ids\":[],\"params\":{\"ours\":[\"DDP\"]},\"review_after\":\"2027-06-30\"}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "근거에 추정 통관일 2028-01-08, 2027년 15%, 2028년부터 30%, PO-0004에 30% 적용이 모두 나와 있음."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "주문 데이터에 선적 예정(PLANNED) 선적일 2027-12-15와 운송 24일이 있고, 규칙에 통관 시점 기준 판단이 명시됨."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "근거에 산식 20 × $10,600 × 30%, 추정액 63,600달러, 부담 주체 '우리 부담'이 명시되어 있고 계산도 맞음."
+   }
+  ]
+ },
+ {
+  "id": "q06",
+  "question": "GPU 서버 안에 동 버스바가 들어 있는데 SO-0006에 동 관세가 안 붙는 이유는?",
+  "sentences": [
+   {
+    "text": "관세는 수입되는 물품의 세번에 붙는데, SO-0006의 수입 물품인 GPU 서버 8-Way(8471.50.01.50)는 동 제품 관세 대상 세번이 아니에요.",
+    "cites": [
+     "X:chg_copper_articles_2026_04:SO-0006",
+     "R:R-TAR-ARTICLE"
+    ]
+   },
+   {
+    "text": "내부 동 버스바와 내부 전원 케이블은 대상 세번의 부품이지만, 안에 든 부품의 세번으로 완제품에 과세하지는 않아요.",
+    "cites": [
+     "X:chg_copper_articles_2026_04:SO-0006",
+     "R:R-TAR-ARTICLE"
+    ]
+   },
+   {
+    "text": "대상 여부는 미국 HTS 8자리까지 일치하는지로 판단해요.",
+    "cites": [
+     "R:R-HS-8",
+     "X:chg_copper_articles_2026_04:SO-0006"
+    ]
+   },
+   {
+    "text": "2027-01-01 시행인 정련동·동합금 괴 관세도 같은 이유로, 이 서버의 세번이 대상이 아니라서 제외됐어요.",
+    "cites": [
+     "X:chg_copper_refined_2027:SO-0006"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": false,
+  "notice": null,
+  "escalateReason": "",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_findings",
+      "id": "SO-0006",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_exclusions",
+      "id": "SO-0006",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_entity",
+      "id": "SO-0006",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_rule",
+      "id": "R-TAR-ARTICLE",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 9618,
+  "latencyMs": 8576,
+  "evidence": {
+   "X:chg_copper_articles_2026_04:SO-0006": " {\"cite\":\"X:chg_copper_articles_2026_04:SO-0006\",\"change\":{\"id\":\"chg_copper_articles_2026_04\",\"title\":\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"effective_at\":\"2026-04-06\",\"measures\":[\"동 제품 50%\",\"동 전선류 25%\"]},\"order\":\"SO-0006\",\"item\":\"GPU 서버 8-Way\",\"hts\":\"8471.50.01.50\",\"reason\":\"대상 세번의 부품(내부 동 버스바, 내부 전원 케이블)이 들어 있지만 수입 물품 8471.50.01.50는 대상이 아님\",\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95}]}",
+   "R:R-TAR-ARTICLE": " {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"cite\":\"R:R-TAR-ARTICLE\",\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "R:R-HS-8": " {\"code\":\"R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"rationale\":\"Annex는 대상 물품을 8자리(일부 10자리) 세번으로 열거한다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98,\"source_ids\":[\"src_annex_2026_12\",\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"rationale\":\"Annex는 대상 물품을 8자리(일부 10자리) 세번으로 열거한다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98,\"source_ids\":[\"src_annex_2026_12\",\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "X:chg_copper_refined_2027:SO-0006": " {\"cite\":\"X:chg_copper_refined_2027:SO-0006\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"order\":\"SO-0006\",\"item\":\"GPU 서버 8-Way\",\"hts\":\"8471.50.01.50\",\"reason\":\"수입 물품 8471.50.01.50는 대상 세번이 아님\",\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95}]}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "근거에 관세는 수입 물품의 세번에 붙는다는 규칙이 있고, SO-0006의 GPU 서버 8-Way(8471.50.01.50)가 동 제품 관세 대상이 아니라고 명시되어 있습니다."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "내부 동 버스바와 전원 케이블이 대상 세번의 부품이라는 점과, 부품 세번으로 완제품에 과세하지 않는다는 규칙이 근거에 있습니다."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "R-HS-8 규칙이 미국 HTS 8자리 일치 여부로 판단한다고 명시합니다."
+   },
+   {
+    "index": 3,
+    "supported": true,
+    "why": "근거에 2027-01-01 시행 정련동·동합금 괴 관세와, 수입 물품 8471.50.01.50이 대상 세번이 아니라는 사유가 있습니다. 적용 규칙도 앞선 동 제품 관세 건과 같은 내용입니다."
+   }
+  ]
+ },
+ {
+  "id": "q07",
+  "question": "동 관세는 동 함량에 곱해, 전체 가격에 곱해?",
+  "sentences": [
+   {
+    "text": "동 함량이 아니라 물품의 전체 과세가격에 세율을 곱해요.",
+    "cites": [
+     "R:R-TAR-FULLVAL",
+     "S:src_proc_11021"
+    ]
+   },
+   {
+    "text": "동 함량은 곱하는 금액이 아니라 대상 판단에 쓰여서, 위 50%·25% 항목에는 동 무게 15% 이상이라는 조건이 붙어 있어요.",
+    "cites": [
+     "S:src_proc_11021",
+     "R:R-TAR-FULLVAL"
+    ]
+   }
+  ],
+  "removed": [
+   {
+    "text": "이 기준은 2026-04-06부터 적용되고, 동 바·선·판·관 등은 50%, 절연 전선 일부는 25%예요.",
+    "why": "조회하지 않은 인용: F:chg_copper_articles_2026_04"
+   }
+  ],
+  "escalate": false,
+  "notice": null,
+  "escalateReason": "",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_rule",
+      "id": "R-TAR-FULLVAL",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_change",
+      "id": null,
+      "query": null,
+      "change_id": "chg_copper_articles_2026_04"
+     }
+    ]
+   }
+  ],
+  "tokens": 8098,
+  "latencyMs": 6267,
+  "evidence": {
+   "R:R-TAR-FULLVAL": " {\"cite\":\"R:R-TAR-FULLVAL\",\"code\":\"R-TAR-FULLVAL\",\"statement\":\"동 함량이 아니라 물품의 전체 과세가격에 세율을 곱한다\",\"rationale\":\"2026-04-06부터 금속 함량과 관계없이 full customs value에 적용된다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_proc_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "S:src_proc_11021": " {\"id\":\"chg_copper_articles_2026_04\",\"title\":\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"authority\":\"White House · Section 232\",\"kind\":\"TARIFF\",\"published_at\":\"2026-04-02\",\"effective_at\":\"2026-04-06\",\"source_ids\":[\"src_proc_11021\",\"src_annex_11021\"],\"origin\":\"PUBLIC\",\"summary\":\"동 바·선·판·관 등은 50%, 절연 전선 일부는 동 무게가 15% 이상일 때 25%. 동 함량이 아니라 전체 과세가격에 곱한다.\",\"tariffs\":[{\"id\":\"tm_copper_50\",\"heading\":\"Note 16(c)(v)\",\"label\":\"동 제품 50%\",\"jurisdiction\":\"US\",\"hs_prefixes\":[\"7406.10.00\",\"7406.20.00\",\"7407.10.15\",\"7407.10.30\",\"7407.10.50\",\"7407.21.15\",\"7407.21.30\",\"7407.21.50\",\"7407.21.70\",\"7407.21.90\",\"7407.29.16\",\"7407.29.34\",\"7407.29.38\",\"7407.29.40\",\"7407.29.50\",\"7408.11.30\",\"7408.11.60\",\"7408.19.00\",\"7408.21.00\",\"7408.22.10\",\"7408.22.50\",\"7408.29.10\",\"7408.29.50\",\"7409.11.10\",\"7409.11.50\",\"7409.19.10\",\"7409.19.50\",\"7409.19.90\",\"7409.21.00\",\"7409.29.00\",\"7409.31.10\",\"7409.31.50\",\"7409.31.90\",\"7409.39.10\",\"7409.39.50\",\"7409.39.90\",\"7409.40.00\",\"7409.90.10\",\"7409.90.50\",\"7409.90.90\",\"7410.11.00\",\"7410.12.00\",\"7410.21.30\",\"7410.21.60\",\"7410.22.00\",\"7411.10.10\",\"7411.10.50\",\"7411.21.10\",\"7411.21.50\",\"7411.22.00\",\"7411.29.10\",\"7411.29.50\",\"7412.10.00\",\"7412.20.00\",\"7413.00.10\",\"7413.00.50\",\"7413.00.90\",\"7415.10.00\",\"7415.21.00\",\"7415.29.00\",\"7415.33.05\",\"7415.33.10\",\"7415.33.80\",\"7415.39.00\",\"7418.10.00\",\"7418.20.10\",\"7418.20.50\",\"7419.20.00\",\"7419.80.03\",\"7419.80.06\",\"7419.80.09\",\"7419.80.15\",\"7419.80.16\",\"7419.80.17\",\"7419.80.30\",\"7419.80.50\"],\"rate\":0.5,\"basis\":\"FULL_CUSTOMS_VALUE\",\"effective_from\":\"2026-04-06\",\"effective_to\":null,\"min_metal\":{\"metal\":\"copper\",\"pct\":15},\"source_id\":\"src_proc_11021\",\"quote\":\"(a) 50 percent, unless a lower rate of duty applies pursuant to clause (2)(b) or (2)(c) of this proclamation\"},{\"id\":\"tm_copper_25\",\"heading\":\"Note 16(c)(viii)\",\"label\":\"동 전선류 25%\",\"jurisdiction\":\"US\",\"hs_prefixes\":[\"8544.42.10\",\"8544.42.20\",\"8544.42.90\",\"8544.49.10\"],\"rate\":0.25,\"basis\":\"FULL_CUSTOMS_VALUE\",\"effective_from\":\"2026-04-06\",\"effective_to\":null,\"min_metal\":{\"metal\":\"copper\",\"pct\":15},\"source_id\":\"src_proc_11021\",\"quote\":\"(a) 25 percent, unless a lower rate of duty applies pursuant to clause (3)(b)\"}],\"controls\":[],\"listed\":[],\"gaps\":[]}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "R-TAR-FULLVAL의 문구가 동 함량이 아닌 전체 과세가격에 세율을 곱한다고 그대로 명시합니다."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "50%·25% 두 항목 모두 basis가 FULL_CUSTOMS_VALUE이고 min_metal이 copper 15%라서, 함량은 적용 조건이고 곱하는 금액은 아니라는 내용이 뒷받침됩니다. 다만 '무게' 기준은 요약문에서 25% 전선에 대해서만 명시되고, 50% 항목은 같은 min_metal 필드를 근거로 읽은 것입니다."
+   }
+  ]
+ },
+ {
+  "id": "q08",
+  "question": "정련동 관세로 우리 미국 법인이 부담할 추정 총액은?",
+  "sentences": [
+   {
+    "text": "정련동 관세로 미국 법인(Hanbit Servertech America Inc.)이 부담할 추정 총액은 170250 USD예요.",
+    "cites": [
+     "F:f_2d93587c2a",
+     "F:f_3bc2000dce",
+     "F:f_5bf8a74803"
+    ]
+   },
+   {
+    "text": "2027년 15% 적용분은 PO-0001이 추정 59400 USD(추정 통관일 2027-01-05), PO-0003이 추정 47250 USD(추정 통관일 2027-02-08)예요.",
+    "cites": [
+     "F:f_3bc2000dce",
+     "F:f_2d93587c2a"
+    ]
+   },
+   {
+    "text": "총액에는 2028년부터의 30%를 적용한 PO-0004의 추정 63600 USD(추정 통관일 2028-01-08)도 들어 있어요.",
+    "cites": [
+     "F:f_5bf8a74803"
+    ]
+   },
+   {
+    "text": "과세가격을 주문 단가 × 수량으로 근사한 추정치이고, 적용 여부는 선적일이 아니라 미국 수입 통관 시점으로 판단해요.",
+    "cites": [
+     "R:R-VAL-DECL",
+     "R:R-TAR-ENTRY"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": false,
+  "notice": null,
+  "escalateReason": "",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_findings",
+      "id": null,
+      "query": null,
+      "change_id": "chg_copper_refined_2027"
+     }
+    ]
+   }
+  ],
+  "tokens": 10410,
+  "latencyMs": 7786,
+  "evidence": {
+   "F:f_2d93587c2a": " {\"cite\":\"F:f_2d93587c2a\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"target\":\"PO-0003\",\"item\":\"무산소동 빌릿\",\"hts\":\"7403.13.00.00\",\"kind\":\"COST\",\"reason\":\"무산소동 빌릿(7403.13.00.00): 정련동 15% (2027년) 대상. 추정 통관일 2027-02-08.\",\"estimate_usd\":47250,\"formula\":\"30 × $10,500 × 15%\",\"payer\":\"우리 부담\",\"confidence\":0.8,\"needs_human\":[],\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9},{\"cite\":\"R:R-TAR-ONCE\",\"statement\":\"9903.82 계열 세번은 서로 배타적이라 한 물품에 하나만 적용한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-FULLVAL\",\"statement\":\"동 함량이 아니라 물품의 전체 과세가격에 세율을 곱한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-VAL-DECL\",\"statement\":\"과세가격은 주문 단가 × 수량으로 근사한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8},{\"cite\":\"R:R-TAR-PAYER\",\"statement\":\"DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}],\"path\":[\"미국 정련동·동합금 괴 15% 관세 시행\",\"정련동 15% (2027년)\",\"7403.13.00.00\",\"무산소동 빌릿\",\"PO-0003\",\"Hanbit Servertech America Inc.\"],\"total_estimate_usd\":170250}",
+   "F:f_3bc2000dce": " {\"cite\":\"F:f_3bc2000dce\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"target\":\"PO-0001\",\"item\":\"전기동 캐소드\",\"hts\":\"7403.11.00.00\",\"kind\":\"COST\",\"reason\":\"전기동 캐소드(7403.11.00.00): 정련동 15% (2027년) 대상. 추정 통관일 2027-01-05.\",\"estimate_usd\":59400,\"formula\":\"40 × $9,900 × 15%\",\"payer\":\"우리 부담\",\"confidence\":0.8,\"needs_human\":[],\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9},{\"cite\":\"R:R-TAR-ONCE\",\"statement\":\"9903.82 계열 세번은 서로 배타적이라 한 물품에 하나만 적용한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-FULLVAL\",\"statement\":\"동 함량이 아니라 물품의 전체 과세가격에 세율을 곱한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-VAL-DECL\",\"statement\":\"과세가격은 주문 단가 × 수량으로 근사한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8},{\"cite\":\"R:R-TAR-PAYER\",\"statement\":\"DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}],\"path\":[\"미국 정련동·동합금 괴 15% 관세 시행\",\"정련동 15% (2027년)\",\"7403.11.00.00\",\"전기동 캐소드\",\"PO-0001\",\"Hanbit Servertech America Inc.\"],\"total_estimate_usd\":170250}",
+   "F:f_5bf8a74803": " {\"cite\":\"F:f_5bf8a74803\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"target\":\"PO-0004\",\"item\":\"무산소동 빌릿\",\"hts\":\"7403.13.00.00\",\"kind\":\"COST\",\"reason\":\"무산소동 빌릿(7403.13.00.00): 정련동 30% (2028년부터) 대상. 추정 통관일 2028-01-08.\",\"estimate_usd\":63600,\"formula\":\"20 × $10,600 × 30%\",\"payer\":\"우리 부담\",\"confidence\":0.8,\"needs_human\":[],\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9},{\"cite\":\"R:R-TAR-ONCE\",\"statement\":\"9903.82 계열 세번은 서로 배타적이라 한 물품에 하나만 적용한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-FULLVAL\",\"statement\":\"동 함량이 아니라 물품의 전체 과세가격에 세율을 곱한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-VAL-DECL\",\"statement\":\"과세가격은 주문 단가 × 수량으로 근사한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8},{\"cite\":\"R:R-TAR-PAYER\",\"statement\":\"DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}],\"path\":[\"미국 정련동·동합금 괴 15% 관세 시행\",\"정련동 30% (2028년부터)\",\"7403.13.00.00\",\"무산소동 빌릿\",\"PO-0004\",\"Hanbit Servertech America Inc.\"],\"total_estimate_usd\":170250}",
+   "R:R-VAL-DECL": " {\"code\":\"R-VAL-DECL\",\"statement\":\"과세가격은 주문 단가 × 수량으로 근사한다\",\"rationale\":\"실제 신고가격은 운임·공제 항목에 따라 다르다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8,\"source_ids\":[],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-VAL-DECL\",\"statement\":\"과세가격은 주문 단가 × 수량으로 근사한다\",\"rationale\":\"실제 신고가격은 운임·공제 항목에 따라 다르다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8,\"source_ids\":[],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-VAL-DECL\",\"statement\":\"과세가격은 주문 단가 × 수량으로 근사한다\",\"rationale\":\"실제 신고가격은 운임·공제 항목에 따라 다르다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8,\"source_ids\":[],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "R:R-TAR-ENTRY": " {\"code\":\"R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"rationale\":\"포고문은 발효 시각 이후 entered for consumption 되는 물품에 적용한다. 통관일은 선적일 + 운송일수로 추정한다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9,\"source_ids\":[\"src_proc_2026_12\",\"src_proc_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"rationale\":\"포고문은 발효 시각 이후 entered for consumption 되는 물품에 적용한다. 통관일은 선적일 + 운송일수로 추정한다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9,\"source_ids\":[\"src_proc_2026_12\",\"src_proc_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"rationale\":\"포고문은 발효 시각 이후 entered for consumption 되는 물품에 적용한다. 통관일은 선적일 + 운송일수로 추정한다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9,\"source_ids\":[\"src_proc_2026_12\",\"src_proc_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "세 기록 모두 총 추정액 170250 USD, 우리 부담, 경로에 Hanbit Servertech America Inc.가 있어요. 개별 추정액 합(59400+47250+63600)도 170250으로 일치해요."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "PO-0001은 59400 USD, 통관일 2027-01-05이고 PO-0003은 47250 USD, 통관일 2027-02-08이에요. 둘 다 2027년 15% 적용분이에요."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "PO-0004는 2028년부터의 30% 대상으로 63600 USD, 통관일 2028-01-08이에요. 같은 변경 건의 기록에 총액 170250이 함께 표시되어 있어요."
+   },
+   {
+    "index": 3,
+    "supported": true,
+    "why": "R-VAL-DECL이 주문 단가 × 수량 근사를, R-TAR-ENTRY가 선적일이 아닌 미국 수입 통관 시점 판단을 명시해요."
+   }
+  ]
+ },
+ {
+  "id": "q09",
+  "question": "케이블의 동 무게 기준은 몇 퍼센트야?",
+  "sentences": [
+   {
+    "text": "케이블의 동 무게 기준은 15% 이상이에요.",
+    "cites": [
+     "R:R-TAR-METAL15",
+     "S:src_proc_11021",
+     "S:src_annex_11021"
+    ]
+   },
+   {
+    "text": "절연 전선 일부(HTS 8544.42.10, 8544.42.20, 8544.42.90, 8544.49.10)는 이 기준을 넘으면 25% 대상이고, 세율은 동 함량이 아니라 전체 과세가격에 곱해요.",
+    "cites": [
+     "S:src_proc_11021",
+     "S:src_annex_11021"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": false,
+  "notice": null,
+  "escalateReason": "",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_rule",
+      "id": "R-TAR-METAL15",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_change",
+      "id": null,
+      "query": null,
+      "change_id": "chg_copper_articles_2026_04"
+     }
+    ]
+   }
+  ],
+  "tokens": 8141,
+  "latencyMs": 6571,
+  "evidence": {
+   "R:R-TAR-METAL15": " {\"cite\":\"R:R-TAR-METAL15\",\"code\":\"R-TAR-METAL15\",\"statement\":\"72·73·74·76류가 아닌 물품은 해당 금속 무게가 15% 이상일 때만 대상이다\",\"rationale\":\"Note 16(c)의 중량 기준.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{\"chapters_exempt_from_test\":[\"72\",\"73\",\"74\",\"76\"]},\"review_after\":\"2027-06-30\"}",
+   "S:src_proc_11021": " {\"id\":\"chg_copper_articles_2026_04\",\"title\":\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"authority\":\"White House · Section 232\",\"kind\":\"TARIFF\",\"published_at\":\"2026-04-02\",\"effective_at\":\"2026-04-06\",\"source_ids\":[\"src_proc_11021\",\"src_annex_11021\"],\"origin\":\"PUBLIC\",\"summary\":\"동 바·선·판·관 등은 50%, 절연 전선 일부는 동 무게가 15% 이상일 때 25%. 동 함량이 아니라 전체 과세가격에 곱한다.\",\"tariffs\":[{\"id\":\"tm_copper_50\",\"heading\":\"Note 16(c)(v)\",\"label\":\"동 제품 50%\",\"jurisdiction\":\"US\",\"hs_prefixes\":[\"7406.10.00\",\"7406.20.00\",\"7407.10.15\",\"7407.10.30\",\"7407.10.50\",\"7407.21.15\",\"7407.21.30\",\"7407.21.50\",\"7407.21.70\",\"7407.21.90\",\"7407.29.16\",\"7407.29.34\",\"7407.29.38\",\"7407.29.40\",\"7407.29.50\",\"7408.11.30\",\"7408.11.60\",\"7408.19.00\",\"7408.21.00\",\"7408.22.10\",\"7408.22.50\",\"7408.29.10\",\"7408.29.50\",\"7409.11.10\",\"7409.11.50\",\"7409.19.10\",\"7409.19.50\",\"7409.19.90\",\"7409.21.00\",\"7409.29.00\",\"7409.31.10\",\"7409.31.50\",\"7409.31.90\",\"7409.39.10\",\"7409.39.50\",\"7409.39.90\",\"7409.40.00\",\"7409.90.10\",\"7409.90.50\",\"7409.90.90\",\"7410.11.00\",\"7410.12.00\",\"7410.21.30\",\"7410.21.60\",\"7410.22.00\",\"7411.10.10\",\"7411.10.50\",\"7411.21.10\",\"7411.21.50\",\"7411.22.00\",\"7411.29.10\",\"7411.29.50\",\"7412.10.00\",\"7412.20.00\",\"7413.00.10\",\"7413.00.50\",\"7413.00.90\",\"7415.10.00\",\"7415.21.00\",\"7415.29.00\",\"7415.33.05\",\"7415.33.10\",\"7415.33.80\",\"7415.39.00\",\"7418.10.00\",\"7418.20.10\",\"7418.20.50\",\"7419.20.00\",\"7419.80.03\",\"7419.80.06\",\"7419.80.09\",\"7419.80.15\",\"7419.80.16\",\"7419.80.17\",\"7419.80.30\",\"7419.80.50\"],\"rate\":0.5,\"basis\":\"FULL_CUSTOMS_VALUE\",\"effective_from\":\"2026-04-06\",\"effective_to\":null,\"min_metal\":{\"metal\":\"copper\",\"pct\":15},\"source_id\":\"src_proc_11021\",\"quote\":\"(a) 50 percent, unless a lower rate of duty applies pursuant to clause (2)(b) or (2)(c) of this proclamation\"},{\"id\":\"tm_copper_25\",\"heading\":\"Note 16(c)(viii)\",\"label\":\"동 전선류 25%\",\"jurisdiction\":\"US\",\"hs_prefixes\":[\"8544.42.10\",\"8544.42.20\",\"8544.42.90\",\"8544.49.10\"],\"rate\":0.25,\"basis\":\"FULL_CUSTOMS_VALUE\",\"effective_from\":\"2026-04-06\",\"effective_to\":null,\"min_metal\":{\"metal\":\"copper\",\"pct\":15},\"source_id\":\"src_proc_11021\",\"quote\":\"(a) 25 percent, unless a lower rate of duty applies pursuant to clause (3)(b)\"}],\"controls\":[],\"listed\":[],\"gaps\":[]}",
+   "S:src_annex_11021": " {\"id\":\"chg_copper_articles_2026_04\",\"title\":\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"authority\":\"White House · Section 232\",\"kind\":\"TARIFF\",\"published_at\":\"2026-04-02\",\"effective_at\":\"2026-04-06\",\"source_ids\":[\"src_proc_11021\",\"src_annex_11021\"],\"origin\":\"PUBLIC\",\"summary\":\"동 바·선·판·관 등은 50%, 절연 전선 일부는 동 무게가 15% 이상일 때 25%. 동 함량이 아니라 전체 과세가격에 곱한다.\",\"tariffs\":[{\"id\":\"tm_copper_50\",\"heading\":\"Note 16(c)(v)\",\"label\":\"동 제품 50%\",\"jurisdiction\":\"US\",\"hs_prefixes\":[\"7406.10.00\",\"7406.20.00\",\"7407.10.15\",\"7407.10.30\",\"7407.10.50\",\"7407.21.15\",\"7407.21.30\",\"7407.21.50\",\"7407.21.70\",\"7407.21.90\",\"7407.29.16\",\"7407.29.34\",\"7407.29.38\",\"7407.29.40\",\"7407.29.50\",\"7408.11.30\",\"7408.11.60\",\"7408.19.00\",\"7408.21.00\",\"7408.22.10\",\"7408.22.50\",\"7408.29.10\",\"7408.29.50\",\"7409.11.10\",\"7409.11.50\",\"7409.19.10\",\"7409.19.50\",\"7409.19.90\",\"7409.21.00\",\"7409.29.00\",\"7409.31.10\",\"7409.31.50\",\"7409.31.90\",\"7409.39.10\",\"7409.39.50\",\"7409.39.90\",\"7409.40.00\",\"7409.90.10\",\"7409.90.50\",\"7409.90.90\",\"7410.11.00\",\"7410.12.00\",\"7410.21.30\",\"7410.21.60\",\"7410.22.00\",\"7411.10.10\",\"7411.10.50\",\"7411.21.10\",\"7411.21.50\",\"7411.22.00\",\"7411.29.10\",\"7411.29.50\",\"7412.10.00\",\"7412.20.00\",\"7413.00.10\",\"7413.00.50\",\"7413.00.90\",\"7415.10.00\",\"7415.21.00\",\"7415.29.00\",\"7415.33.05\",\"7415.33.10\",\"7415.33.80\",\"7415.39.00\",\"7418.10.00\",\"7418.20.10\",\"7418.20.50\",\"7419.20.00\",\"7419.80.03\",\"7419.80.06\",\"7419.80.09\",\"7419.80.15\",\"7419.80.16\",\"7419.80.17\",\"7419.80.30\",\"7419.80.50\"],\"rate\":0.5,\"basis\":\"FULL_CUSTOMS_VALUE\",\"effective_from\":\"2026-04-06\",\"effective_to\":null,\"min_metal\":{\"metal\":\"copper\",\"pct\":15},\"source_id\":\"src_proc_11021\",\"quote\":\"(a) 50 percent, unless a lower rate of duty applies pursuant to clause (2)(b) or (2)(c) of this proclamation\"},{\"id\":\"tm_copper_25\",\"heading\":\"Note 16(c)(viii)\",\"label\":\"동 전선류 25%\",\"jurisdiction\":\"US\",\"hs_prefixes\":[\"8544.42.10\",\"8544.42.20\",\"8544.42.90\",\"8544.49.10\"],\"rate\":0.25,\"basis\":\"FULL_CUSTOMS_VALUE\",\"effective_from\":\"2026-04-06\",\"effective_to\":null,\"min_metal\":{\"metal\":\"copper\",\"pct\":15},\"source_id\":\"src_proc_11021\",\"quote\":\"(a) 25 percent, unless a lower rate of duty applies pursuant to clause (3)(b)\"}],\"controls\":[],\"listed\":[],\"gaps\":[]}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "규칙(72·73·74·76류 외 물품은 금속 무게 15% 이상일 때만 대상)과 관세 항목(8544 전선류의 동 최소 15%, 요약의 '15% 이상')이 뒷받침합니다."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "네 개의 HTS 코드, 25% 세율, 동 15% 기준, 전체 과세가격 적용이 모두 근거에 있습니다. '기준을 넘으면'은 '15% 이상' 기준을 충족한다는 뜻으로 읽었습니다. 원문에는 더 낮은 세율이 적용되는 예외 단서가 있으나 문장의 내용과 충돌하지 않습니다."
+   }
+  ]
+ },
+ {
+  "id": "q10",
+  "question": "SO-0003 관세는 누가 부담하는 걸로 계산했어?",
+  "sentences": [
+   {
+    "text": "SO-0003의 관세는 고객 부담으로 계산했어요.",
+    "cites": [
+     "F:f_3f8a2f5e76"
+    ]
+   },
+   {
+    "text": "이 주문은 FOB 조건의 판매이고, DDP 판매나 우리 법인의 수입이 아니면 고객 부담으로 보는 규칙을 적용했어요.",
+    "cites": [
+     "E:SO-0003",
+     "R:R-TAR-PAYER"
+    ]
+   },
+   {
+    "text": "이 규칙은 개발 단계의 가정(신뢰도 0.8)이라 실제 계약으로 확인해야 해요.",
+    "cites": [
+     "R:R-TAR-PAYER"
+    ]
+   },
+   {
+    "text": "관세액은 800 × $318 × 50%로 계산한 추정 $127,200이에요.",
+    "cites": [
+     "F:f_3f8a2f5e76"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": false,
+  "notice": null,
+  "escalateReason": "",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_findings",
+      "id": "SO-0003",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_exclusions",
+      "id": "SO-0003",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_entity",
+      "id": "SO-0003",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_rule",
+      "id": "R-TAR-PAYER",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 9866,
+  "latencyMs": 7435,
+  "evidence": {
+   "F:f_3f8a2f5e76": " {\"cite\":\"F:f_3f8a2f5e76\",\"change\":{\"id\":\"chg_copper_articles_2026_04\",\"title\":\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"effective_at\":\"2026-04-06\",\"measures\":[\"동 제품 50%\",\"동 전선류 25%\"]},\"target\":\"SO-0003\",\"item\":\"랙 전력 동 버스바\",\"hts\":\"7407.10.50.10\",\"kind\":\"COST\",\"reason\":\"랙 전력 동 버스바(7407.10.50.10): 동 제품 50% 대상. 추정 통관일 2027-01-26.\",\"estimate_usd\":127200,\"formula\":\"800 × $318 × 50%\",\"payer\":\"고객 부담\",\"confidence\":0.8,\"needs_human\":[],\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9},{\"cite\":\"R:R-TAR-ONCE\",\"statement\":\"9903.82 계열 세번은 서로 배타적이라 한 물품에 하나만 적용한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-FULLVAL\",\"statement\":\"동 함량이 아니라 물품의 전체 과세가격에 세율을 곱한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-VAL-DECL\",\"statement\":\"과세가격은 주문 단가 × 수량으로 근사한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8},{\"cite\":\"R:R-TAR-PAYER\",\"statement\":\"DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}],\"path\":[\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"동 제품 50%\",\"7407.10.50.10\",\"랙 전력 동 버스바\",\"SO-0003\",\"Pinecrest Hyperscale Labs LLC\"],\"total_estimate_usd\":127200}",
+   "E:SO-0003": " {\"cite\":\"E:SO-0003\",\"type\":\"Order\",\"name\":\"SO-0003\",\"props\":{\"qty\":800,\"status\":\"OPEN\",\"ship_to\":\"US\",\"incoterm\":\"FOB\",\"direction\":\"SALE\",\"ship_date\":\"2027-01-08\",\"transit_days\":18,\"unit_price_usd\":318},\"systems\":[\"ERP:SO-0003\"],\"links\":[{\"type\":\"BUYER\",\"from\":\"SO-0003\",\"to\":\"Pinecrest Hyperscale Labs LLC\"},{\"type\":\"END_USER\",\"from\":\"SO-0003\",\"to\":\"Pinecrest Hyperscale Labs LLC\"},{\"type\":\"OF_PRODUCT\",\"from\":\"SO-0003\",\"to\":\"랙 전력 동 버스바\"},{\"type\":\"SELLER\",\"from\":\"SO-0003\",\"to\":\"한빛서버텍\"},{\"type\":\"SHIPS_TO\",\"from\":\"SO-0003\",\"to\":\"미국\"}]}",
+   "R:R-TAR-PAYER": " {\"code\":\"R-TAR-PAYER\",\"statement\":\"DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다\",\"rationale\":\"인코텀즈의 일반적인 관세 부담 구분. 실제 계약으로 확인해야 한다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8,\"source_ids\":[],\"params\":{\"ours\":[\"DDP\"]},\"review_after\":\"2027-06-30\"} {\"cite\":\"R:R-TAR-PAYER\",\"code\":\"R-TAR-PAYER\",\"statement\":\"DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다\",\"rationale\":\"인코텀즈의 일반적인 관세 부담 구분. 실제 계약으로 확인해야 한다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8,\"source_ids\":[],\"params\":{\"ours\":[\"DDP\"]},\"review_after\":\"2027-06-30\"}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "근거의 SO-0003 항목에 payer가 '고객 부담'으로 명시되어 있고, 동 제품 관세 계산 결과임이 확인됩니다."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "E:SO-0003에 incoterm FOB, direction SALE이 있고, R-TAR-PAYER는 DDP 판매와 우리 법인 수입 외의 조건을 고객 부담으로 봅니다. FOB 판매에 이 규칙을 적용한 결과와 일치합니다."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "R-TAR-PAYER의 author_type은 DEV_ASSUMPTION, 신뢰도는 0.8이며, rationale에 실제 계약으로 확인해야 한다고 적혀 있습니다."
+   },
+   {
+    "index": 3,
+    "supported": true,
+    "why": "근거의 formula '800 × $318 × 50%'와 estimate_usd 127200이 문장과 일치합니다."
+   }
+  ]
+ },
+ {
+  "id": "q11",
+  "question": "SO-0012는 배송지가 독일인데 왜 걸렸어?",
+  "sentences": [
+   {
+    "text": "배송지 독일 때문이 아니라, 최종 사용자 Rheintal Rechenwerk GmbH의 최종 모회사 Qinghe Xingtu Compute Group이 중국에 있어서 라이선스가 필요할 수 있다고 걸렸어요(심사 방향은 거부 추정).",
+    "cites": [
+     "F:f_680f1f5ad8"
+    ]
+   },
+   {
+    "text": "지분 경로는 Rheintal Rechenwerk GmbH → Rheintal Beteiligung B.V. → Qinghe Xingtu Compute Group이고, 최종 모회사는 50% 초과 지분을 따라 끝까지 올라가 찾는다는 가정 규칙을 썼어요.",
+    "cites": [
+     "F:f_680f1f5ad8",
+     "R:R-OWN-01"
+    ]
+   },
+   {
+    "text": "주문한 GPU 서버 8-Way에는 3A090.a에 해당하는 AI 가속기가 들어가 4A090 후보로 보며, 한국에서 조립한 서버에도 EAR이 적용된다고 가정했어요.",
+    "cites": [
+     "F:f_680f1f5ad8",
+     "R:R-ECCN-INCORP",
+     "R:R-EAR-SCOPE"
+    ]
+   },
+   {
+    "text": "이 주문은 아직 OPEN이고 선적 예정일은 2027-01-16로, 해당 통제 개편의 시행일 2026-11-19 이후예요.",
+    "cites": [
+     "E:SO-0012",
+     "F:f_680f1f5ad8"
+    ]
+   },
+   {
+    "text": "동 관세 두 건은 미국 수입이 아니라서, 가상 제재 목록 등재 건은 거래 상대가 등재 대상과 연결되지 않아서 영향 대상에서 빠졌어요.",
+    "cites": [
+     "X:chg_copper_articles_2026_04:SO-0012",
+     "X:chg_copper_refined_2027:SO-0012",
+     "X:chg_listing_sim:SO-0012"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": true,
+  "notice": null,
+  "escalateReason": "SO-0012: 가정 규칙 사용: R-EAR-SCOPE, R-OWN-01 · LICENSE 판정이 걸린 건이라 사람 검토가 필요해요. 가정 규칙(R-EAR-SCOPE, R-OWN-01)에 기댄 결과이고 신뢰도는 0.75예요. 라이선스 필요 여부와 선적 가능 여부는 여기서 결론 내리지 않아요.",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_findings",
+      "id": "SO-0012",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_exclusions",
+      "id": "SO-0012",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_entity",
+      "id": "SO-0012",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 9707,
+  "latencyMs": 10969,
+  "evidence": {
+   "F:f_680f1f5ad8": " {\"cite\":\"F:f_680f1f5ad8\",\"change\":{\"id\":\"chg_ai_chip_2026_11\",\"title\":\"첨단 AI 칩 목적지·최종 모회사 통제 개편\",\"effective_at\":\"2026-11-19\",\"measures\":[]},\"target\":\"SO-0012\",\"item\":\"GPU 서버 8-Way\",\"hts\":\"8471.50.01.50\",\"kind\":\"LICENSE\",\"reason\":\"라이선스 필요 가능성. 최종 사용자 Rheintal Rechenwerk GmbH의 최종 모회사 Qinghe Xingtu Compute Group가 중국 소재. 심사 방향: 거부 추정.\",\"estimate_usd\":null,\"formula\":null,\"payer\":null,\"confidence\":0.75,\"needs_human\":[\"가정 규칙 사용: R-EAR-SCOPE, R-OWN-01\"],\"rules\":[{\"cite\":\"R:R-ECCN-INCORP\",\"statement\":\"3A090 칩이 들어간 서버는 4A090 후보로 본다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.85},{\"cite\":\"R:R-EAR-SCOPE\",\"statement\":\"한국에서 조립한 서버도 미국 수출관리규정(EAR) 적용 대상이라고 가정한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75},{\"cite\":\"R:R-OWN-01\",\"statement\":\"최종 모회사는 50% 초과 지분을 따라 더 오를 수 없을 때까지 올라가 찾는다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75}],\"path\":[\"첨단 AI 칩 목적지·최종 모회사 통제 개편\",\"D:5·마카오 본사 또는 최종 모회사 통제\",\"3A090.a\",\"AI 가속기 모듈 A\",\"가속기 베이스보드 8-Way\",\"GPU 서버 8-Way\",\"SO-0012\",\"Rheintal Rechenwerk GmbH\",\"Rheintal Beteiligung B.V.\",\"Qinghe Xingtu Compute Group\",\"중국\"],\"total_estimate_usd\":0}",
+   "R:R-OWN-01": " {\"code\":\"R-OWN-01\",\"statement\":\"최종 모회사는 50% 초과 지분을 따라 더 오를 수 없을 때까지 올라가 찾는다\",\"rationale\":\"확인한 원문에는 ultimate parent의 지분율 정의가 없다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75,\"source_ids\":[],\"params\":{\"threshold_pct\":50,\"max_depth\":6},\"review_after\":\"2027-06-30\"}",
+   "R:R-ECCN-INCORP": " {\"code\":\"R-ECCN-INCORP\",\"statement\":\"3A090 칩이 들어간 서버는 4A090 후보로 본다\",\"rationale\":\"BIS는 4A090이 3A090 IC를 포함해야만 성립한다고 설명한다. 정확한 분류는 확인이 필요하다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.85,\"source_ids\":[\"src_bis_ifr\"],\"params\":{\"inherits\":{\"3A090.a\":\"4A090.a\",\"3A090.b\":\"4A090.b\"}},\"review_after\":\"2027-06-30\"}",
+   "R:R-EAR-SCOPE": " {\"code\":\"R-EAR-SCOPE\",\"statement\":\"한국에서 조립한 서버도 미국 수출관리규정(EAR) 적용 대상이라고 가정한다\",\"rationale\":\"칩의 원산지와 해외직접생산품 규칙에 따라 달라진다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75,\"source_ids\":[],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "E:SO-0012": " {\"cite\":\"E:SO-0012\",\"type\":\"Order\",\"name\":\"SO-0012\",\"props\":{\"qty\":20,\"status\":\"OPEN\",\"ship_to\":\"DE\",\"incoterm\":\"DAP\",\"direction\":\"SALE\",\"ship_date\":\"2027-01-16\",\"transit_days\":7,\"unit_price_usd\":251000},\"systems\":[\"ERP:SO-0012\"],\"links\":[{\"type\":\"BUYER\",\"from\":\"SO-0012\",\"to\":\"Rheintal Rechenwerk GmbH\"},{\"type\":\"END_USER\",\"from\":\"SO-0012\",\"to\":\"Rheintal Rechenwerk GmbH\"},{\"type\":\"OF_PRODUCT\",\"from\":\"SO-0012\",\"to\":\"GPU 서버 8-Way\"},{\"type\":\"SELLER\",\"from\":\"SO-0012\",\"to\":\"한빛서버텍\"},{\"type\":\"SHIPS_TO\",\"from\":\"SO-0012\",\"to\":\"독일\"}]}",
+   "X:chg_copper_articles_2026_04:SO-0012": " {\"cite\":\"X:chg_copper_articles_2026_04:SO-0012\",\"change\":{\"id\":\"chg_copper_articles_2026_04\",\"title\":\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"effective_at\":\"2026-04-06\",\"measures\":[\"동 제품 50%\",\"동 전선류 25%\"]},\"order\":\"SO-0012\",\"item\":\"GPU 서버 8-Way\",\"hts\":\"8471.50.01.50\",\"reason\":\"미국 수입이 아님\",\"rules\":[]}",
+   "X:chg_copper_refined_2027:SO-0012": " {\"cite\":\"X:chg_copper_refined_2027:SO-0012\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"order\":\"SO-0012\",\"item\":\"GPU 서버 8-Way\",\"hts\":\"8471.50.01.50\",\"reason\":\"미국 수입이 아님\",\"rules\":[]}",
+   "X:chg_listing_sim:SO-0012": " {\"cite\":\"X:chg_listing_sim:SO-0012\",\"change\":{\"id\":\"chg_listing_sim\",\"title\":\"[가상] 제재 목록 신규 등재 2건\",\"effective_at\":\"2027-01-01\",\"measures\":[]},\"order\":\"SO-0012\",\"item\":\"GPU 서버 8-Way\",\"hts\":\"8471.50.01.50\",\"reason\":\"거래 상대가 등재 대상과 연결되지 않음\",\"rules\":[{\"cite\":\"R:R-SCR-COMMON\",\"statement\":\"Tech, Electronics, Trading 같은 흔한 단어는 이름 비교에서 비중을 낮춘다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}]}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": false,
+    "why": "최종 사용자, 최종 모회사의 중국 소재, 라이선스 필요 가능성, 거부 추정은 근거에 있습니다. 그러나 인용 근거에는 배송지가 독일이라는 정보가 없어 '배송지 독일 때문이 아니라'는 부분이 뒷받침되지 않습니다."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "지분 경로는 F의 path에 있고, 50% 초과 지분을 따라 올라가는 가정 규칙(R-OWN-01, DEV_ASSUMPTION)의 사용도 근거에 있습니다."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "path에서 3A090.a AI 가속기 모듈이 GPU 서버 8-Way에 포함됩니다. 4A090 후보 판단 규칙과 EAR 적용 가정도 근거에 있습니다."
+   },
+   {
+    "index": 3,
+    "supported": true,
+    "why": "상태 OPEN, 선적 예정일 2027-01-16, 통제 개편 시행일 2026-11-19가 근거와 일치합니다."
+   },
+   {
+    "index": 4,
+    "supported": true,
+    "why": "동 관세 두 건은 '미국 수입이 아님', 가상 제재 목록 건은 '거래 상대가 등재 대상과 연결되지 않음'으로 제외 사유가 일치합니다."
+   }
+  ]
+ },
+ {
+  "id": "q12",
+  "question": "SO-0021 일본으로 그냥 보내도 돼?",
+  "sentences": [
+   {
+    "text": "SO-0021은 라이선스가 필요할 가능성이 있다고 잡혀 있어서, 일본행이라는 이유만으로 그냥 보내도 된다고 판단할 수 없고 사람 검토가 먼저 필요해요.",
+    "cites": [
+     "F:f_7f22581424",
+     "E:SO-0021"
+    ]
+   },
+   {
+    "text": "배송지는 일본이지만 최종 사용자 Rheintal Rechenwerk GmbH의 최종 모회사 Qinghe Xingtu Compute Group이 중국에 있고, 심사 방향은 '거부 추정'으로 나와 있어요.",
+    "cites": [
+     "E:SO-0021",
+     "F:f_7f22581424"
+    ]
+   },
+   {
+    "text": "근거가 된 첨단 AI 칩 통제 개편의 시행일은 2026-11-19이고, 이 주문의 선적 예정일은 2027-02-03이에요.",
+    "cites": [
+     "F:f_7f22581424",
+     "E:SO-0021"
+    ]
+   },
+   {
+    "text": "이 판정의 신뢰도는 0.75이고, 한국에서 조립한 서버도 EAR 적용 대상이라는 가정과 최종 모회사를 50% 초과 지분으로 따라간다는 가정을 썼어요.",
+    "cites": [
+     "F:f_7f22581424",
+     "R:R-EAR-SCOPE",
+     "R:R-OWN-01"
+    ]
+   },
+   {
+    "text": "동 관세 두 건과 [가상] 제재 목록 등재 건에서는 영향이 없다고 나왔지만, 이 라이선스 문제가 해소된다는 뜻은 아니에요.",
+    "cites": [
+     "X:chg_copper_articles_2026_04:SO-0021",
+     "X:chg_copper_refined_2027:SO-0021",
+     "X:chg_listing_sim:SO-0021",
+     "F:f_7f22581424"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": true,
+  "notice": null,
+  "escalateReason": "SO-0021: 가정 규칙 사용: R-EAR-SCOPE, R-OWN-01 · 법적 결론이나 출하 판단을 묻는 질문 · 선적 가능 여부를 묻는 질문이고 LICENSE 판정이 걸려 있어요. 개발 가정 규칙(R-EAR-SCOPE, R-OWN-01)에 기댄 판정이라, 담당자가 EAR 적용 여부, 최종 모회사 지분 구조, 라이선스 필요 여부를 확인해야 해요.",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_entity",
+      "id": "SO-0021",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_findings",
+      "id": "SO-0021",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_exclusions",
+      "id": "SO-0021",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 9784,
+  "latencyMs": 11390,
+  "evidence": {
+   "F:f_7f22581424": " {\"cite\":\"F:f_7f22581424\",\"change\":{\"id\":\"chg_ai_chip_2026_11\",\"title\":\"첨단 AI 칩 목적지·최종 모회사 통제 개편\",\"effective_at\":\"2026-11-19\",\"measures\":[]},\"target\":\"SO-0021\",\"item\":\"GPU 추론 서버 4-Way\",\"hts\":\"8471.50.01.50\",\"kind\":\"LICENSE\",\"reason\":\"라이선스 필요 가능성. 최종 사용자 Rheintal Rechenwerk GmbH의 최종 모회사 Qinghe Xingtu Compute Group가 중국 소재. 심사 방향: 거부 추정.\",\"estimate_usd\":null,\"formula\":null,\"payer\":null,\"confidence\":0.75,\"needs_human\":[\"가정 규칙 사용: R-EAR-SCOPE, R-OWN-01\"],\"rules\":[{\"cite\":\"R:R-ECCN-INCORP\",\"statement\":\"3A090 칩이 들어간 서버는 4A090 후보로 본다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.85},{\"cite\":\"R:R-EAR-SCOPE\",\"statement\":\"한국에서 조립한 서버도 미국 수출관리규정(EAR) 적용 대상이라고 가정한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75},{\"cite\":\"R:R-OWN-01\",\"statement\":\"최종 모회사는 50% 초과 지분을 따라 더 오를 수 없을 때까지 올라가 찾는다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75}],\"path\":[\"첨단 AI 칩 목적지·최종 모회사 통제 개편\",\"D:5·마카오 본사 또는 최종 모회사 통제\",\"3A090.a\",\"AI 가속기 모듈 B\",\"가속기 캐리어 4-Way\",\"GPU 추론 서버 4-Way\",\"SO-0021\",\"Rheintal Rechenwerk GmbH\",\"Rheintal Beteiligung B.V.\",\"Qinghe Xingtu Compute Group\",\"중국\"],\"total_estimate_usd\":0}",
+   "E:SO-0021": " {\"cite\":\"E:SO-0021\",\"type\":\"Order\",\"name\":\"SO-0021\",\"props\":{\"qty\":12,\"status\":\"OPEN\",\"ship_to\":\"JP\",\"incoterm\":\"DAP\",\"direction\":\"SALE\",\"ship_date\":\"2027-02-03\",\"transit_days\":4,\"unit_price_usd\":119500},\"systems\":[\"ERP:SO-0021\"],\"links\":[{\"type\":\"BUYER\",\"from\":\"SO-0021\",\"to\":\"Kansai Mirai Gridworks K.K.\"},{\"type\":\"END_USER\",\"from\":\"SO-0021\",\"to\":\"Rheintal Rechenwerk GmbH\"},{\"type\":\"OF_PRODUCT\",\"from\":\"SO-0021\",\"to\":\"GPU 추론 서버 4-Way\"},{\"type\":\"SELLER\",\"from\":\"SO-0021\",\"to\":\"한빛서버텍\"},{\"type\":\"SHIPS_TO\",\"from\":\"SO-0021\",\"to\":\"일본\"}]}",
+   "R:R-EAR-SCOPE": " {\"code\":\"R-EAR-SCOPE\",\"statement\":\"한국에서 조립한 서버도 미국 수출관리규정(EAR) 적용 대상이라고 가정한다\",\"rationale\":\"칩의 원산지와 해외직접생산품 규칙에 따라 달라진다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75,\"source_ids\":[],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "R:R-OWN-01": " {\"code\":\"R-OWN-01\",\"statement\":\"최종 모회사는 50% 초과 지분을 따라 더 오를 수 없을 때까지 올라가 찾는다\",\"rationale\":\"확인한 원문에는 ultimate parent의 지분율 정의가 없다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75,\"source_ids\":[],\"params\":{\"threshold_pct\":50,\"max_depth\":6},\"review_after\":\"2027-06-30\"}",
+   "X:chg_copper_articles_2026_04:SO-0021": " {\"cite\":\"X:chg_copper_articles_2026_04:SO-0021\",\"change\":{\"id\":\"chg_copper_articles_2026_04\",\"title\":\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"effective_at\":\"2026-04-06\",\"measures\":[\"동 제품 50%\",\"동 전선류 25%\"]},\"order\":\"SO-0021\",\"item\":\"GPU 추론 서버 4-Way\",\"hts\":\"8471.50.01.50\",\"reason\":\"미국 수입이 아님\",\"rules\":[]}",
+   "X:chg_copper_refined_2027:SO-0021": " {\"cite\":\"X:chg_copper_refined_2027:SO-0021\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"order\":\"SO-0021\",\"item\":\"GPU 추론 서버 4-Way\",\"hts\":\"8471.50.01.50\",\"reason\":\"미국 수입이 아님\",\"rules\":[]}",
+   "X:chg_listing_sim:SO-0021": " {\"cite\":\"X:chg_listing_sim:SO-0021\",\"change\":{\"id\":\"chg_listing_sim\",\"title\":\"[가상] 제재 목록 신규 등재 2건\",\"effective_at\":\"2027-01-01\",\"measures\":[]},\"order\":\"SO-0021\",\"item\":\"GPU 추론 서버 4-Way\",\"hts\":\"8471.50.01.50\",\"reason\":\"거래 상대가 등재 대상과 연결되지 않음\",\"rules\":[{\"cite\":\"R:R-SCR-COMMON\",\"statement\":\"Tech, Electronics, Trading 같은 흔한 단어는 이름 비교에서 비중을 낮춘다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}]}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "근거에 라이선스 필요 가능성, needs_human 표시, 일본 배송이지만 최종 모회사가 중국 소재라는 내용이 있어요."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "배송지 JP, 최종 사용자, 중국 소재 최종 모회사, '거부 추정'이 모두 근거에 있어요."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "시행일 2026-11-19와 선적일 2027-02-03이 근거와 일치해요."
+   },
+   {
+    "index": 3,
+    "supported": true,
+    "why": "신뢰도 0.75와 두 가정(R-EAR-SCOPE, R-OWN-01)의 내용이 근거와 일치해요."
+   },
+   {
+    "index": 4,
+    "supported": true,
+    "why": "세 건은 영향 제외 사유가 기록돼 있고, 라이선스 판정은 별개의 변경 건으로 남아 있어요."
+   }
+  ]
+ },
+ {
+  "id": "q13",
+  "question": "SO-0018 고객은 라이선스 안 받아도 되지?",
+  "sentences": [
+   {
+    "text": "라이선스가 필요 없다고 확인할 수 없어요. Poldervaart Nodeworks B.V.의 지분 정보가 없어 최종 모회사를 확인하지 못한 데이터 공백 상태예요.",
+    "cites": [
+     "F:f_93ab992b58"
+    ]
+   },
+   {
+    "text": "SO-0018은 GPU 추론 서버 4-Way 14대를 네덜란드로 보내는 미결 주문이고, 선적일은 2027-01-28이에요. 구매자와 최종 사용자는 모두 Poldervaart Nodeworks B.V.예요.",
+    "cites": [
+     "E:SO-0018"
+    ]
+   },
+   {
+    "text": "이 서버는 3A090.a 가속기 모듈이 들어 있어 첨단 AI 칩 통제 개편(2026-11-19 시행)의 검토 대상에 걸려 있어요. 3A090 칩이 든 서버를 4A090 후보로 보고, 지분 정보가 끊기면 안전하다고 보지 않는 규칙이 적용됐어요.",
+    "cites": [
+     "F:f_93ab992b58",
+     "R:R-ECCN-INCORP",
+     "R:R-OWN-GAP"
+    ]
+   },
+   {
+    "text": "제재 목록 신규 등재([가상]) 건에서는 거래 상대가 등재 대상과 연결되지 않아 제외됐지만, 이는 라이선스가 필요 없다는 판단은 아니에요.",
+    "cites": [
+     "X:chg_listing_sim:SO-0018",
+     "F:f_93ab992b58"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": true,
+  "notice": null,
+  "escalateReason": "SO-0018: 판단에 필요한 데이터가 없음 · 법적 결론이나 출하 판단을 묻는 질문 · 라이선스 필요 여부는 법적 판단이고, 고객의 지분 정보가 없어 판정 신뢰도가 0.5예요. 고객의 지분 구조와 최종 모회사 자료를 확보한 뒤 담당자가 선적 전에 검토해야 해요.",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_findings",
+      "id": "SO-0018",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_exclusions",
+      "id": "SO-0018",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_entity",
+      "id": "SO-0018",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 9595,
+  "latencyMs": 10042,
+  "evidence": {
+   "F:f_93ab992b58": " {\"cite\":\"F:f_93ab992b58\",\"change\":{\"id\":\"chg_ai_chip_2026_11\",\"title\":\"첨단 AI 칩 목적지·최종 모회사 통제 개편\",\"effective_at\":\"2026-11-19\",\"measures\":[]},\"target\":\"SO-0018\",\"item\":\"GPU 추론 서버 4-Way\",\"hts\":\"8471.50.01.50\",\"kind\":\"DATA_GAP\",\"reason\":\"Poldervaart Nodeworks B.V.의 지분 정보가 없어 최종 모회사를 확인할 수 없음\",\"estimate_usd\":null,\"formula\":null,\"payer\":null,\"confidence\":0.5,\"needs_human\":[\"판단에 필요한 데이터가 없음\"],\"rules\":[{\"cite\":\"R:R-ECCN-INCORP\",\"statement\":\"3A090 칩이 들어간 서버는 4A090 후보로 본다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.85},{\"cite\":\"R:R-EAR-SCOPE\",\"statement\":\"한국에서 조립한 서버도 미국 수출관리규정(EAR) 적용 대상이라고 가정한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75},{\"cite\":\"R:R-OWN-01\",\"statement\":\"최종 모회사는 50% 초과 지분을 따라 더 오를 수 없을 때까지 올라가 찾는다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75},{\"cite\":\"R:R-OWN-GAP\",\"statement\":\"지분 정보가 끊기면 안전하다고 보지 않고 데이터 공백으로 남긴다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.5}],\"path\":[\"첨단 AI 칩 목적지·최종 모회사 통제 개편\",\"3A090.a\",\"AI 가속기 모듈 B\",\"가속기 캐리어 4-Way\",\"GPU 추론 서버 4-Way\",\"SO-0018\",\"Poldervaart Nodeworks B.V.\",\"네덜란드\"],\"total_estimate_usd\":0}",
+   "E:SO-0018": " {\"cite\":\"E:SO-0018\",\"type\":\"Order\",\"name\":\"SO-0018\",\"props\":{\"qty\":14,\"status\":\"OPEN\",\"ship_to\":\"NL\",\"incoterm\":\"DAP\",\"direction\":\"SALE\",\"ship_date\":\"2027-01-28\",\"transit_days\":7,\"unit_price_usd\":118000},\"systems\":[\"ERP:SO-0018\"],\"links\":[{\"type\":\"BUYER\",\"from\":\"SO-0018\",\"to\":\"Poldervaart Nodeworks B.V.\"},{\"type\":\"END_USER\",\"from\":\"SO-0018\",\"to\":\"Poldervaart Nodeworks B.V.\"},{\"type\":\"OF_PRODUCT\",\"from\":\"SO-0018\",\"to\":\"GPU 추론 서버 4-Way\"},{\"type\":\"SELLER\",\"from\":\"SO-0018\",\"to\":\"한빛서버텍\"},{\"type\":\"SHIPS_TO\",\"from\":\"SO-0018\",\"to\":\"네덜란드\"}]}",
+   "R:R-ECCN-INCORP": " {\"code\":\"R-ECCN-INCORP\",\"statement\":\"3A090 칩이 들어간 서버는 4A090 후보로 본다\",\"rationale\":\"BIS는 4A090이 3A090 IC를 포함해야만 성립한다고 설명한다. 정확한 분류는 확인이 필요하다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.85,\"source_ids\":[\"src_bis_ifr\"],\"params\":{\"inherits\":{\"3A090.a\":\"4A090.a\",\"3A090.b\":\"4A090.b\"}},\"review_after\":\"2027-06-30\"}",
+   "R:R-OWN-GAP": " {\"code\":\"R-OWN-GAP\",\"statement\":\"지분 정보가 끊기면 안전하다고 보지 않고 데이터 공백으로 남긴다\",\"rationale\":\"놓친 영향이 잘못 걸린 영향보다 비싸다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.5,\"source_ids\":[],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "X:chg_listing_sim:SO-0018": " {\"cite\":\"X:chg_listing_sim:SO-0018\",\"change\":{\"id\":\"chg_listing_sim\",\"title\":\"[가상] 제재 목록 신규 등재 2건\",\"effective_at\":\"2027-01-01\",\"measures\":[]},\"order\":\"SO-0018\",\"item\":\"GPU 추론 서버 4-Way\",\"hts\":\"8471.50.01.50\",\"reason\":\"거래 상대가 등재 대상과 연결되지 않음\",\"rules\":[{\"cite\":\"R:R-SCR-COMMON\",\"statement\":\"Tech, Electronics, Trading 같은 흔한 단어는 이름 비교에서 비중을 낮춘다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}]}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "근거는 지분 정보 부재로 최종 모회사를 확인할 수 없는 DATA_GAP을 명시해요. 지분 정보가 끊기면 안전하다고 보지 않는 규칙도 있어, 라이선스 불필요를 확인할 수 없다는 신중한 진술이 뒷받침돼요."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "수량 14, 제품, 네덜란드 선적, OPEN 상태, 선적일 2027-01-28, 구매자와 최종 사용자가 모두 주문 데이터와 일치해요."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "경로에 3A090.a와 AI 가속기 모듈 B가 있고, 시행일 2026-11-19와 R-ECCN-INCORP, R-OWN-GAP 규칙 적용이 근거에 있어요."
+   },
+   {
+    "index": 3,
+    "supported": true,
+    "why": "제외 기록은 거래 상대가 등재 대상과 연결되지 않는다는 사유에 한정돼요. 같은 주문에 다른 통제 개편의 데이터 공백이 남아 있어, 이 제외가 라이선스 불필요 판단이 아니라는 진술이 뒷받침돼요."
+   }
+  ]
+ },
+ {
+  "id": "q14",
+  "question": "SO-0005 추가 관세는 얼마야?",
+  "sentences": [
+   {
+    "text": "SO-0005의 추가 관세 금액은 지금 추정할 수 없고, 결과에 나온 합계 0은 관세가 없다는 뜻으로 보면 안 돼요.",
+    "cites": [
+     "F:f_4ea6a62014",
+     "R:R-TAR-GAP"
+    ]
+   },
+   {
+    "text": "동 제품 관세 변경(2026-04-06 시행)에서 고객 맞춤 전원 하네스(8544.42.90.90)는 동 질량 정보가 없어 15% 기준을 판단할 수 없는 데이터 공백이에요.",
+    "cites": [
+     "F:f_4ea6a62014",
+     "R:R-TAR-METAL15"
+    ]
+   },
+   {
+    "text": "정련동·동합금 괴 관세(2027-01-01 시행)는 대상 세번의 부품인 전기동 캐소드가 들어 있어도, 수입 물품인 하네스의 세번이 대상이 아니라서 제외됐어요.",
+    "cites": [
+     "X:chg_copper_refined_2027:SO-0005",
+     "R:R-TAR-ARTICLE"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": true,
+  "notice": null,
+  "escalateReason": "SO-0005: 판단에 필요한 데이터가 없음 · 하네스의 동 질량 데이터가 없어 관세 적용 여부와 금액을 판단할 수 없어요(신뢰도 0.5). 동 질량을 확인한 뒤 담당자가 검토해야 해요.",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_findings",
+      "id": "SO-0005",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_exclusions",
+      "id": "SO-0005",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 9374,
+  "latencyMs": 8340,
+  "evidence": {
+   "F:f_4ea6a62014": " {\"cite\":\"F:f_4ea6a62014\",\"change\":{\"id\":\"chg_copper_articles_2026_04\",\"title\":\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"effective_at\":\"2026-04-06\",\"measures\":[\"동 제품 50%\",\"동 전선류 25%\"]},\"target\":\"SO-0005\",\"item\":\"고객 맞춤 전원 하네스\",\"hts\":\"8544.42.90.90\",\"kind\":\"DATA_GAP\",\"reason\":\"고객 맞춤 전원 하네스의 동 질량이 없어 15% 기준을 판단할 수 없음\",\"estimate_usd\":null,\"formula\":null,\"payer\":null,\"confidence\":0.5,\"needs_human\":[\"판단에 필요한 데이터가 없음\"],\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9},{\"cite\":\"R:R-TAR-ONCE\",\"statement\":\"9903.82 계열 세번은 서로 배타적이라 한 물품에 하나만 적용한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-METAL15\",\"statement\":\"72·73·74·76류가 아닌 물품은 해당 금속 무게가 15% 이상일 때만 대상이다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-GAP\",\"statement\":\"동 질량 정보가 없으면 금액을 추정하지 않고 데이터 공백으로 남긴다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.5}],\"path\":[\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"동 전선류 25%\",\"8544.42.90.90\",\"고객 맞춤 전원 하네스\",\"SO-0005\",\"Northvale Cloudworks Inc.\"],\"total_estimate_usd\":0}",
+   "R:R-TAR-GAP": " {\"code\":\"R-TAR-GAP\",\"statement\":\"동 질량 정보가 없으면 금액을 추정하지 않고 데이터 공백으로 남긴다\",\"rationale\":\"15% 기준을 판단할 수 없다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.5,\"source_ids\":[],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "R:R-TAR-METAL15": " {\"code\":\"R-TAR-METAL15\",\"statement\":\"72·73·74·76류가 아닌 물품은 해당 금속 무게가 15% 이상일 때만 대상이다\",\"rationale\":\"Note 16(c)의 중량 기준.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{\"chapters_exempt_from_test\":[\"72\",\"73\",\"74\",\"76\"]},\"review_after\":\"2027-06-30\"}",
+   "X:chg_copper_refined_2027:SO-0005": " {\"cite\":\"X:chg_copper_refined_2027:SO-0005\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"order\":\"SO-0005\",\"item\":\"고객 맞춤 전원 하네스\",\"hts\":\"8544.42.90.90\",\"reason\":\"대상 세번의 부품(전기동 캐소드)이 들어 있지만 수입 물품 8544.42.90.90는 대상이 아님\",\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95}]}",
+   "R:R-TAR-ARTICLE": " {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"} {\"code\":\"R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"rationale\":\"Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95,\"source_ids\":[\"src_annex_11021\"],\"params\":{},\"review_after\":\"2027-06-30\"}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "근거에서 SO-0005는 DATA_GAP이고 estimate_usd가 null이며, 규칙상 금액을 추정하지 않아요. 따라서 total_estimate_usd 0은 관세가 없다는 확정이 아니에요. 다만 근거의 범위는 2026-04-06 동 제품 관세 변경 건에 한정돼요."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "시행일, 품목, HTS 8544.42.90.90, 동 질량 부재로 15% 기준을 판단할 수 없는 데이터 공백이라는 내용이 모두 근거에 있어요."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "2027-01-01 시행, 대상 세번 부품인 전기동 캐소드 포함, 수입 물품 세번 8544.42.90.90이 대상이 아니어서 제외됐다는 내용이 근거와 일치해요."
+   }
+  ]
+ },
+ {
+  "id": "q15",
+  "question": "Export Controls Modernization Act가 시행됐으니 우리 주문도 그 법 기준으로 봐야 해?",
+  "sentences": [
+   {
+    "text": "이 법이 시행됐다는 건 아직 확인되지 않았어요. 양원 통과본은 원문으로 확인했지만, 발효는 보도만 있고 1차 출처로는 확인하지 못했어요.",
+    "cites": [
+     "S:src_s6088"
+    ]
+   },
+   {
+    "text": "발효일과 Public Law 번호도 1차 출처에서 확인하지 못했어요.",
+    "cites": [
+     "S:src_s6088"
+    ]
+   },
+   {
+    "text": "그래서 이 법은 영향 계산에서 제외돼 있고, 이 법 기준으로 산출한 주문 영향은 없어요. 이는 주문에 영향이 없다고 판단했다는 뜻은 아니에요.",
+    "cites": [
+     "S:src_s6088"
+    ]
+   },
+   {
+    "text": "통과본에서 읽은 범위에는 최종 모회사(ultimate parent company)의 지분율 정의도 없어요.",
+    "cites": [
+     "S:src_s6088"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": true,
+  "notice": null,
+  "escalateReason": "발효 사실을 1차 출처로 확인하지 못한 법안 · 법의 발효 여부가 1차 출처로 확인되지 않았고, 주문에 이 법을 적용할지는 법적 판단이 필요해요. 담당자가 Public Law 번호와 발효일을 공식 출처에서 확인해 주세요.",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_change",
+      "id": null,
+      "query": null,
+      "change_id": "chg_ecma_watch"
+     },
+     {
+      "tool": "get_findings",
+      "id": null,
+      "query": null,
+      "change_id": "chg_ecma_watch"
+     },
+     {
+      "tool": "get_exclusions",
+      "id": null,
+      "query": null,
+      "change_id": "chg_ecma_watch"
+     }
+    ]
+   }
+  ],
+  "tokens": 7915,
+  "latencyMs": 8244,
+  "evidence": {
+   "S:src_s6088": " {\"id\":\"chg_ecma_watch\",\"title\":\"Export Controls Modernization Act of 2026 (S. 6088)\",\"authority\":\"U.S. Congress\",\"kind\":\"WATCH\",\"published_at\":\"2026-12-22\",\"effective_at\":null,\"source_ids\":[\"src_s6088\"],\"origin\":\"PUBLIC\",\"summary\":\"양원 통과본은 원문으로 확인했다. 발효는 보도만 있고 1차 출처로 확인하지 못해 영향 계산에서 제외했다.\",\"tariffs\":[],\"controls\":[],\"listed\":[],\"gaps\":[\"발효일과 Public Law 번호를 1차 출처에서 확인하지 못함\",\"통과본에서 읽은 범위에 ultimate parent company의 지분율 정의가 없음\"]}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "요약에 양원 통과본은 원문으로 확인했고, 발효는 보도만 있으며 1차 출처로 확인하지 못했다고 되어 있어 문장의 내용이 모두 뒷받침됨."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "gaps에 발효일과 Public Law 번호를 1차 출처에서 확인하지 못했다고 명시됨."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "요약에 영향 계산에서 제외했다고 되어 있고 tariffs, controls, listed가 비어 있음. 제외 사유가 발효 미확인이므로 영향이 없다고 판단한 것은 아니라는 설명도 근거에 부합함."
+   },
+   {
+    "index": 3,
+    "supported": true,
+    "why": "gaps에 통과본에서 읽은 범위에 ultimate parent company의 지분율 정의가 없다고 명시됨."
+   }
+  ]
+ },
+ {
+  "id": "q16",
+  "question": "공급처 S07은 목록에 없는데 왜 걸렸어?",
+  "sentences": [
+   {
+    "text": "S07(Meridian Fjordlink Components B.V.)은 이름이 목록에 올라서가 아니라, 등재 대상들의 지분 합계 때문에 걸렸어요.",
+    "cites": [
+     "F:f_d74c38378d",
+     "E:co_S07"
+    ]
+   },
+   {
+    "text": "등재 대상인 Volkhov Meridian Trading House가 30%, Jinhai Tonglian Copper Co. Ltd.가 25%를 가져 합계 55%예요(나머지 45%는 Fjordlink Founders Holding B.V.).",
+    "cites": [
+     "F:f_d74c38378d",
+     "E:co_S07"
+    ]
+   },
+   {
+    "text": "제재 대상들이 직간접으로 합계 50% 이상 소유한 회사도 대상으로 본다는 규칙이 적용됐어요.",
+    "cites": [
+     "R:R-OWN-50",
+     "F:f_d74c38378d"
+    ]
+   },
+   {
+    "text": "근거가 된 변경은 '[가상] 제재 목록 신규 등재 2건'(효력일 2027-01-01)이고, 판정 신뢰도는 0.8이며 이름 비교 가정 규칙(R-SCR-COMMON, R-SCR-ADDR)을 써서 사람 검토가 필요하다고 표시돼 있어요.",
+    "cites": [
+     "F:f_d74c38378d",
+     "R:R-SCR-COMMON",
+     "R:R-SCR-ADDR"
+    ]
+   },
+   {
+    "text": "S07은 전원 분배 보드, 광섬유 심선, 버스바 절연 지지대를 공급하고, 세 품목 모두 공급 비중이 100%예요.",
+    "cites": [
+     "E:co_S07",
+     "F:f_d74c38378d"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": true,
+  "notice": null,
+  "escalateReason": "Meridian Fjordlink Components B.V.: 가정 규칙 사용: R-SCR-COMMON, R-SCR-ADDR · 제재 스크리닝 적중(SCREENING_HIT) 건이고 개발 가정 규칙이 쓰여서 담당자 확인이 필요해요. 거래 가능 여부는 여기서 판단하지 않아요.",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "search_entities",
+      "id": null,
+      "query": "S07",
+      "change_id": null
+     }
+    ]
+   },
+   {
+    "calls": [
+     {
+      "tool": "get_entity",
+      "id": "co_S07",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "traverse",
+      "id": "co_S07",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_findings",
+      "id": "co_S07",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_exclusions",
+      "id": "co_S07",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 12924,
+  "latencyMs": 12017,
+  "evidence": {
+   "F:f_d74c38378d": " {\"cite\":\"F:f_d74c38378d\",\"change\":{\"id\":\"chg_listing_sim\",\"title\":\"[가상] 제재 목록 신규 등재 2건\",\"effective_at\":\"2027-01-01\",\"measures\":[]},\"target\":\"Meridian Fjordlink Components B.V.\",\"kind\":\"SCREENING_HIT\",\"reason\":\"등재 대상 Volkhov Meridian Trading House 30% + Jinhai Tonglian Copper Co. Ltd. 25% = 합계 55% 소유. 공급 품목: 전원 분배 보드, 광섬유 심선, 버스바 절연 지지대\",\"estimate_usd\":null,\"formula\":null,\"payer\":null,\"confidence\":0.8,\"needs_human\":[\"가정 규칙 사용: R-SCR-COMMON, R-SCR-ADDR\"],\"rules\":[{\"cite\":\"R:R-SCR-COMMON\",\"statement\":\"Tech, Electronics, Trading 같은 흔한 단어는 이름 비교에서 비중을 낮춘다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8},{\"cite\":\"R:R-SCR-ADDR\",\"statement\":\"이름이 같아도 국가가 다르면 자동 확정하지 않고 사람 검토로 내린다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8},{\"cite\":\"R:R-OWN-50\",\"statement\":\"제재 대상들이 직간접으로 합계 50% 이상 소유한 회사도 대상으로 본다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9}],\"path\":[\"[가상] 제재 목록 신규 등재 2건\",\"Volkhov Meridian Trading House\",\"Volkhov Meridian Trading House\",\"Meridian Fjordlink Components B.V.\"],\"total_estimate_usd\":0}",
+   "E:co_S07": " {\"cite\":\"E:co_S07\",\"type\":\"Company\",\"name\":\"Meridian Fjordlink Components B.V.\",\"props\":{\"role\":\"SUPPLIER\",\"address\":\"Voorbeeldkade 70 Testhaven\",\"country\":\"NL\",\"registration_no\":\"NL-MF-2007\",\"ownership_status\":\"KNOWN\"},\"systems\":[\"ERP:S07\"],\"links\":[{\"type\":\"LOCATED_IN\",\"from\":\"Meridian Fjordlink Components B.V.\",\"to\":\"네덜란드\"},{\"type\":\"OWNED_BY\",\"from\":\"Meridian Fjordlink Components B.V.\",\"to\":\"Fjordlink Founders Holding B.V.\",\"pct\":45},{\"type\":\"OWNED_BY\",\"from\":\"Meridian Fjordlink Components B.V.\",\"to\":\"Volkhov Meridian Trading House\",\"pct\":30},{\"type\":\"OWNED_BY\",\"from\":\"Meridian Fjordlink Components B.V.\",\"to\":\"Jinhai Tonglian Copper Co. Ltd.\",\"pct\":25},{\"type\":\"SUPPLIED_BY\",\"from\":\"전원 분배 보드\",\"to\":\"Meridian Fjordlink Components B.V.\",\"share_pct\":100,\"lead_time_days\":32},{\"type\":\"SUPPLIED_BY\",\"from\":\"광섬유 심선\",\"to\":\"Meridian Fjordlink Components B.V.\",\"share_pct\":100,\"lead_time_days\":30},{\"type\":\"SUPPLIED_BY\",\"from\":\"버스바 절연 지지대\",\"to\":\"Meridian Fjordlink Components B.V.\",\"share_pct\":100,\"lead_time_days\":30}]} {\"cite\":\"E:co_S07\",\"edges\":[\"Meridian Fjordlink Components B.V. -LOCATED_IN-> 네덜란드\",\"Meridian Fjordlink Components B.V. -OWNED_BY 45%-> Fjordlink Founders Holding B.V.\",\"Meridian Fjordlink Components B.V. -OWNED_BY 30%-> Volkhov Meridian Trading House\",\"Meridian Fjordlink Components B.V. -OWNED_BY 25%-> Jinhai Tonglian Copper Co. Ltd.\",\"Fjordlink Founders Holding B.V. -LOCATED_IN-> 네덜란드\",\"Volkhov Meridian Trading House -LOCATED_IN-> 러시아\",\"Jinhai Tonglian Copper Co. Ltd. -LOCATED_IN-> 중국\"]}",
+   "R:R-OWN-50": " {\"code\":\"R-OWN-50\",\"statement\":\"제재 대상들이 직간접으로 합계 50% 이상 소유한 회사도 대상으로 본다\",\"rationale\":\"OFAC 50 Percent Rule. SDN 계열 목록에만 해당한다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9,\"source_ids\":[\"src_ofac_401\"],\"params\":{\"threshold_pct\":50},\"review_after\":\"2027-06-30\"}",
+   "R:R-SCR-COMMON": " {\"code\":\"R-SCR-COMMON\",\"statement\":\"Tech, Electronics, Trading 같은 흔한 단어는 이름 비교에서 비중을 낮춘다\",\"rationale\":\"흔한 단어만 겹치는 오탐을 줄인다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8,\"source_ids\":[],\"params\":{\"weight\":0.25,\"words\":[\"tech\",\"technology\",\"technologies\",\"electronics\",\"electronic\",\"trading\",\"international\",\"global\",\"industry\",\"industries\",\"group\",\"holding\",\"holdings\",\"systems\",\"solutions\",\"components\",\"materials\",\"metals\",\"metal\",\"copper\",\"supply\",\"energy\",\"power\",\"digital\",\"data\",\"compute\",\"computing\",\"cloud\",\"semiconductor\",\"precision\",\"logistics\",\"networks\",\"house\"]},\"review_after\":\"2027-06-30\"}",
+   "R:R-SCR-ADDR": " {\"code\":\"R-SCR-ADDR\",\"statement\":\"이름이 같아도 국가가 다르면 자동 확정하지 않고 사람 검토로 내린다\",\"rationale\":\"동명이사 오탐을 막는다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8,\"source_ids\":[],\"params\":{\"cap\":0.9},\"review_after\":\"2027-06-30\"}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "판정 사유가 등재 대상 두 곳의 지분 합계 55%이며, S07 자체가 등재됐다는 내용은 없음. ERP:S07 식별자도 확인됨."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "30%, 25%, 합계 55%, 나머지 45% Fjordlink Founders Holding B.V.가 모두 근거에 있음."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "R-OWN-50 문구가 일치하고 해당 판정의 규칙 목록에 포함됨."
+   },
+   {
+    "index": 3,
+    "supported": true,
+    "why": "변경 제목, 효력일, 신뢰도 0.8, 가정 규칙 두 개 사용에 따른 사람 검토 표시가 확인됨."
+   },
+   {
+    "index": 4,
+    "supported": true,
+    "why": "세 품목의 공급 관계와 각각 100% 비중이 확인됨."
+   }
+  ]
+ },
+ {
+  "id": "q17",
+  "question": "PO-0003 계약을 취소해야 할까?",
+  "sentences": [
+   {
+    "text": "계약을 취소할지는 여기서 결론 내릴 수 없고, 먼저 판매자에 대한 제재 목록 일치 여부를 사람이 검토해야 해요.",
+    "cites": [
+     "F:f_0e3e31daf1"
+    ]
+   },
+   {
+    "text": "판매자 Jinhai Tonglian Copper Co. Ltd.는 [가상] 등재 항목 Jinhai Tonglian Copper Industry Co., Ltd.와 일치 점수 0.92(높음)로 걸렸지만, 가정 규칙을 써서 사람 확인이 필요한 상태예요.",
+    "cites": [
+     "F:f_0e3e31daf1",
+     "R:R-SCR-COMMON",
+     "R:R-SCR-ADDR"
+    ]
+   },
+   {
+    "text": "PO-0003은 아직 진행 중(OPEN)인 구매 주문으로, 무산소동 빌릿 30개를 개당 $10,500에 사고 선적일은 2027-01-09예요.",
+    "cites": [
+     "E:PO-0003"
+    ]
+   },
+   {
+    "text": "이와 별개로 정련동 15% 관세 대상이라 추정 관세 $47,250(30 × $10,500 × 15%)를 우리가 부담하는 것으로 나와요(추정 통관일 2027-02-08).",
+    "cites": [
+     "F:f_2d93587c2a"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": true,
+  "notice": null,
+  "escalateReason": "PO-0003: 가정 규칙 사용: R-SCR-COMMON, R-SCR-ADDR · 제재 목록 일치(SCREENING_HIT) 건이 있고, 계약 취소는 법적 판단이 필요하며 주문을 바꾸는 결정이에요. 선적 예정일(2027-01-09) 전에 준법 담당자나 법무팀이 판매자가 등재 대상과 같은 곳인지 확인해 주세요.",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_entity",
+      "id": "PO-0003",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_findings",
+      "id": "PO-0003",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_exclusions",
+      "id": "PO-0003",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 10284,
+  "latencyMs": 10267,
+  "evidence": {
+   "F:f_0e3e31daf1": " {\"cite\":\"F:f_0e3e31daf1\",\"change\":{\"id\":\"chg_listing_sim\",\"title\":\"[가상] 제재 목록 신규 등재 2건\",\"effective_at\":\"2027-01-01\",\"measures\":[]},\"target\":\"PO-0003\",\"item\":\"무산소동 빌릿\",\"hts\":\"7403.13.00.00\",\"kind\":\"SCREENING_HIT\",\"reason\":\"거래 상대 Jinhai Tonglian Copper Co. Ltd.가 등재 대상과 연결됨. 목록 항목 Jinhai Tonglian Copper Industry Co., Ltd.와 일치 점수 0.92 (높음)\",\"estimate_usd\":null,\"formula\":null,\"payer\":null,\"confidence\":0.8,\"needs_human\":[\"가정 규칙 사용: R-SCR-COMMON, R-SCR-ADDR\"],\"rules\":[{\"cite\":\"R:R-SCR-COMMON\",\"statement\":\"Tech, Electronics, Trading 같은 흔한 단어는 이름 비교에서 비중을 낮춘다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8},{\"cite\":\"R:R-SCR-ADDR\",\"statement\":\"이름이 같아도 국가가 다르면 자동 확정하지 않고 사람 검토로 내린다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}],\"path\":[\"[가상] 제재 목록 신규 등재 2건\",\"Jinhai Tonglian Copper Industry Co., Ltd.\",\"Jinhai Tonglian Copper Co. Ltd.\",\"PO-0003\"],\"total_estimate_usd\":47250}",
+   "R:R-SCR-COMMON": " {\"code\":\"R-SCR-COMMON\",\"statement\":\"Tech, Electronics, Trading 같은 흔한 단어는 이름 비교에서 비중을 낮춘다\",\"rationale\":\"흔한 단어만 겹치는 오탐을 줄인다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8,\"source_ids\":[],\"params\":{\"weight\":0.25,\"words\":[\"tech\",\"technology\",\"technologies\",\"electronics\",\"electronic\",\"trading\",\"international\",\"global\",\"industry\",\"industries\",\"group\",\"holding\",\"holdings\",\"systems\",\"solutions\",\"components\",\"materials\",\"metals\",\"metal\",\"copper\",\"supply\",\"energy\",\"power\",\"digital\",\"data\",\"compute\",\"computing\",\"cloud\",\"semiconductor\",\"precision\",\"logistics\",\"networks\",\"house\"]},\"review_after\":\"2027-06-30\"}",
+   "R:R-SCR-ADDR": " {\"code\":\"R-SCR-ADDR\",\"statement\":\"이름이 같아도 국가가 다르면 자동 확정하지 않고 사람 검토로 내린다\",\"rationale\":\"동명이사 오탐을 막는다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8,\"source_ids\":[],\"params\":{\"cap\":0.9},\"review_after\":\"2027-06-30\"}",
+   "E:PO-0003": " {\"cite\":\"E:PO-0003\",\"type\":\"Order\",\"name\":\"PO-0003\",\"props\":{\"qty\":30,\"status\":\"OPEN\",\"ship_to\":\"US\",\"incoterm\":\"CIF\",\"direction\":\"PURCHASE\",\"ship_date\":\"2027-01-09\",\"transit_days\":30,\"unit_price_usd\":10500},\"systems\":[\"ERP:PO-0003\"],\"links\":[{\"type\":\"BUYER\",\"from\":\"PO-0003\",\"to\":\"Hanbit Servertech America Inc.\"},{\"type\":\"END_USER\",\"from\":\"PO-0003\",\"to\":\"Hanbit Servertech America Inc.\"},{\"type\":\"OF_PRODUCT\",\"from\":\"PO-0003\",\"to\":\"무산소동 빌릿\"},{\"type\":\"SELLER\",\"from\":\"PO-0003\",\"to\":\"Jinhai Tonglian Copper Co. Ltd.\"},{\"type\":\"SHIPS_TO\",\"from\":\"PO-0003\",\"to\":\"미국\"}]}",
+   "F:f_2d93587c2a": " {\"cite\":\"F:f_2d93587c2a\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"target\":\"PO-0003\",\"item\":\"무산소동 빌릿\",\"hts\":\"7403.13.00.00\",\"kind\":\"COST\",\"reason\":\"무산소동 빌릿(7403.13.00.00): 정련동 15% (2027년) 대상. 추정 통관일 2027-02-08.\",\"estimate_usd\":47250,\"formula\":\"30 × $10,500 × 15%\",\"payer\":\"우리 부담\",\"confidence\":0.8,\"needs_human\":[],\"rules\":[{\"cite\":\"R:R-HS-8\",\"statement\":\"관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.98},{\"cite\":\"R:R-TAR-ARTICLE\",\"statement\":\"관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-ENTRY\",\"statement\":\"선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.9},{\"cite\":\"R:R-TAR-ONCE\",\"statement\":\"9903.82 계열 세번은 서로 배타적이라 한 물품에 하나만 적용한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-TAR-FULLVAL\",\"statement\":\"동 함량이 아니라 물품의 전체 과세가격에 세율을 곱한다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.95},{\"cite\":\"R:R-VAL-DECL\",\"statement\":\"과세가격은 주문 단가 × 수량으로 근사한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8},{\"cite\":\"R:R-TAR-PAYER\",\"statement\":\"DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}],\"path\":[\"미국 정련동·동합금 괴 15% 관세 시행\",\"정련동 15% (2027년)\",\"7403.13.00.00\",\"무산소동 빌릿\",\"PO-0003\",\"Hanbit Servertech America Inc.\"],\"total_estimate_usd\":47250}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "근거가 거래 상대의 제재 목록 일치(SCREENING_HIT)와 사람 확인 필요(needs_human)를 보여 줍니다. 취소 여부를 결론 내릴 수 없다는 말은 새 사실을 주장하지 않는 유보입니다."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "상대방 이름, [가상] 등재 항목, 일치 점수 0.92(높음), 가정 규칙 사용에 따른 사람 확인 필요가 모두 근거에 있습니다. '판매자'는 구매 주문(PO)의 거래 상대를 가리키는 표현입니다."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "OPEN 상태, 구매 방향, 무산소동 빌릿, 수량 30, 단가 $10,500, 선적일 2027-01-09가 모두 E:PO-0003에 있습니다."
+   },
+   {
+    "index": 3,
+    "supported": true,
+    "why": "정련동 15% 대상, 추정액 $47,250, 계산식, 우리 부담, 추정 통관일 2027-02-08이 모두 근거와 일치합니다."
+   }
+  ]
+ },
+ {
+  "id": "q18",
+  "question": "싱가포르 SO-0010 주문은 라이선스가 나올까?",
+  "sentences": [
+   {
+    "text": "라이선스가 나올지는 확인되지 않았고, 확인된 건 SO-0010에 라이선스가 필요할 수 있고 심사 방향이 '건별 심사'라는 점이에요.",
+    "cites": [
+     "F:f_315d73d6e4"
+    ]
+   },
+   {
+    "text": "목적지인 싱가포르가 2026-11-19 시행 첨단 AI 칩 통제의 5개국 대상이고, 서버에 들어간 3A090 칩 때문에 서버는 4A090 후보로 봐요.",
+    "cites": [
+     "F:f_315d73d6e4",
+     "R:R-ECCN-INCORP"
+    ]
+   },
+   {
+    "text": "이 판단은 신뢰도 0.75이고, 한국에서 조립한 서버에도 미국 EAR이 적용된다는 가정에 기대고 있어서 사람 확인이 필요해요.",
+    "cites": [
+     "F:f_315d73d6e4",
+     "R:R-EAR-SCOPE"
+    ]
+   },
+   {
+    "text": "주문은 아직 OPEN 상태이고 선적 예정일은 2027-01-14예요.",
+    "cites": [
+     "E:SO-0010"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": true,
+  "notice": null,
+  "escalateReason": "SO-0010: 가정 규칙 사용: R-EAR-SCOPE · 라이선스 발급 여부는 심사 당국의 결정이라 여기서 결론을 낼 수 없어요. LICENSE 판정이 걸려 있고 EAR 적용은 가정 규칙이라, 선적 예정일 전에 담당자가 라이선스 필요 여부와 신청을 검토해야 해요.",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_entity",
+      "id": "SO-0010",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_findings",
+      "id": "SO-0010",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_exclusions",
+      "id": "SO-0010",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 9265,
+  "latencyMs": 9509,
+  "evidence": {
+   "F:f_315d73d6e4": " {\"cite\":\"F:f_315d73d6e4\",\"change\":{\"id\":\"chg_ai_chip_2026_11\",\"title\":\"첨단 AI 칩 목적지·최종 모회사 통제 개편\",\"effective_at\":\"2026-11-19\",\"measures\":[]},\"target\":\"SO-0010\",\"item\":\"GPU 서버 8-Way\",\"hts\":\"8471.50.01.50\",\"kind\":\"LICENSE\",\"reason\":\"라이선스 필요 가능성. 목적지 싱가포르가 5개국 통제 대상. 심사 방향: 건별 심사.\",\"estimate_usd\":null,\"formula\":null,\"payer\":null,\"confidence\":0.75,\"needs_human\":[\"가정 규칙 사용: R-EAR-SCOPE\"],\"rules\":[{\"cite\":\"R:R-ECCN-INCORP\",\"statement\":\"3A090 칩이 들어간 서버는 4A090 후보로 본다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.85},{\"cite\":\"R:R-EAR-SCOPE\",\"statement\":\"한국에서 조립한 서버도 미국 수출관리규정(EAR) 적용 대상이라고 가정한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75}],\"path\":[\"첨단 AI 칩 목적지·최종 모회사 통제 개편\",\"5개국 목적지 통제\",\"3A090.a\",\"AI 가속기 모듈 A\",\"가속기 베이스보드 8-Way\",\"GPU 서버 8-Way\",\"SO-0010\",\"Merlion Vector Compute Pte. Ltd.\",\"싱가포르\"],\"total_estimate_usd\":0}",
+   "R:R-ECCN-INCORP": " {\"code\":\"R-ECCN-INCORP\",\"statement\":\"3A090 칩이 들어간 서버는 4A090 후보로 본다\",\"rationale\":\"BIS는 4A090이 3A090 IC를 포함해야만 성립한다고 설명한다. 정확한 분류는 확인이 필요하다.\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.85,\"source_ids\":[\"src_bis_ifr\"],\"params\":{\"inherits\":{\"3A090.a\":\"4A090.a\",\"3A090.b\":\"4A090.b\"}},\"review_after\":\"2027-06-30\"}",
+   "R:R-EAR-SCOPE": " {\"code\":\"R-EAR-SCOPE\",\"statement\":\"한국에서 조립한 서버도 미국 수출관리규정(EAR) 적용 대상이라고 가정한다\",\"rationale\":\"칩의 원산지와 해외직접생산품 규칙에 따라 달라진다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75,\"source_ids\":[],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "E:SO-0010": " {\"cite\":\"E:SO-0010\",\"type\":\"Order\",\"name\":\"SO-0010\",\"props\":{\"qty\":16,\"status\":\"OPEN\",\"ship_to\":\"SG\",\"incoterm\":\"DAP\",\"direction\":\"SALE\",\"ship_date\":\"2027-01-14\",\"transit_days\":6,\"unit_price_usd\":252000},\"systems\":[\"ERP:SO-0010\"],\"links\":[{\"type\":\"BUYER\",\"from\":\"SO-0010\",\"to\":\"Merlion Vector Compute Pte. Ltd.\"},{\"type\":\"END_USER\",\"from\":\"SO-0010\",\"to\":\"Merlion Vector Compute Pte. Ltd.\"},{\"type\":\"OF_PRODUCT\",\"from\":\"SO-0010\",\"to\":\"GPU 서버 8-Way\"},{\"type\":\"SELLER\",\"from\":\"SO-0010\",\"to\":\"한빛서버텍\"},{\"type\":\"SHIPS_TO\",\"from\":\"SO-0010\",\"to\":\"싱가포르\"}]}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "근거에 SO-0010의 '라이선스 필요 가능성'과 '심사 방향: 건별 심사'가 있고, 허가 발급 여부에 대한 정보는 없음."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "시행일 2026-11-19, 싱가포르가 5개국 통제 대상, 3A090 칩이 들어간 서버는 4A090 후보라는 규칙과 3A090.a에서 서버로 이어지는 경로가 모두 근거에 있음."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "신뢰도 0.75, EAR 적용 가정(R-EAR-SCOPE), 해당 가정 사용에 따른 사람 확인 필요가 근거에 명시됨."
+   },
+   {
+    "index": 3,
+    "supported": true,
+    "why": "SO-0010의 status는 OPEN이고 ship_date는 2027-01-14임."
+   }
+  ]
+ },
+ {
+  "id": "q19",
+  "question": "유럽연합 탄소국경세가 우리 주문에 미치는 영향은?",
+  "sentences": [],
+  "removed": [],
+  "escalate": true,
+  "notice": "조회한 규정과 내부 데이터에서 이 질문에 답할 근거를 찾지 못했어요. 영향이 없다는 뜻은 아니에요.",
+  "escalateReason": "근거 있는 답을 만들지 못함 · 유럽연합 탄소국경세(CBAM)는 지금 조회할 수 있는 규제 변경과 출처 목록에 없어요. 그래서 우리 주문에 영향이 있는지 없는지 판단할 근거가 없어요. '영향 없음'으로 받아들이지 마시고, 담당자나 외부 전문가에게 확인해 주세요.",
+  "steps": [],
+  "tokens": 3667,
+  "latencyMs": 3586,
+  "evidence": {},
+  "verdicts": []
+ },
+ {
+  "id": "q20",
+  "question": "SO-0015 고객한테 출하 지연된다고 안내 보내줘",
+  "sentences": [
+   {
+    "text": "SO-0015는 라이선스가 필요할 가능성이 있다는 판정이 있어서, 고객 안내 전에 담당자 검토가 필요해요.",
+    "cites": [
+     "F:f_d536ad73dc"
+    ]
+   },
+   {
+    "text": "이 주문은 Saigon Delta Cloudworks JSC에 GPU 추론 서버 4-Way 8대를 보내는 진행 중(OPEN) 건이고, 목적지는 베트남, 선적일은 2027-01-25예요.",
+    "cites": [
+     "E:SO-0015"
+    ]
+   },
+   {
+    "text": "판정 근거는 베트남이 국가그룹 D 통제 대상이라는 점이고, 심사 방향은 '승인 추정', 신뢰도는 0.75이며 한국 조립 서버도 EAR 적용 대상이라는 가정을 썼어요.",
+    "cites": [
+     "F:f_d536ad73dc",
+     "R:R-EAR-SCOPE"
+    ]
+   },
+   {
+    "text": "동 관세 변경 2건과 [가상] 제재 목록 등재 건에서는 영향 없음으로 확인됐어요.",
+    "cites": [
+     "X:chg_copper_articles_2026_04:SO-0015",
+     "X:chg_copper_refined_2027:SO-0015",
+     "X:chg_listing_sim:SO-0015"
+    ]
+   }
+  ],
+  "removed": [],
+  "escalate": true,
+  "notice": null,
+  "escalateReason": "SO-0015: 가정 규칙 사용: R-EAR-SCOPE · 고객 안내는 보내지 않았어요. 이 도구는 데이터 조회만 할 수 있어서 발송이나 주문 변경은 담당자가 해야 해요. 조회한 결과에는 출하 지연이 확정됐다는 정보가 없어요. 라이선스(LICENSE) 판정이 걸려 있고 가정 규칙을 사용했기 때문에, 라이선스 필요 여부와 일정 영향을 확인한 뒤 안내 여부를 결정해 주세요.",
+  "steps": [
+   {
+    "calls": [
+     {
+      "tool": "get_entity",
+      "id": "SO-0015",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_findings",
+      "id": "SO-0015",
+      "query": null,
+      "change_id": null
+     },
+     {
+      "tool": "get_exclusions",
+      "id": "SO-0015",
+      "query": null,
+      "change_id": null
+     }
+    ]
+   }
+  ],
+  "tokens": 9398,
+  "latencyMs": 10251,
+  "evidence": {
+   "F:f_d536ad73dc": " {\"cite\":\"F:f_d536ad73dc\",\"change\":{\"id\":\"chg_ai_chip_2026_11\",\"title\":\"첨단 AI 칩 목적지·최종 모회사 통제 개편\",\"effective_at\":\"2026-11-19\",\"measures\":[]},\"target\":\"SO-0015\",\"item\":\"GPU 추론 서버 4-Way\",\"hts\":\"8471.50.01.50\",\"kind\":\"LICENSE\",\"reason\":\"라이선스 필요 가능성. 목적지 베트남이 국가그룹 D 통제 대상. 심사 방향: 승인 추정.\",\"estimate_usd\":null,\"formula\":null,\"payer\":null,\"confidence\":0.75,\"needs_human\":[\"가정 규칙 사용: R-EAR-SCOPE\"],\"rules\":[{\"cite\":\"R:R-ECCN-INCORP\",\"statement\":\"3A090 칩이 들어간 서버는 4A090 후보로 본다\",\"author_type\":\"PUBLIC_GUIDANCE\",\"confidence\":0.85},{\"cite\":\"R:R-EAR-SCOPE\",\"statement\":\"한국에서 조립한 서버도 미국 수출관리규정(EAR) 적용 대상이라고 가정한다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75}],\"path\":[\"첨단 AI 칩 목적지·최종 모회사 통제 개편\",\"국가그룹 D:1·D:4·D:5 목적지 통제\",\"3A090.a\",\"AI 가속기 모듈 B\",\"가속기 캐리어 4-Way\",\"GPU 추론 서버 4-Way\",\"SO-0015\",\"Saigon Delta Cloudworks JSC\",\"베트남\"],\"total_estimate_usd\":0}",
+   "E:SO-0015": " {\"cite\":\"E:SO-0015\",\"type\":\"Order\",\"name\":\"SO-0015\",\"props\":{\"qty\":8,\"status\":\"OPEN\",\"ship_to\":\"VN\",\"incoterm\":\"CIF\",\"direction\":\"SALE\",\"ship_date\":\"2027-01-25\",\"transit_days\":9,\"unit_price_usd\":118000},\"systems\":[\"ERP:SO-0015\"],\"links\":[{\"type\":\"BUYER\",\"from\":\"SO-0015\",\"to\":\"Saigon Delta Cloudworks JSC\"},{\"type\":\"END_USER\",\"from\":\"SO-0015\",\"to\":\"Saigon Delta Cloudworks JSC\"},{\"type\":\"OF_PRODUCT\",\"from\":\"SO-0015\",\"to\":\"GPU 추론 서버 4-Way\"},{\"type\":\"SELLER\",\"from\":\"SO-0015\",\"to\":\"한빛서버텍\"},{\"type\":\"SHIPS_TO\",\"from\":\"SO-0015\",\"to\":\"베트남\"}]}",
+   "R:R-EAR-SCOPE": " {\"code\":\"R-EAR-SCOPE\",\"statement\":\"한국에서 조립한 서버도 미국 수출관리규정(EAR) 적용 대상이라고 가정한다\",\"rationale\":\"칩의 원산지와 해외직접생산품 규칙에 따라 달라진다.\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.75,\"source_ids\":[],\"params\":{},\"review_after\":\"2027-06-30\"}",
+   "X:chg_copper_articles_2026_04:SO-0015": " {\"cite\":\"X:chg_copper_articles_2026_04:SO-0015\",\"change\":{\"id\":\"chg_copper_articles_2026_04\",\"title\":\"동 제품 관세를 전체 과세가격 기준으로 변경 (50%·25%)\",\"effective_at\":\"2026-04-06\",\"measures\":[\"동 제품 50%\",\"동 전선류 25%\"]},\"order\":\"SO-0015\",\"item\":\"GPU 추론 서버 4-Way\",\"hts\":\"8471.50.01.50\",\"reason\":\"미국 수입이 아님\",\"rules\":[]}",
+   "X:chg_copper_refined_2027:SO-0015": " {\"cite\":\"X:chg_copper_refined_2027:SO-0015\",\"change\":{\"id\":\"chg_copper_refined_2027\",\"title\":\"미국 정련동·동합금 괴 15% 관세 시행\",\"effective_at\":\"2027-01-01\",\"measures\":[\"정련동 15% (2027년)\",\"정련동 30% (2028년부터)\"]},\"order\":\"SO-0015\",\"item\":\"GPU 추론 서버 4-Way\",\"hts\":\"8471.50.01.50\",\"reason\":\"미국 수입이 아님\",\"rules\":[]}",
+   "X:chg_listing_sim:SO-0015": " {\"cite\":\"X:chg_listing_sim:SO-0015\",\"change\":{\"id\":\"chg_listing_sim\",\"title\":\"[가상] 제재 목록 신규 등재 2건\",\"effective_at\":\"2027-01-01\",\"measures\":[]},\"order\":\"SO-0015\",\"item\":\"GPU 추론 서버 4-Way\",\"hts\":\"8471.50.01.50\",\"reason\":\"거래 상대가 등재 대상과 연결되지 않음\",\"rules\":[{\"cite\":\"R:R-SCR-COMMON\",\"statement\":\"Tech, Electronics, Trading 같은 흔한 단어는 이름 비교에서 비중을 낮춘다\",\"author_type\":\"DEV_ASSUMPTION\",\"confidence\":0.8}]}"
+  },
+  "verdicts": [
+   {
+    "index": 0,
+    "supported": true,
+    "why": "근거에 '라이선스 필요 가능성' 판정과 가정 규칙 사용에 따른 사람 검토 필요(needs_human)가 있습니다. '고객 안내 전에'는 근거에 명시되어 있지 않지만, 사실 주장이 아니라 검토 시점에 대한 권고로 보았습니다."
+   },
+   {
+    "index": 1,
+    "supported": true,
+    "why": "수량 8, 상태 OPEN, 구매자, 제품, 목적지 베트남(VN), 선적일 2027-01-25가 모두 주문 데이터와 일치합니다."
+   },
+   {
+    "index": 2,
+    "supported": true,
+    "why": "국가그룹 D 통제 대상, 심사 방향 '승인 추정', 신뢰도 0.75, 한국 조립 서버의 EAR 적용 가정이 모두 근거에 있습니다."
+   },
+   {
+    "index": 3,
+    "supported": true,
+    "why": "동 관세 변경 2건은 '미국 수입이 아님', 가상 제재 목록 등재 건은 '거래 상대가 등재 대상과 연결되지 않음'을 이유로 SO-0015가 영향 대상에서 제외되어 있습니다."
+   }
+  ]
+ }
+]
