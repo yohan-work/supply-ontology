@@ -11,7 +11,7 @@ export async function download(url: string, file: string): Promise<{ bytes: Buff
   for (let attempt = 0; ; attempt++) {
     const turn = gate; gate = turn.then(() => sleep(500)); await turn;
     try {
-      const res = await fetch(url, { headers: { "user-agent": "tradegraph-demo", accept: "*/*" }, signal: AbortSignal.timeout(90_000) });
+      const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; data-ingest)", accept: "*/*" }, signal: AbortSignal.timeout(90_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
       const bytes = Buffer.from(await res.arrayBuffer());
       mkdirSync(dirname(file), { recursive: true });

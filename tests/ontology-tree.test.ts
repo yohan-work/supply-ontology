@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
-import { buildTree, GROUP_LIMIT, initialOpen, schemaOf } from "../src/ui/ontology-tree.ts";
+import { schemaOf } from "../src/ontology/reference.ts";
+import { buildTree, GROUP_LIMIT, initialOpen } from "../src/ui/ontology-tree.ts";
 import { world } from "./helpers.ts";
 
 const g = world().graph, DAY = "2027-01-01";
@@ -27,5 +28,5 @@ it("follows the as-of date", () => {
   expect(has("2026-12-31")).toBe(false); expect(has("2027-01-01")).toBe(true);
 });
 it("summarises every object and link", () => {
-  const s = schemaOf(g); expect([...s.counts.values()].reduce((a, b) => a + b, 0)).toBe(g.nodes.size); expect(s.links.reduce((a, l) => a + l.count, 0)).toBe(g.edges.length);
+  const s = schemaOf(g); expect(Object.values(s.counts).reduce((a, b) => a + b, 0)).toBe(g.nodes.size); expect(s.links.reduce((a, l) => a + l.count, 0)).toBe(g.edges.length);
 });

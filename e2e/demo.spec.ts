@@ -47,6 +47,14 @@ test("the ontology tree expands, re-roots and shows the type map", async ({ page
   await expect(page.locator(".tnode", { hasText: "가속기 캐리어" })).toBeVisible(); expect(await page.locator(".tnode").count()).toBeGreaterThan(before);
   await page.locator(".tnode .body", { hasText: "Rheintal Rechenwerk" }).click(); await page.getByRole("button", { name: /중심으로 보기/ }).click();
   await expect(page).toHaveURL(/root=co_C05/); await expect(page.locator(".tnode.root")).toContainText("Rheintal Rechenwerk");
-  await page.getByText("관계 구조", { exact: true }).click(); await expect(page.locator(".snode")).toHaveCount(11);
+  await page.getByText("관계 구조", { exact: true }).click(); await expect(page.locator(".snode")).toHaveCount(15);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
+});
+test("public facts can be searched and followed from an ECCN to a country", async ({ page }) => {
+  await page.goto("/ontology?root=eccn_3A001");
+  await expect(page.locator(".tnode.root")).toContainText("3A001");
+  await page.getByRole("button", { name: "NS 2 관계 펼치기" }).click(); await page.locator(".tgroup button", { hasText: "허가 필요 국가" }).click();
+  await expect(page.locator(".tnode", { hasText: "국가" }).first()).toBeVisible();
+  await page.getByLabel("객체 찾기").fill("huawei"); await page.locator(".otree .bp6-tree-node-content", { hasText: "Huawei Technologies Co., Ltd" }).first().click();
+  await expect(page.locator(".tnode.root")).toContainText("Huawei"); await expect(page.locator(".tgroup", { hasText: "오른 목록" })).toBeVisible();
 });

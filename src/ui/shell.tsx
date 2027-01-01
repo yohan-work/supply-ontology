@@ -3,13 +3,15 @@ import { Button, Classes, HotkeysProvider, HTMLTable, Icon, InputGroup, MenuItem
 import { Omnibar } from "@blueprintjs/select";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Graph } from "../ontology/graph.ts";
-import type { Finding, OntNode, Review } from "../ontology/types.ts";
+import type { Finding, OntEdge, OntNode, Review } from "../ontology/types.ts";
 import type { AppState } from "./state.ts";
+import type { Neighbourhood } from "../ontology/reference.ts";
+import type { Loaded } from "./ontology-tree.ts";
 import { DECISION, IMPACT, LINK, TYPE, usd } from "./tokens.ts";
 
-interface Ctx extends AppState { graph: Graph; asOf: string; select: (id: string | null) => void; selected: string | null; review: (r: Review) => Promise<string | null>; statusOf: (id: string) => keyof typeof DECISION; activeAt: (f: Finding) => boolean }
+interface Ctx extends AppState { graph: Graph; loaded: Loaded; load: (ids: string[]) => Promise<void>; loadError: string | null; asOf: string; select: (id: string | null) => void; selected: string | null; review: (r: Review) => Promise<string | null>; statusOf: (id: string) => keyof typeof DECISION; activeAt: (f: Finding) => boolean }
 const AppCtx = createContext<Ctx | null>(null);
 export const useApp = () => { const c = useContext(AppCtx); if (!c) throw new Error("Shell is missing"); return c; };
 /** Offline reviews live in this browser. Memory is the fallback when storage is blocked. */
@@ -25,7 +27,24 @@ const NAV = [["/changes", "git-commit", "변경 피드"], ["/ontology", "diagram
 
 export function Shell({ state, children }: { state: AppState; children: React.ReactNode }) {
   const path = usePathname();
-  const graph = useMemo(() => new Graph(state.nodes, state.edges), [state.nodes, state.edges]);
+  // Public reference objects arrive one neighbourhood at a time and join the business graph here.
+  const [extra, setExtra] = useState<{ nodes: Map<string, OntNode>; edges: Map<string, OntEdge>; loaded: Loaded }>({ nodes: new Map(), edges: new Map(), loaded: { ids: new Set(), totals: new Map() } }), [loadError, setLoadError] = useState<string | null>(null), asking = useRef(new Set<string>());
+  const graph = useMemo(() => {
+    const own = new Set(state.nodes.map((n) => n.id)), ownEdges = new Set(state.edges.map((e) => e.id));
+    return new Graph([...state.nodes, ...[...extra.nodes.values()].filter((n) => !own.has(n.id))], [...state.edges, ...[...extra.edges.values()].filter((e) => !ownEdges.has(e.id))]);
+  }, [state.nodes, state.edges, extra]);
+  const load = useCallback(async (ids: string[]) => {
+    const want = ids.filter((id) => !asking.current.has(id)); if (!want.length) return;
+    for (const id of want) asking.current.add(id);
+    const got = await Promise.all(want.map(async (id) => { try { const r = await fetch(`/api/ontology?id=${encodeURIComponent(id)}`); return r.ok ? { id, n: (await r.json()) as Neighbourhood } : { id, n: null }; } catch { return { id, n: null }; } }));
+    for (const g of got) if (!g.n) asking.current.delete(g.id);
+    setLoadError(got.some((g) => !g.n) ? "일부 관계를 불러오지 못했어요. 다시 펼쳐 주세요." : null);
+    setExtra((old) => {
+      const nodes = new Map(old.nodes), edges = new Map(old.edges), done = new Set(old.loaded.ids), totals = new Map(old.loaded.totals);
+      for (const { id, n } of got) if (n) { for (const x of n.nodes) nodes.set(x.id, x); for (const x of n.edges) edges.set(x.id, x); done.add(id); totals.set(id, n.totals); }
+      return { nodes, edges, loaded: { ids: done, totals } };
+    });
+  }, []);
   const [selected, select] = useState<string | null>(null), [asOf, setAsOf] = useState("2027-01-01"), [search, setSearch] = useState(false);
   const [saved, setSaved] = useState(state.reviews), local = useSyncExternalStore(offlineStore.subscribe, offlineStore.get, () => null);
   const reviews = useMemo(() => (state.offline ? parseReviews(local) : saved), [state.offline, local, saved]);
@@ -40,25 +59,25 @@ export function Shell({ state, children }: { state: AppState; children: React.Re
     return null;
   }, [state.offline]);
   const ctx = useMemo<Ctx>(() => ({
-    ...state, reviews, graph, asOf, select, selected, review,
+    ...state, reviews, graph, loaded: extra.loaded, load, loadError, asOf, select, selected, review,
     statusOf: (id) => reviews.find((r) => r.findingId === id)?.decision ?? "OPEN",
     activeAt: (f) => {
       const c = state.changes.find((x) => x.id === f.changeId)!, m = c.tariffs.find((t) => t.id === f.measureId);
       return (m?.effective_from ?? c.effective_at ?? "9999") <= asOf;
     },
-  }), [state, reviews, graph, asOf, selected, review]);
+  }), [state, reviews, graph, asOf, selected, review, extra.loaded, load, loadError]);
   const items = useMemo(() => state.nodes.filter((n) => n.type !== "Country"), [state.nodes]);
   return (
     <HotkeysProvider><AppCtx.Provider value={ctx}>
       <div className="app">
         <Navbar className="top">
           <NavbarGroup><NavbarHeading><b>TradeGraph</b></NavbarHeading><Button size="small" icon="search" text="검색" endIcon={<kbd>⌘K</kbd>} onClick={() => setSearch(true)} /></NavbarGroup>
-          <NavbarGroup align="right"><label className="asof">기준일 <InputGroup size="small" type="date" value={asOf} onChange={(e) => e.target.value && setAsOf(e.target.value)} aria-label="기준일" /></label><Tooltip content="회사·제품·주문은 모두 가상 데이터예요. 규정은 공개 원문이에요."><Tag className="sim" icon="lab-test">SIMULATED 데이터</Tag></Tooltip></NavbarGroup>
+          <NavbarGroup align="right"><label className="asof">기준일 <InputGroup size="small" type="date" value={asOf} onChange={(e) => e.target.value && setAsOf(e.target.value)} aria-label="기준일" /></label><Tooltip content="회사·제품·주문은 모두 가상 데이터예요. 규정, 세번, 제재 목록은 공식 원문에서 받은 실제 데이터예요."><Tag className="sim" icon="lab-test">SIMULATED 데이터</Tag></Tooltip></NavbarGroup>
         </Navbar>
         <nav className="rail" aria-label="주 메뉴">{NAV.map(([href, icon, label]) => <Link key={href} href={href} className={path.startsWith(href) ? "on" : ""} aria-current={path.startsWith(href) ? "page" : undefined}><Icon icon={icon} size={18} /><span>{label}</span></Link>)}</nav>
         <main>{children}</main>
         {selected && graph.nodes.has(selected) && <Inspector node={graph.get(selected)} />}
-        <footer><span>{state.offline ? "오프라인 모드" : "라이브 모드"}</span><span>객체 {state.counts.objects.toLocaleString()}</span><span>관계 {state.counts.edges.toLocaleString()}</span><span>규정 출처 확인일 {state.sources[0]?.retrievedAt}</span><span className="right">검토용 초안이며 법률·관세·수출통제 자문이 아니에요</span></footer>
+        <footer><span>{state.offline ? "오프라인 모드" : "라이브 모드"}</span><span>객체 {Object.values(state.schema.counts).reduce((a, b) => a + b, 0).toLocaleString()}</span><span>관계 {state.schema.links.reduce((a, l) => a + l.count, 0).toLocaleString()}</span><span>규정 출처 확인일 {state.sources[0]?.retrievedAt}</span><span className="right">검토용 초안이며 법률·관세·수출통제 자문이 아니에요</span></footer>
       </div>
       <Omnibar<OntNode> isOpen={search} onClose={() => setSearch(false)} items={items} resetOnSelect inputProps={{ placeholder: "주문번호, 회사, 부품, 코드 검색" }}
         itemListPredicate={(q, all) => { const s = q.toLowerCase(); return s ? all.filter((n) => `${n.id} ${n.name}`.toLowerCase().includes(s)).slice(0, 12) : all.filter((n) => n.type === "Order").slice(0, 6); }}
@@ -68,7 +87,7 @@ export function Shell({ state, children }: { state: AppState; children: React.Re
   );
 }
 
-const LABEL: Record<string, string> = { category: "분류", weight_kg: "무게 kg", copper_kg: "동 질량 kg", unit_cost_usd: "단가 USD", role: "역할", country: "국가", registration_no: "등록번호", address: "주소", ownership_status: "지분 정보", tier: "고객 등급", account_owner: "담당", direction: "구분", qty: "수량", unit_price_usd: "단가 USD", incoterm: "인코텀즈", ship_to: "도착국", ship_date: "선적일", transit_days: "운송일수", status: "상태", description: "설명", general: "기본 세율", jurisdiction: "관할", heading: "조치 세번", rate: "세율", codes: "대상 코드 수", policy: "심사 방향", iso2: "코드", groups: "EAR 국가그룹", kind: "유형", effective_at: "시행일", list: "목록" };
+const LABEL: Record<string, string> = { category: "분류", weight_kg: "무게 kg", copper_kg: "동 질량 kg", unit_cost_usd: "단가 USD", role: "역할", country: "국가", registration_no: "등록번호", address: "주소", ownership_status: "지분 정보", tier: "고객 등급", account_owner: "담당", direction: "구분", qty: "수량", unit_price_usd: "단가 USD", incoterm: "인코텀즈", ship_to: "도착국", ship_date: "선적일", transit_days: "운송일수", status: "상태", description: "설명", path: "상위 설명", level: "단계", title: "제목", published_at: "발행일", url: "원문", reasons: "통제 사유", special_controls: "특별 통제", reason: "사유", chart_column: "국가표 열", chart_note: "국가표 안내", name_en: "영문명", aliases: "다른 이름", authority: "기관", license_requirement: "허가 요건", license_policy: "심사 정책", federal_register_notice: "관보 인용", source_list_url: "공식 목록", general: "기본 세율", jurisdiction: "관할", heading: "조치 세번", rate: "세율", codes: "대상 코드 수", policy: "심사 방향", iso2: "코드", groups: "EAR 국가그룹", kind: "유형", effective_at: "시행일", list: "목록" };
 function Inspector({ node }: { node: OntNode }) {
   const { graph, select, findings, sources } = useApp();
   const links = [...graph.from(node.id).map((e) => ({ e, o: e.to, d: "→" })), ...graph.to(node.id).map((e) => ({ e, o: e.from, d: "←" }))];
@@ -80,7 +99,7 @@ function Inspector({ node }: { node: OntNode }) {
       <div className="tags"><Tag minimal className={node.origin === "SIMULATED" ? "sim" : ""}>{node.origin === "SIMULATED" ? "가상" : "공개 자료"}</Tag>{node.systems.map((s) => <Tag minimal key={s} icon="link">{s}</Tag>)}</div>
       <Link className="bp6-button bp6-small explore" href={`/ontology?root=${encodeURIComponent(node.id)}`}><Icon icon="diagram-tree" size={12} />트리에서 보기</Link>
       <Tabs id="insp" key={node.id} defaultSelectedTabId="p">
-        <Tab id="p" title="속성" panel={<HTMLTable compact striped className="wide"><tbody>{Object.entries(node.props).filter(([, v]) => v !== "").map(([k, v]) => <tr key={k}><th>{LABEL[k] ?? k}</th><td>{v === null ? <Tag minimal icon="help">값 없음</Tag> : Array.isArray(v) ? v.join(", ") || "없음" : typeof v === "number" ? (k === "rate" ? `${v * 100}%` : v.toLocaleString("en-US")) : String(v)}</td></tr>)}</tbody></HTMLTable>} />
+        <Tab id="p" title="속성" panel={<HTMLTable compact striped className="wide"><tbody>{Object.entries(node.props).filter(([, v]) => v !== "").map(([k, v]) => <tr key={k}><th>{LABEL[k] ?? k}</th><td>{v === null ? <Tag minimal icon="help">값 없음</Tag> : Array.isArray(v) ? v.join(", ") || "없음" : typeof v === "number" ? (k === "rate" ? `${v * 100}%` : v.toLocaleString("en-US")) : /^https:\/\//.test(String(v)) ? <a href={String(v)} target="_blank" rel="noreferrer">열기</a> : String(v)}</td></tr>)}</tbody></HTMLTable>} />
         <Tab id="l" title={`링크 ${links.length}`} panel={<ul className="links">{links.slice(0, 60).map(({ e, o, d }) => <li key={e.id + d}><small>{d} {LINK[e.type]?.[d === "→" ? "out" : "in"] ?? e.type}{e.props.pct ? ` ${e.props.pct}%` : ""}{e.props.qty ? ` ×${e.props.qty}` : ""}</small><Obj id={o} /></li>)}</ul>} />
         <Tab id="s" title="근거" panel={<ul className="links">{src.map((s) => <li key={s.id}><SourceLink id={s.id} /></li>)}</ul>} />
         <Tab id="f" title={`발견 ${fs.length}`} panel={fs.length ? <ul className="links">{fs.map((f) => <li key={f.id}><KindTag f={f} /><p>{f.title}: {f.reason}</p></li>)}</ul> : <p className="muted">이 객체에 닿은 영향이 없어요.</p>} />

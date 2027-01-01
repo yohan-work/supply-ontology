@@ -1,11 +1,10 @@
 import type { Graph } from "../ontology/graph.ts";
-import type { OntNode } from "../ontology/types.ts";
 
 export const GROUP_LIMIT = 8;
 const COL = { object: 236, group: 172 }, ROW = 62;
 export interface TreeItem {
-  key: string; parent: string | null; kind: "object" | "group" | "rest"; x: number; y: number;
-  id: string; open: boolean; count: number; link?: { type: string; dir: "out" | "in" }; pct?: number;
+  key: string; parent: string | null; kind: "object" | "group" | "rest" | "unsent"; x: number; y: number;
+  id: string; open: boolean; count: number; link?: { type: string; dir: "out" | "in" }; pct?: number; fetch?: boolean;
 }
 interface Group { type: string; dir: "out" | "in"; members: { id: string; pct?: number }[] }
 
@@ -42,8 +41,11 @@ export function initialOpen(g: Graph, root: string, asOf: string): Set<string> {
   return open;
 }
 
+/** What the browser has fetched from the reference layer so far. Totals count links that were not sent. */
+export interface Loaded { ids: ReadonlySet<string>; totals: ReadonlyMap<string, Record<string, number>> }
+
 /** Tidy left-to-right tree: leaves take one row each and parents sit midway between their children. */
-export function buildTree(g: Graph, root: string, open: Set<string>, asOf: string): TreeItem[] {
+export function buildTree(g: Graph, root: string, open: Set<string>, asOf: string, loaded?: Loaded): TreeItem[] {
   const items: TreeItem[] = []; let row = 0;
   const place = (item: TreeItem, kids: () => number[]): number => {
     items.push(item);
@@ -51,30 +53,20 @@ export function buildTree(g: Graph, root: string, open: Set<string>, asOf: strin
     return (item.y = ys.length ? (ys[0]! + ys.at(-1)!) / 2 : row++ * ROW);
   };
   const object = (id: string, key: string, parent: string | null, x: number, ancestors: Set<string>, pct?: number): number => {
-    const groups = linkGroups(g, id, asOf, ancestors);
-    const item: TreeItem = { key, parent, kind: "object", id, x, y: 0, open: open.has(key) && groups.length > 0, count: groups.length, ...(pct === undefined ? {} : { pct }) };
+    const groups = linkGroups(g, id, asOf, ancestors), waiting = !!loaded && !loaded.ids.has(id);
+    // An object that was not fetched yet may have more links, so it can always be opened.
+    const item: TreeItem = { key, parent, kind: "object", id, x, y: 0, open: open.has(key) && groups.length > 0, count: groups.length || (waiting ? 1 : 0), fetch: waiting && open.has(key), ...(pct === undefined ? {} : { pct }) };
     const next = new Set([...ancestors, id]);
     return place(item, () => groups.map((v) => {
-      const k = groupKey(key, v), all = open.has(`${k}#all`), shown = all ? v.members : v.members.slice(0, GROUP_LIMIT), rest = v.members.length - shown.length;
-      return place({ key: k, parent: key, kind: "group", id, x: x + COL.object, y: 0, open: open.has(k), count: v.members.length, link: { type: v.type, dir: v.dir } }, () => {
+      const k = groupKey(key, v), all = open.has(`${k}#all`), shown = all ? v.members : v.members.slice(0, GROUP_LIMIT), hidden = v.members.length - shown.length;
+      const unsent = Math.max(0, (loaded?.totals.get(id)?.[`${v.dir}:${v.type}`] ?? 0) - g[v.dir === "out" ? "from" : "to"](id, v.type).length);
+      return place({ key: k, parent: key, kind: "group", id, x: x + COL.object, y: 0, open: open.has(k), count: v.members.length + unsent, link: { type: v.type, dir: v.dir } }, () => {
         const ys = shown.map((m) => object(m.id, `${k}/${m.id}`, k, x + COL.object + COL.group, next, m.pct));
-        if (rest) ys.push(place({ key: `${k}#all`, parent: k, kind: "rest", id, x: x + COL.object + COL.group, y: 0, open: false, count: rest }, () => []));
+        if (hidden || unsent) ys.push(place({ key: `${k}#all`, parent: k, kind: hidden ? "rest" : "unsent", id, x: x + COL.object + COL.group, y: 0, open: false, count: hidden || unsent }, () => []));
         return ys;
       });
     }));
   };
   object(root, root, null, 0, new Set());
   return items;
-}
-
-export interface SchemaLink { from: OntNode["type"]; to: OntNode["type"]; types: string[]; count: number }
-/** Object types with counts, and the relations that exist between them. */
-export function schemaOf(g: Graph): { counts: Map<OntNode["type"], number>; links: SchemaLink[] } {
-  const counts = new Map<OntNode["type"], number>(), links = new Map<string, SchemaLink>();
-  for (const n of g.nodes.values()) counts.set(n.type, (counts.get(n.type) ?? 0) + 1);
-  for (const e of g.edges) {
-    const from = g.get(e.from).type, to = g.get(e.to).type, k = `${from}>${to}`, l = links.get(k) ?? { from, to, types: [], count: 0 };
-    links.set(k, l); l.count++; if (!l.types.includes(e.type)) l.types.push(e.type);
-  }
-  return { counts, links: [...links.values()] };
 }
