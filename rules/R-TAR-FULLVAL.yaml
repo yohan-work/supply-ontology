@@ -1,0 +1,8 @@
+code: R-TAR-FULLVAL
+statement: "동 함량이 아니라 물품의 전체 과세가격에 세율을 곱한다"
+rationale: "2026-04-06부터 금속 함량과 관계없이 full customs value에 적용된다."
+author_type: PUBLIC_GUIDANCE
+confidence: 0.95
+source_ids: ["src_proc_11021"]
+params: {}
+review_after: 2027-06-30

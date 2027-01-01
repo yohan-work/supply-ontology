@@ -1,0 +1,8 @@
+code: R-TAR-PAYER
+statement: "DDP 판매와 우리 법인의 수입은 우리 부담, 그 밖의 조건은 고객 부담으로 본다"
+rationale: "인코텀즈의 일반적인 관세 부담 구분. 실제 계약으로 확인해야 한다."
+author_type: DEV_ASSUMPTION
+confidence: 0.8
+source_ids: []
+params: {"ours": ["DDP"]}
+review_after: 2027-06-30

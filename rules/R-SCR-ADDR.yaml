@@ -1,0 +1,8 @@
+code: R-SCR-ADDR
+statement: "이름이 같아도 국가가 다르면 자동 확정하지 않고 사람 검토로 내린다"
+rationale: "동명이사 오탐을 막는다."
+author_type: DEV_ASSUMPTION
+confidence: 0.8
+source_ids: []
+params: {"cap": 0.9}
+review_after: 2027-06-30

@@ -1,0 +1,8 @@
+code: R-ECCN-INCORP
+statement: "3A090 칩이 들어간 서버는 4A090 후보로 본다"
+rationale: "BIS는 4A090이 3A090 IC를 포함해야만 성립한다고 설명한다. 정확한 분류는 확인이 필요하다."
+author_type: PUBLIC_GUIDANCE
+confidence: 0.85
+source_ids: ["src_bis_ifr"]
+params: {"inherits": {"3A090.a": "4A090.a", "3A090.b": "4A090.b"}}
+review_after: 2027-06-30

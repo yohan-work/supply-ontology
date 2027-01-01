@@ -1,0 +1,8 @@
+code: R-SCR-COMMON
+statement: "Tech, Electronics, Trading 같은 흔한 단어는 이름 비교에서 비중을 낮춘다"
+rationale: "흔한 단어만 겹치는 오탐을 줄인다."
+author_type: DEV_ASSUMPTION
+confidence: 0.8
+source_ids: []
+params: {"weight": 0.25, "words": ["tech", "technology", "technologies", "electronics", "electronic", "trading", "international", "global", "industry", "industries", "group", "holding", "holdings", "systems", "solutions", "components", "materials", "metals", "metal", "copper", "supply", "energy", "power", "digital", "data", "compute", "computing", "cloud", "semiconductor", "precision", "logistics", "networks", "house"]}
+review_after: 2027-06-30

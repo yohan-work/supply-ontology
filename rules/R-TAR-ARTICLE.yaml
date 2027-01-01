@@ -1,0 +1,8 @@
+code: R-TAR-ARTICLE
+statement: "관세는 수입되는 물품의 세번에 붙는다. 안에 든 부품의 세번으로 완제품에 과세하지 않는다"
+rationale: "Note 16(c)는 열거된 세번에 분류되는 '물품(articles)'에 적용한다고 적는다."
+author_type: PUBLIC_GUIDANCE
+confidence: 0.95
+source_ids: ["src_annex_11021"]
+params: {}
+review_after: 2027-06-30

@@ -1,0 +1,8 @@
+code: R-HS-8
+statement: "관세 대상 여부는 미국 HTS 8자리까지 일치하는지로 판단한다"
+rationale: "Annex는 대상 물품을 8자리(일부 10자리) 세번으로 열거한다."
+author_type: PUBLIC_GUIDANCE
+confidence: 0.98
+source_ids: ["src_annex_2026_12", "src_annex_11021"]
+params: {}
+review_after: 2027-06-30

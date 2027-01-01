@@ -1,0 +1,8 @@
+code: R-VAL-DECL
+statement: "과세가격은 주문 단가 × 수량으로 근사한다"
+rationale: "실제 신고가격은 운임·공제 항목에 따라 다르다."
+author_type: DEV_ASSUMPTION
+confidence: 0.8
+source_ids: []
+params: {}
+review_after: 2027-06-30

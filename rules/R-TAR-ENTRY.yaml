@@ -1,0 +1,8 @@
+code: R-TAR-ENTRY
+statement: "선적일이 아니라 미국 수입 통관(entry) 시점으로 적용 여부를 판단한다"
+rationale: "포고문은 발효 시각 이후 entered for consumption 되는 물품에 적용한다. 통관일은 선적일 + 운송일수로 추정한다."
+author_type: PUBLIC_GUIDANCE
+confidence: 0.9
+source_ids: ["src_proc_2026_12", "src_proc_11021"]
+params: {}
+review_after: 2027-06-30

@@ -1,0 +1,8 @@
+code: R-TAR-ONCE
+statement: "9903.82 계열 세번은 서로 배타적이라 한 물품에 하나만 적용한다"
+rationale: "Note 16(a): no more than one of these headings."
+author_type: PUBLIC_GUIDANCE
+confidence: 0.95
+source_ids: ["src_annex_11021"]
+params: {}
+review_after: 2027-06-30

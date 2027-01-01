@@ -1,0 +1,8 @@
+code: R-OWN-50
+statement: "제재 대상들이 직간접으로 합계 50% 이상 소유한 회사도 대상으로 본다"
+rationale: "OFAC 50 Percent Rule. SDN 계열 목록에만 해당한다."
+author_type: PUBLIC_GUIDANCE
+confidence: 0.9
+source_ids: ["src_ofac_401"]
+params: {"threshold_pct": 50}
+review_after: 2027-06-30

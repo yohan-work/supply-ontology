@@ -1,0 +1,8 @@
+code: R-DEST-USHQ
+statement: "최종 사용자나 그 최종 모회사가 미국이면 싱가포르 등 5개국 목적지 요건에서 빠진다"
+rationale: "742.6(a)(6)(iii)(A)(1) Note 1. 743.10 보고 요건을 지켜야 한다."
+author_type: PUBLIC_GUIDANCE
+confidence: 0.9
+source_ids: ["src_ear_742_6"]
+params: {}
+review_after: 2027-06-30

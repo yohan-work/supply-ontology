@@ -1,0 +1,8 @@
+code: R-TAR-METAL15
+statement: "72·73·74·76류가 아닌 물품은 해당 금속 무게가 15% 이상일 때만 대상이다"
+rationale: "Note 16(c)의 중량 기준."
+author_type: PUBLIC_GUIDANCE
+confidence: 0.95
+source_ids: ["src_annex_11021"]
+params: {"chapters_exempt_from_test": ["72", "73", "74", "76"]}
+review_after: 2027-06-30

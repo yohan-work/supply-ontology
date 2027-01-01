@@ -1,0 +1,8 @@
+code: R-OWN-GAP
+statement: "지분 정보가 끊기면 안전하다고 보지 않고 데이터 공백으로 남긴다"
+rationale: "놓친 영향이 잘못 걸린 영향보다 비싸다."
+author_type: DEV_ASSUMPTION
+confidence: 0.5
+source_ids: []
+params: {}
+review_after: 2027-06-30

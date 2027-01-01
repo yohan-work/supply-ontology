@@ -1,0 +1,8 @@
+code: R-TAR-GAP
+statement: "동 질량 정보가 없으면 금액을 추정하지 않고 데이터 공백으로 남긴다"
+rationale: "15% 기준을 판단할 수 없다."
+author_type: DEV_ASSUMPTION
+confidence: 0.5
+source_ids: []
+params: {}
+review_after: 2027-06-30

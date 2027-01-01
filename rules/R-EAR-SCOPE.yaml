@@ -1,0 +1,8 @@
+code: R-EAR-SCOPE
+statement: "한국에서 조립한 서버도 미국 수출관리규정(EAR) 적용 대상이라고 가정한다"
+rationale: "칩의 원산지와 해외직접생산품 규칙에 따라 달라진다."
+author_type: DEV_ASSUMPTION
+confidence: 0.75
+source_ids: []
+params: {}
+review_after: 2027-06-30
