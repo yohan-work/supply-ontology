@@ -63,3 +63,7 @@ for (const rate of [1, 6]) test(`server and browser render the same page at ${ra
   await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate });
   for (const path of ["/ontology", "/ontology?root=eccn_3A001", "/changes", "/review", "/systems"]) { await page.goto(path); await expect(page.locator("footer")).toBeVisible(); await page.waitForTimeout(400); expect(errors, path).toEqual([]); }
 });
+test("an unknown object link falls back with an explanation", async ({ page }) => {
+  await page.goto("/ontology?root=nope");
+  await expect(page.getByRole("status")).toContainText("찾는 객체를 불러오지 못해"); await expect(page.locator(".tnode.root")).toContainText("SO-0021");
+});

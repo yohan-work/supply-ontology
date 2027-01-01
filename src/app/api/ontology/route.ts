@@ -4,7 +4,7 @@ import { memoryReference, sqlReference, unpack, type Reference } from "../../../
 import { isOffline, loadState } from "../../../ui/load-state.ts";
 
 let offline: Promise<Reference> | null = null;
-const reference = () => (isOffline() ? (offline ??= loadState().then((s) => memoryReference(s, unpack()))) : Promise.resolve(sqlReference));
+const reference = () => (isOffline() ? (offline ??= loadState().then((s) => memoryReference(s, unpack())).catch((e) => { offline = null; throw e; })) : Promise.resolve(sqlReference));
 const Query = z.object({ id: z.string().max(200).optional(), q: z.string().max(100).default(""), types: z.string().max(400).default("") });
 
 /** GET ?id= returns one object with its links. GET ?types=A,B&q= returns matching objects. */
