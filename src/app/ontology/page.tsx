@@ -2,7 +2,7 @@
 import { Button, Icon, InputGroup, SegmentedControl, Tree, type TreeNodeInfo } from "@blueprintjs/core";
 import { Background, BackgroundVariant, Controls, Handle, MiniMap, Position, ReactFlow, ReactFlowProvider, useReactFlow, type Edge, type Node, type NodeProps } from "@xyflow/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { memo, Suspense, useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import type { ImpactKind, OntNode } from "../../ontology/types.ts";
 import { buildTree, initialOpen, type TreeItem } from "../../ui/ontology-tree.ts";
 import { KindTag, useApp } from "../../ui/shell.tsx";
@@ -56,7 +56,12 @@ function useObjects(types: string, q: string) {
   return found;
 }
 
-function Explorer() {
+/**
+ * No Suspense boundary here: it would hydrate after the shell, when Blueprint has already loaded shared icons,
+ * and the first client render would no longer match the server's empty icon slots. The layout is dynamic, so
+ * useSearchParams does not need one.
+ */
+export default function OntologyPage() {
   const app = useApp(), { graph, asOf, select, selected, findings, load, loaded, loadError, schema } = app, router = useRouter(), asked = useSearchParams().get("root");
   const missing = asked && !graph.nodes.has(asked) ? asked : null, root = asked && !missing ? asked : START;
   const [view, setView] = useState<string>("tree"), [q, setQ] = useState(""), [openTypes, setOpenTypes] = useState<Set<string>>(new Set(["Order"]));
@@ -92,7 +97,6 @@ function Explorer() {
   return <div className="onto"><section className="otree"><div><h1>온톨로지</h1><InputGroup size="small" leftIcon="filter" value={q} onChange={(e) => setQ(e.target.value)} placeholder="이름, 코드, 영문 설명으로 찾기" aria-label="객체 찾기" /></div>
     <Tree contents={side} onNodeClick={(n) => { const id = String(n.id); if (id.startsWith("o:")) go(id.slice(2)); else if (id.startsWith("t:")) flip(id); }} onNodeExpand={(n) => flip(n.id)} onNodeCollapse={(n) => flip(n.id)} /></section>
     <section className="omain"><div className="tools"><SegmentedControl size="small" value={view} onValueChange={setView} options={[{ value: "tree", label: "객체 탐색" }, { value: "schema", label: "관계 구조" }]} />
-      {view === "tree" ? <><b>{graph.get(root).name}</b>{selected && selected !== root && graph.nodes.has(selected) && <Button size="small" icon="locate" text={`${graph.get(selected).name} 중심으로 보기`} onClick={() => go(selected)} />}{edit?.scope === scope && <Button size="small" variant="minimal" icon="reset" text="처음 상태로" onClick={() => setEdit(null)} />}<span className="legend">{kinds.map((k) => <KindTag key={k} f={{ ...findings[0]!, kind: k }} />)}</span><span className="muted right" role="status">{loadError ?? (missing ? "불러오는 중이에요" : "+를 누르면 관계가 펼쳐져요")}</span></> : <span className="muted">유형을 누르면 왼쪽 목록에서 객체를 볼 수 있어요. 숫자는 객체와 관계 수예요.</span>}</div>
+      {view === "tree" ? <><b>{graph.get(root).name}</b>{selected && selected !== root && graph.nodes.has(selected) && <Button size="small" icon="locate" text={`${graph.get(selected).name} 중심으로 보기`} onClick={() => go(selected)} />}{edit?.scope === scope && <Button size="small" variant="minimal" icon="reset" text="처음 상태로" onClick={() => setEdit(null)} />}<span className="legend">{kinds.map((k) => <KindTag key={k} f={{ ...findings[0]!, kind: k }} />)}</span><span className="muted right" role="status">{missing ? (loadError ? `찾는 객체를 불러오지 못해 ${START}을 보여 줘요` : "불러오는 중이에요") : (loadError ?? "+를 누르면 관계가 펼쳐져요")}</span></> : <span className="muted">유형을 누르면 왼쪽 목록에서 객체를 볼 수 있어요. 숫자는 객체와 관계 수예요.</span>}</div>
       <div className="canvas" onClick={view === "schema" ? showType : undefined}><ReactFlowProvider key={view}><Canvas nodes={view === "tree" ? treeNodes : typeNodes} edges={view === "tree" ? treeEdges : typeEdges} fit={view === "tree" ? items.map((i) => i.key).join() : "schema"} /></ReactFlowProvider></div></section></div>;
 }
-export default function OntologyPage() { return <Suspense><Explorer /></Suspense>; }
