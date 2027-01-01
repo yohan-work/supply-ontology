@@ -20,3 +20,10 @@ export const REASONS: Record<string, { label: string; cause: string }> = {
 };
 export const DECISION = { OPEN: { label: "검토 전", intent: "none" }, APPROVED: { label: "승인", intent: "success" }, EDITED: { label: "수정", intent: "primary" }, REJECTED: { label: "반려", intent: "danger" } } as const;
 export const usd = (n: number) => `USD ${n.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+
+/** Link names read from each end, so the explorer can follow a relation in both directions. */
+export const LINK: Record<string, { out: string; in: string }> = {
+  CREATES: { out: "만든 조치", in: "근거 규정" }, TARGETS: { out: "대상 코드", in: "걸린 조치" }, CLASSIFIED_AS: { out: "분류 코드", in: "이 코드의 품목" }, HAS_ECCN: { out: "수출통제 분류", in: "이 분류의 부품" },
+  CONTAINS: { out: "구성 부품", in: "들어가는 곳" }, SUPPLIED_BY: { out: "공급처", in: "공급 품목" }, OF_PRODUCT: { out: "주문 품목", in: "주문" }, BUYER: { out: "구매자", in: "구매 주문" }, SELLER: { out: "판매자", in: "판매 주문" },
+  END_USER: { out: "최종 사용자", in: "최종 사용 주문" }, SHIPS_TO: { out: "도착국", in: "이 나라로 가는 주문" }, LOCATED_IN: { out: "소재국", in: "소재 회사" }, OWNED_BY: { out: "지분 소유자", in: "지분 보유 회사" },
+};

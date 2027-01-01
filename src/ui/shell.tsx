@@ -7,7 +7,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, u
 import { Graph } from "../ontology/graph.ts";
 import type { Finding, OntNode, Review } from "../ontology/types.ts";
 import type { AppState } from "./state.ts";
-import { DECISION, IMPACT, TYPE, usd } from "./tokens.ts";
+import { DECISION, IMPACT, LINK, TYPE, usd } from "./tokens.ts";
 
 interface Ctx extends AppState { graph: Graph; asOf: string; select: (id: string | null) => void; selected: string | null; review: (r: Review) => Promise<string | null>; statusOf: (id: string) => keyof typeof DECISION; activeAt: (f: Finding) => boolean }
 const AppCtx = createContext<Ctx | null>(null);
@@ -21,7 +21,7 @@ const offlineStore = {
   subscribe: (f: () => void) => { addEventListener(EVT, f); addEventListener("storage", f); return () => { removeEventListener(EVT, f); removeEventListener("storage", f); }; },
 };
 const parseReviews = (raw: string | null): Review[] => { try { const v: unknown = JSON.parse(raw ?? "[]"); return Array.isArray(v) ? (v as Review[]) : []; } catch { return []; } };
-const NAV = [["/changes", "git-commit", "변경 피드"], ["/review", "inbox", "검토 큐"], ["/eval", "timeline-line-chart", "평가"], ["/systems", "data-connection", "데이터 연결"]] as const;
+const NAV = [["/changes", "git-commit", "변경 피드"], ["/ontology", "diagram-tree", "온톨로지"], ["/review", "inbox", "검토 큐"], ["/eval", "timeline-line-chart", "평가"], ["/systems", "data-connection", "데이터 연결"]] as const;
 
 export function Shell({ state, children }: { state: AppState; children: React.ReactNode }) {
   const path = usePathname();
@@ -69,7 +69,6 @@ export function Shell({ state, children }: { state: AppState; children: React.Re
 }
 
 const LABEL: Record<string, string> = { category: "분류", weight_kg: "무게 kg", copper_kg: "동 질량 kg", unit_cost_usd: "단가 USD", role: "역할", country: "국가", registration_no: "등록번호", address: "주소", ownership_status: "지분 정보", tier: "고객 등급", account_owner: "담당", direction: "구분", qty: "수량", unit_price_usd: "단가 USD", incoterm: "인코텀즈", ship_to: "도착국", ship_date: "선적일", transit_days: "운송일수", status: "상태", description: "설명", general: "기본 세율", jurisdiction: "관할", heading: "조치 세번", rate: "세율", codes: "대상 코드 수", policy: "심사 방향", iso2: "코드", groups: "EAR 국가그룹", kind: "유형", effective_at: "시행일", list: "목록" };
-const LINK: Record<string, string> = { CLASSIFIED_AS: "분류", HAS_ECCN: "ECCN", CONTAINS: "구성", SUPPLIED_BY: "공급처", OF_PRODUCT: "품목", BUYER: "구매자", SELLER: "판매자", END_USER: "최종 사용자", SHIPS_TO: "도착국", LOCATED_IN: "소재국", OWNED_BY: "지분 소유자", TARGETS: "대상", CREATES: "조치" };
 function Inspector({ node }: { node: OntNode }) {
   const { graph, select, findings, sources } = useApp();
   const links = [...graph.from(node.id).map((e) => ({ e, o: e.to, d: "→" })), ...graph.to(node.id).map((e) => ({ e, o: e.from, d: "←" }))];
@@ -79,9 +78,10 @@ function Inspector({ node }: { node: OntNode }) {
     <aside className="inspector" aria-label="객체 상세">
       <header><Icon icon={TYPE[node.type].icon} /><div><small>{TYPE[node.type].label}</small><h2>{node.name}</h2><code>{node.id}</code></div><Button variant="minimal" icon="cross" aria-label="닫기" onClick={() => select(null)} /></header>
       <div className="tags"><Tag minimal className={node.origin === "SIMULATED" ? "sim" : ""}>{node.origin === "SIMULATED" ? "가상" : "공개 자료"}</Tag>{node.systems.map((s) => <Tag minimal key={s} icon="link">{s}</Tag>)}</div>
+      <Link className="bp6-button bp6-small explore" href={`/ontology?root=${encodeURIComponent(node.id)}`}><Icon icon="diagram-tree" size={12} />트리에서 보기</Link>
       <Tabs id="insp" key={node.id} defaultSelectedTabId="p">
         <Tab id="p" title="속성" panel={<HTMLTable compact striped className="wide"><tbody>{Object.entries(node.props).filter(([, v]) => v !== "").map(([k, v]) => <tr key={k}><th>{LABEL[k] ?? k}</th><td>{v === null ? <Tag minimal icon="help">값 없음</Tag> : Array.isArray(v) ? v.join(", ") || "없음" : typeof v === "number" ? (k === "rate" ? `${v * 100}%` : v.toLocaleString("en-US")) : String(v)}</td></tr>)}</tbody></HTMLTable>} />
-        <Tab id="l" title={`링크 ${links.length}`} panel={<ul className="links">{links.slice(0, 60).map(({ e, o, d }) => <li key={e.id + d}><small>{d} {LINK[e.type] ?? e.type}{e.props.pct ? ` ${e.props.pct}%` : ""}{e.props.qty ? ` ×${e.props.qty}` : ""}</small><Obj id={o} /></li>)}</ul>} />
+        <Tab id="l" title={`링크 ${links.length}`} panel={<ul className="links">{links.slice(0, 60).map(({ e, o, d }) => <li key={e.id + d}><small>{d} {LINK[e.type]?.[d === "→" ? "out" : "in"] ?? e.type}{e.props.pct ? ` ${e.props.pct}%` : ""}{e.props.qty ? ` ×${e.props.qty}` : ""}</small><Obj id={o} /></li>)}</ul>} />
         <Tab id="s" title="근거" panel={<ul className="links">{src.map((s) => <li key={s.id}><SourceLink id={s.id} /></li>)}</ul>} />
         <Tab id="f" title={`발견 ${fs.length}`} panel={fs.length ? <ul className="links">{fs.map((f) => <li key={f.id}><KindTag f={f} /><p>{f.title}: {f.reason}</p></li>)}</ul> : <p className="muted">이 객체에 닿은 영향이 없어요.</p>} />
       </Tabs>
