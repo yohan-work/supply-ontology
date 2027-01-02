@@ -1,4 +1,4 @@
-/** Records the demo walk-through as timestamped frames: pnpm exec tsx scripts/record-demo.ts <base url> <frames dir> */
+/** Records the demo walk-through as timestamped frames: pnpm exec tsx scripts/record-demo.ts <base url> <frames dir>, then node scripts/encode-demo.mjs <frames dir> <out.gif> */
 import { writeFileSync } from "node:fs";
 import { chromium, type Locator } from "@playwright/test";
 
@@ -20,6 +20,7 @@ cdp.on("Page.screencastFrame", (f) => { const file = `${String(frames.length).pa
 const wait = (ms: number) => p.waitForTimeout(ms), say = (s: string) => p.evaluate((x) => { document.getElementById("cap")!.textContent = x; }, s);
 let at = { x: 900, y: 420 };
 const point = async (l: Locator) => {
+  await l.scrollIntoViewIfNeeded();
   const r = (await l.boundingBox())!, to = { x: r.x + Math.min(r.width / 2, 90), y: r.y + r.height / 2 };
   for (let i = 1; i <= 6; i++) { const k = 1 - (1 - i / 6) ** 3; await p.mouse.move(at.x + (to.x - at.x) * k, at.y + (to.y - at.y) * k); await wait(30); }
   at = to; await wait(60);
@@ -36,18 +37,26 @@ await click(p.getByLabel("객체 찾기")); await p.keyboard.type("3A001", { del
 await click(p.locator(".otree .bp6-tree-node-content", { hasText: "Electronic items" }).first()); await p.locator(".tnode.root", { hasText: "3A001" }).waitFor();
 await say("미국 공식 데이터로 허가가 필요한 157개국까지"); await wait(350);
 await click(p.getByRole("button", { name: "NS 2 관계 펼치기" })); await wait(400); await click(p.locator(".tgroup button", { hasText: "허가 필요 국가" })); await wait(1900);
-await click(nav("변경 피드")); await p.getByRole("link", { name: /첨단 AI 칩/ }).waitFor();
-await say("규정 하나가 바뀌면, 어느 주문에 닿을까요?"); await wait(1500);
-await click(p.getByRole("link", { name: /첨단 AI 칩/ })); await p.locator(".react-flow__node").first().waitFor();
-await say("AI 칩 수출통제가 바뀌자 주문 6건이 걸렸어요"); await wait(1500);
+await click(nav("변경 피드")); await p.getByRole("link", { name: /패키징/ }).first().waitFor();
+await say("규정이나 공급이 바뀌면, 어느 주문에 닿을까요?"); await wait(1400);
+await click(p.getByRole("link", { name: /패키징/ }).first()); await p.locator(".react-flow__node").first().waitFor();
+await say("2차 공급처가 물량을 30% 줄이면 주문 5건이 늦어질 수 있어요"); await wait(2000);
+await click(nav("변경 피드")); await click(p.getByRole("link", { name: /첨단 AI 칩/ })); await p.getByRole("button", { name: /SO-0021/ }).first().waitFor();
 await click(p.getByRole("button", { name: /SO-0021/ }).first());
-await say("왜 걸렸는지 경로와 지분율로 보여 줘요"); await wait(1900);
-await click(p.getByText("영향 리포트", { exact: true })); await p.getByRole("button", { name: /그냥 보내도 돼/ }).waitFor();
-await say("AI 요약에는 근거를 붙이고, 법률 판단은 담당자에게"); await wait(1100);
-await click(p.getByRole("button", { name: /그냥 보내도 돼/ })); await wait(2000);
-await click(nav("검토 큐")); await p.getByText("19건 남음").waitFor();
-await say("마지막 결정은 사람이 해요"); await wait(900);
-await p.keyboard.press("a"); await wait(550); await p.keyboard.press("a"); await wait(550); await p.keyboard.press("r"); await wait(1500);
+await say("수출통제는 지분율을 따라가며 왜 걸렸는지 보여 줘요"); await wait(1900);
+await click(nav("조치")); await p.locator(".qlist .path", { hasText: "SO-0021" }).first().waitFor();
+await say("AI는 조치 초안만 쓰고, 실행은 사람이 승인해요"); await wait(500);
+await click(p.locator(".qlist .path", { hasText: "SO-0021" }).filter({ hasText: "출하 보류" }).first()); await wait(900);
+await point(p.getByLabel("역할")); await p.getByLabel("역할").selectOption({ label: "승인자" }); await wait(350);
+await click(p.getByRole("button", { name: "승인하고 실행" })); await p.getByText("출하 보류 1건").waitFor(); await wait(300);
+await click(p.locator(".bp6-segmented-control").getByText(/진행 중/)); await wait(1500);
+await click(nav("가정해 보기")); await p.getByLabel("선적일").waitFor();
+await say("선적일을 바꾸면 관세가 어떻게 달라지는지 비교해요"); await wait(500);
+await point(p.getByLabel("선적일")); await p.getByLabel("선적일").fill("2027-11-01"); await wait(300);
+await click(p.getByRole("button", { name: "다시 계산" })); await p.locator("tbody").waitFor(); await wait(2000);
+await click(nav("내 데이터")); await p.getByRole("button", { name: /예시/ }).waitFor();
+await say("CSV를 올리면 실제 제재 목록 1만 6천 건과 대조해요"); await wait(300);
+await click(p.getByRole("button", { name: /예시/ })); await wait(300); await click(p.getByRole("button", { name: "대조하기" })); await p.locator(".facts").waitFor(); await wait(2200);
 await cdp.send("Page.stopScreencast"); const end = Date.now() / 1000; await b.close();
 writeFileSync(`${out}/frames.json`, JSON.stringify({ frames, end }));
 console.log(`${frames.length} frames, ${(end - frames[0]!.t).toFixed(1)}s`);
