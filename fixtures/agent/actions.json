@@ -1,0 +1,568 @@
+{
+ "drafts": [
+  {
+   "actionId": "g_5c0bac039fdc",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "PO-0001",
+   "params": {
+    "team": "관세",
+    "message": "전기동 캐소드의 품목번호 7403.11.00.00과 통관일(추정 2027-01-05)을 수입신고서나 도착 예정 통지로 확인해 주세요. 정련동 15%(2027년) 적용 대상인지도 검토해 주세요. 추정액은 $59,400(우리 부담)이에요."
+   },
+   "basis": [
+    {
+     "findingId": "f_3bc2000dce",
+     "reason": "전기동 캐소드(7403.11.00.00): 정련동 15% (2027년) 대상. 추정 통관일 2027-01-05."
+    }
+   ],
+   "cites": [
+    "F:f_3bc2000dce"
+   ]
+  },
+  {
+   "actionId": "g_1d11fe5940ee",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "HOLD_SHIPMENT",
+   "targetId": "PO-0003",
+   "params": {
+    "team": "물류",
+    "message": "거래 상대 Jinhai Tonglian Copper Co. Ltd.가 등재 목록 항목과 일치 점수 0.92(높음)로 나와 선적(예정일 2027-01-09)을 멈춰 주세요. 수출통제팀이 동일 업체인지 확인을 마칠 때까지 보류해요."
+   },
+   "basis": [
+    {
+     "findingId": "f_0e3e31daf1",
+     "reason": "거래 상대 Jinhai Tonglian Copper Co. Ltd.가 등재 대상과 연결됨. 목록 항목 Jinhai Tonglian Copper Industry Co., Ltd.와 일치 점수 0.92 (높음)"
+    }
+   ],
+   "cites": [
+    "F:f_0e3e31daf1"
+   ]
+  },
+  {
+   "actionId": "g_e96de635b117",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "PO-0003",
+   "params": {
+    "team": "수출통제",
+    "message": "Jinhai Tonglian Copper Co. Ltd.가 목록의 Jinhai Tonglian Copper Industry Co., Ltd.와 같은 업체인지 사업자등록증의 법인명·주소와 목록 원문을 대조해 주세요. 이 결과에는 가정한 심사 규칙이 쓰였으니 그 규칙을 적용해도 되는지도 확인해 주세요."
+   },
+   "basis": [
+    {
+     "findingId": "f_0e3e31daf1",
+     "reason": "거래 상대 Jinhai Tonglian Copper Co. Ltd.가 등재 대상과 연결됨. 목록 항목 Jinhai Tonglian Copper Industry Co., Ltd.와 일치 점수 0.92 (높음)"
+    },
+    {
+     "findingId": "f_2d93587c2a",
+     "reason": "무산소동 빌릿(7403.13.00.00): 정련동 15% (2027년) 대상. 추정 통관일 2027-02-08."
+    }
+   ],
+   "cites": [
+    "F:f_0e3e31daf1"
+   ]
+  },
+  {
+   "actionId": "g_cca17950facf",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "PO-0004",
+   "params": {
+    "team": "관세",
+    "message": "무산소동 빌릿의 품목번호 7403.13.00.00과 통관일(추정 2028-01-08)을 확인해 주세요. 추정 통관일 기준으로는 정련동 30%(2028년부터), 추정액 $63,600(우리 부담)이라 선적 일정표로 통관 시점을 확정해야 해요."
+   },
+   "basis": [
+    {
+     "findingId": "f_5bf8a74803",
+     "reason": "무산소동 빌릿(7403.13.00.00): 정련동 30% (2028년부터) 대상. 추정 통관일 2028-01-08."
+    }
+   ],
+   "cites": [
+    "F:f_5bf8a74803"
+   ]
+  },
+  {
+   "actionId": "g_e577b0dff25a",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "HOLD_SHIPMENT",
+   "targetId": "PO-0006",
+   "params": {
+    "team": "물류",
+    "message": "거래 상대 Jinhai Tonglian Copper Co. Ltd.가 등재 목록 항목과 일치 점수 0.92(높음)로 나와 선적(예정일 2027-01-13)을 멈춰 주세요. 수출통제팀이 동일 업체인지 확인을 마칠 때까지 보류해요."
+   },
+   "basis": [
+    {
+     "findingId": "f_6a67a944fd",
+     "reason": "거래 상대 Jinhai Tonglian Copper Co. Ltd.가 등재 대상과 연결됨. 목록 항목 Jinhai Tonglian Copper Industry Co., Ltd.와 일치 점수 0.92 (높음)"
+    }
+   ],
+   "cites": [
+    "F:f_6a67a944fd"
+   ]
+  },
+  {
+   "actionId": "g_4ffde5afc531",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "PO-0006",
+   "params": {
+    "team": "수출통제",
+    "message": "Jinhai Tonglian Copper Co. Ltd.가 목록의 Jinhai Tonglian Copper Industry Co., Ltd.와 같은 업체인지 사업자등록증의 법인명·주소와 목록 원문을 대조해 주세요. 도착지가 KR인 주문이라 이 심사 결과가 어떻게 적용되는지와, 가정한 심사 규칙을 써도 되는지도 확인해 주세요."
+   },
+   "basis": [
+    {
+     "findingId": "f_6a67a944fd",
+     "reason": "거래 상대 Jinhai Tonglian Copper Co. Ltd.가 등재 대상과 연결됨. 목록 항목 Jinhai Tonglian Copper Industry Co., Ltd.와 일치 점수 0.92 (높음)"
+    }
+   ],
+   "cites": [
+    "F:f_6a67a944fd"
+   ]
+  },
+  {
+   "actionId": "g_2452d4ac3863",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "SO-0001",
+   "params": {
+    "team": "관세",
+    "message": "랙 전력 동 버스바의 품목번호 7407.10.50.10과 통관일(추정 2027-01-07)을 수입신고 서류와 도착 예정 통지로 확인해 주세요. 동 제품 50% 기준 추정액은 $186,000(DDP, 우리 부담)이에요."
+   },
+   "basis": [
+    {
+     "findingId": "f_8485636d35",
+     "reason": "랙 전력 동 버스바(7407.10.50.10): 동 제품 50% 대상. 추정 통관일 2027-01-07."
+    }
+   ],
+   "cites": [
+    "F:f_8485636d35"
+   ]
+  },
+  {
+   "actionId": "g_48eceb131522",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "SO-0002",
+   "params": {
+    "team": "관세",
+    "message": "랙 전원 케이블 어셈블리의 품목번호 8544.42.90.90과 통관일(추정 2027-01-09)을 수입신고 서류로 확인해 주세요. 동 전선류 25% 기준 추정액은 $84,000(우리 부담)이에요."
+   },
+   "basis": [
+    {
+     "findingId": "f_a8fa39d0dd",
+     "reason": "랙 전원 케이블 어셈블리(8544.42.90.90): 동 전선류 25% 대상. 추정 통관일 2027-01-09. 동 무게 비중 65.6%."
+    }
+   ],
+   "cites": [
+    "F:f_a8fa39d0dd"
+   ]
+  },
+  {
+   "actionId": "g_0015745b22df",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "SO-0003",
+   "params": {
+    "team": "관세",
+    "message": "랙 전력 동 버스바의 품목분류 7407.10.50.10과 추정 통관일 2027-01-26을 분류 근거 자료와 선적 일정으로 확인해 주세요. 동 제품 50% 기준 추정액은 $127,200(800 × $318 × 50%)이고 고객 부담으로 잡혀 있어요."
+   },
+   "basis": [
+    {
+     "findingId": "f_3f8a2f5e76",
+     "reason": "랙 전력 동 버스바(7407.10.50.10): 동 제품 50% 대상. 추정 통관일 2027-01-26."
+    }
+   ],
+   "cites": [
+    "F:f_3f8a2f5e76"
+   ]
+  },
+  {
+   "actionId": "g_b295825e4a5b",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "SO-0005",
+   "params": {
+    "team": "구매",
+    "message": "고객 맞춤 전원 하네스의 동 질량 데이터가 없어 15% 기준을 판단할 수 없어요. 공급사에서 제품의 동 질량과 총 질량이 적힌 자재명세서나 중량 증명서를 받아 주세요."
+   },
+   "basis": [
+    {
+     "findingId": "f_4ea6a62014",
+     "reason": "고객 맞춤 전원 하네스의 동 질량이 없어 15% 기준을 판단할 수 없음"
+    }
+   ],
+   "cites": [
+    "F:f_4ea6a62014"
+   ]
+  },
+  {
+   "actionId": "g_f3073b73d91d",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "SO-0008",
+   "params": {
+    "team": "관세",
+    "message": "랙 전원 케이블 어셈블리의 품목분류 8544.42.90.90, 동 무게 비중 65.6%, 추정 통관일 2027-02-20을 분류 근거 자료, 중량 자료, 선적 일정으로 확인해 주세요. 동 전선류 25% 기준 추정액은 $43,125(1,500 × $115 × 25%)이고 고객 부담으로 잡혀 있어요."
+   },
+   "basis": [
+    {
+     "findingId": "f_c5928b42b9",
+     "reason": "랙 전원 케이블 어셈블리(8544.42.90.90): 동 전선류 25% 대상. 추정 통관일 2027-02-20. 동 무게 비중 65.6%."
+    }
+   ],
+   "cites": [
+    "F:f_c5928b42b9"
+   ]
+  },
+  {
+   "actionId": "g_3652de99f326",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "HOLD_SHIPMENT",
+   "targetId": "SO-0010",
+   "params": {
+    "team": "물류",
+    "message": "목적지 싱가포르 건은 라이선스가 필요할 가능성이 있어 2027-01-14 선적을 멈춰 주세요. 수출통제팀이 라이선스 필요 여부를 확인하고, 필요하면 라이선스를 확보할 때까지 보류해요."
+   },
+   "basis": [
+    {
+     "findingId": "f_315d73d6e4",
+     "reason": "라이선스 필요 가능성. 목적지 싱가포르가 5개국 통제 대상. 심사 방향: 건별 심사."
+    }
+   ],
+   "cites": [
+    "F:f_315d73d6e4"
+   ]
+  },
+  {
+   "actionId": "g_bcba6a4834e5",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "SO-0010",
+   "params": {
+    "team": "수출통제",
+    "message": "품목의 통제 분류 자료와 싱가포르 목적지 기준으로 라이선스 필요 여부를 확인해 주세요. 이 발견은 적용 범위에 가정 규칙을 사용했으니 그 가정이 맞는지도 규정 원문으로 확인해 주세요."
+   },
+   "basis": [
+    {
+     "findingId": "f_315d73d6e4",
+     "reason": "라이선스 필요 가능성. 목적지 싱가포르가 5개국 통제 대상. 심사 방향: 건별 심사."
+    }
+   ],
+   "cites": [
+    "F:f_315d73d6e4"
+   ]
+  },
+  {
+   "actionId": "g_f6504fedd3ef",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "HOLD_SHIPMENT",
+   "targetId": "SO-0012",
+   "params": {
+    "team": "물류",
+    "message": "최종 사용자의 최종 모회사가 중국 소재로 파악돼 라이선스가 필요할 가능성이 있으니 2027-01-16 선적을 멈춰 주세요. 수출통제팀이 지분 구조와 라이선스 필요 여부를 확인하고, 필요하면 라이선스를 확보할 때까지 보류해요."
+   },
+   "basis": [
+    {
+     "findingId": "f_680f1f5ad8",
+     "reason": "라이선스 필요 가능성. 최종 사용자 Rheintal Rechenwerk GmbH의 최종 모회사 Qinghe Xingtu Compute Group가 중국 소재. 심사 방향: 거부 추정."
+    }
+   ],
+   "cites": [
+    "F:f_680f1f5ad8"
+   ]
+  },
+  {
+   "actionId": "g_4ce78d13bb9e",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "SO-0012",
+   "params": {
+    "team": "수출통제",
+    "message": "Rheintal Rechenwerk GmbH의 최종 모회사가 중국 소재 Qinghe Xingtu Compute Group인지 지분 구조도나 기업 등기 자료로 확인해 주세요. 적용 범위와 소유 관계에 가정 규칙을 사용했으니 규정 원문으로 검토하고 라이선스 필요 여부도 확인해 주세요."
+   },
+   "basis": [
+    {
+     "findingId": "f_680f1f5ad8",
+     "reason": "라이선스 필요 가능성. 최종 사용자 Rheintal Rechenwerk GmbH의 최종 모회사 Qinghe Xingtu Compute Group가 중국 소재. 심사 방향: 거부 추정."
+    }
+   ],
+   "cites": [
+    "F:f_680f1f5ad8"
+   ]
+  },
+  {
+   "actionId": "g_16b3b4e8e486",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "HOLD_SHIPMENT",
+   "targetId": "SO-0015",
+   "params": {
+    "team": "물류",
+    "message": "목적지 베트남 건은 라이선스가 필요할 가능성이 있어 2027-01-25 선적을 멈춰 주세요. 수출통제팀이 라이선스 필요 여부를 확인하고, 필요하면 라이선스를 확보할 때까지 보류해요."
+   },
+   "basis": [
+    {
+     "findingId": "f_d536ad73dc",
+     "reason": "라이선스 필요 가능성. 목적지 베트남이 국가그룹 D 통제 대상. 심사 방향: 승인 추정."
+    }
+   ],
+   "cites": [
+    "F:f_d536ad73dc"
+   ]
+  },
+  {
+   "actionId": "g_83315128596b",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "SO-0015",
+   "params": {
+    "team": "수출통제",
+    "message": "품목의 통제 분류 자료와 베트남의 국가그룹 D 해당 여부를 바탕으로 라이선스 필요 여부를 확인해 주세요. 적용 범위에 가정 규칙을 사용했으니 그 가정도 규정 원문으로 확인해 주세요."
+   },
+   "basis": [
+    {
+     "findingId": "f_d536ad73dc",
+     "reason": "라이선스 필요 가능성. 목적지 베트남이 국가그룹 D 통제 대상. 심사 방향: 승인 추정."
+    }
+   ],
+   "cites": [
+    "F:f_d536ad73dc"
+   ]
+  },
+  {
+   "actionId": "g_851020c5115d",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "HOLD_SHIPMENT",
+   "targetId": "SO-0018",
+   "params": {
+    "team": "물류",
+    "message": "Poldervaart Nodeworks B.V.의 지분 정보가 없어 최종 모회사를 확인할 수 없으니 출하(예정일 2027-01-28)를 멈춰 주세요. 지분 자료로 최종 모회사를 확인하고 수출통제팀 검토가 끝나면 보류 해제를 검토해요."
+   },
+   "basis": [
+    {
+     "findingId": "f_93ab992b58",
+     "reason": "Poldervaart Nodeworks B.V.의 지분 정보가 없어 최종 모회사를 확인할 수 없음"
+    }
+   ],
+   "cites": [
+    "F:f_93ab992b58"
+   ]
+  },
+  {
+   "actionId": "g_8d41365737be",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "SO-0018",
+   "params": {
+    "team": "수출통제",
+    "message": "Poldervaart Nodeworks B.V.의 주주명부나 지분구조도를 받아 직접·간접 주주와 지분율, 최종 모회사를 확인해 주세요."
+   },
+   "basis": [
+    {
+     "findingId": "f_93ab992b58",
+     "reason": "Poldervaart Nodeworks B.V.의 지분 정보가 없어 최종 모회사를 확인할 수 없음"
+    }
+   ],
+   "cites": [
+    "F:f_93ab992b58"
+   ]
+  },
+  {
+   "actionId": "g_9f76faaef6ed",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "HOLD_SHIPMENT",
+   "targetId": "SO-0019",
+   "params": {
+    "team": "물류",
+    "message": "말레이시아향 주문에 라이선스가 필요할 수 있으니 출하(예정일 2027-02-01)를 멈춰 주세요. 수출통제팀이 라이선스 필요 여부를 확인하고, 필요하면 라이선스를 확보한 뒤 보류 해제를 검토해요."
+   },
+   "basis": [
+    {
+     "findingId": "f_b2add93763",
+     "reason": "라이선스 필요 가능성. 목적지 말레이시아가 5개국 통제 대상. 심사 방향: 건별 심사."
+    }
+   ],
+   "cites": [
+    "F:f_b2add93763"
+   ]
+  },
+  {
+   "actionId": "g_3e750cbc0b2d",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "SO-0019",
+   "params": {
+    "team": "수출통제",
+    "message": "품목 분류 자료와 최종 사용자 정보로 말레이시아향 라이선스가 필요한지 확인해 주세요. 이 발견은 가정 규칙 R-EAR-SCOPE를 썼으니 이 주문에 적용되는지도 규정 원문으로 확인해 주세요."
+   },
+   "basis": [
+    {
+     "findingId": "f_b2add93763",
+     "reason": "라이선스 필요 가능성. 목적지 말레이시아가 5개국 통제 대상. 심사 방향: 건별 심사."
+    }
+   ],
+   "cites": [
+    "F:f_b2add93763"
+   ]
+  },
+  {
+   "actionId": "g_488c006138c9",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "HOLD_SHIPMENT",
+   "targetId": "SO-0021",
+   "params": {
+    "team": "물류",
+    "message": "최종 사용자의 최종 모회사가 중국 소재로 나와 라이선스가 필요할 수 있고 심사 방향이 거부 추정이니 출하(예정일 2027-02-03)를 멈춰 주세요. 수출통제팀이 지분 관계와 라이선스 필요 여부를 확인하고, 필요한 라이선스가 확보되면 보류 해제를 검토해요."
+   },
+   "basis": [
+    {
+     "findingId": "f_7f22581424",
+     "reason": "라이선스 필요 가능성. 최종 사용자 Rheintal Rechenwerk GmbH의 최종 모회사 Qinghe Xingtu Compute Group가 중국 소재. 심사 방향: 거부 추정."
+    }
+   ],
+   "cites": [
+    "F:f_7f22581424"
+   ]
+  },
+  {
+   "actionId": "g_74015ae3ec76",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "SO-0021",
+   "params": {
+    "team": "수출통제",
+    "message": "지분구조 자료로 Rheintal Rechenwerk GmbH의 최종 모회사가 Qinghe Xingtu Compute Group이 맞는지, 그 소재지가 중국인지 확인해 주세요. 가정 규칙 R-EAR-SCOPE, R-OWN-01이 적용되는지와 라이선스 필요 여부도 규정 원문으로 확인해 주세요."
+   },
+   "basis": [
+    {
+     "findingId": "f_7f22581424",
+     "reason": "라이선스 필요 가능성. 최종 사용자 Rheintal Rechenwerk GmbH의 최종 모회사 Qinghe Xingtu Compute Group가 중국 소재. 심사 방향: 거부 추정."
+    }
+   ],
+   "cites": [
+    "F:f_7f22581424"
+   ]
+  },
+  {
+   "actionId": "g_8ba44d2304b4",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "co_RU-VM-3004",
+   "params": {
+    "team": "수출통제",
+    "message": "Volkhov Meridian Trading House가 목록 항목과 일치 점수 1.00으로 나왔어요. 목록 원문의 식별정보를 등록번호 RU-VM-3004, 국가 RU와 대조해 동일 대상인지 확인해 주세요. 회사 주소가 비어 있으니 등기 서류로 주소도 확보해 주세요."
+   },
+   "basis": [
+    {
+     "findingId": "f_3bd4a2daa5",
+     "reason": "목록 항목 Volkhov Meridian Trading House와 일치 점수 1.00 (높음)"
+    }
+   ],
+   "cites": [
+    "F:f_3bd4a2daa5"
+   ]
+  },
+  {
+   "actionId": "g_bc5cd083fb7a",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "co_S01",
+   "params": {
+    "team": "수출통제",
+    "message": "Jinhai Tonglian Copper Co. Ltd.가 목록 항목 Jinhai Tonglian Copper Industry Co., Ltd.와 일치 점수 0.92로 나왔어요. 사업자등록 서류의 등록번호 CN-JT-2001과 주소 88 Yangben Road Ningbo를 목록 원문과 대조해 동일 대상인지 확인해 주세요."
+   },
+   "basis": [
+    {
+     "findingId": "f_4888c21621",
+     "reason": "목록 항목 Jinhai Tonglian Copper Industry Co., Ltd.와 일치 점수 0.92 (높음). 공급 품목: 무산소동 빌릿"
+    }
+   ],
+   "cites": [
+    "F:f_4888c21621"
+   ]
+  },
+  {
+   "actionId": "g_927a0b905dde",
+   "at": "2027-01-02T05:32:41.279Z",
+   "actor": "AGENT",
+   "kind": "PROPOSED",
+   "type": "REQUEST_CONFIRMATION",
+   "targetId": "co_S07",
+   "params": {
+    "team": "수출통제",
+    "message": "Meridian Fjordlink Components B.V.는 Volkhov Meridian Trading House 30%, Jinhai Tonglian Copper Co. Ltd. 25%로 합계 55% 소유로 나와요. 최신 주주명부로 지분율을 확인하고, 두 주주가 등재 대상과 동일한지도 목록 원문의 식별정보로 확인해 주세요."
+   },
+   "basis": [
+    {
+     "findingId": "f_d74c38378d",
+     "reason": "등재 대상 Volkhov Meridian Trading House 30% + Jinhai Tonglian Copper Co. Ltd. 25% = 합계 55% 소유. 공급 품목: 전원 분배 보드, 광섬유 심선, 버스바 절연 지지대"
+    }
+   ],
+   "cites": [
+    "F:f_d74c38378d"
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "targetId": "PO-0003",
+   "action": "REQUEST_CONFIRMATION",
+   "why": "같은 조치를 두 번 제안"
+  },
+  {
+   "targetId": "SO-0002",
+   "action": "REQUEST_CONFIRMATION",
+   "why": "같은 조치를 두 번 제안"
+  }
+ ],
+ "tokens": 16576,
+ "latencyMs": 13340
+}

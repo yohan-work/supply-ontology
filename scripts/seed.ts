@@ -1,5 +1,7 @@
 /** staged + simulated exports -> Postgres. Also screens every simulated company name against the real list. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { saveDrafts } from "../src/actions/store.ts";
+import type { DraftRun } from "../src/agent/actions.ts";
 import { buildOntology } from "../src/adapters/internal.ts";
 import { bridge, buildPublic, publishable, type Staged } from "../src/adapters/public.ts";
 import { sha256 } from "../src/ingest/http.ts";
@@ -31,6 +33,7 @@ const own = new Set(o.nodes.map((n) => n.id)), extra = [...new Map([...people, .
 const objs = (await saveObjects(o.nodes)) + (await saveObjects(extra, "reference")), eds = (await saveEdges(o.edges)) + (await saveEdges(ref.edges, "reference"));
 const pruned = await pruneReference(extra.map((n) => n.id), ref.edges.map((e) => e.id));
 await saveSources(loadSources());
+if (existsSync("fixtures/agent/actions.json")) await saveDrafts(staged<DraftRun>("fixtures/agent/actions.json").drafts);
 await pool().query("ANALYZE objects, edges");
 console.log(`core: ${o.nodes.length} objects, ${o.edges.length} edges; reference: ${extra.length} objects, ${ref.edges.length} edges (${objs} objects and ${eds} edges changed, ${pruned} removed)`);
 console.log(`CRM to ERP: ${o.resolution.filter((r) => r.erp).length}/${o.resolution.length} accounts resolved`);

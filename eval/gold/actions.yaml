@@ -1,0 +1,20 @@
+# What a careful officer would draft for each target. Written by the builder after reading the first drafts and before any practitioner review,
+# so a high score here shows stability, not accuracy.
+PO-0003: { do: [HOLD_SHIPMENT, REQUEST_CONFIRMATION], team: [수출통제] }
+PO-0006: { do: [HOLD_SHIPMENT, REQUEST_CONFIRMATION], team: [수출통제] }
+SO-0010: { do: [HOLD_SHIPMENT, REQUEST_CONFIRMATION], team: [수출통제] }
+SO-0012: { do: [HOLD_SHIPMENT, REQUEST_CONFIRMATION], team: [수출통제] }
+SO-0015: { do: [HOLD_SHIPMENT, REQUEST_CONFIRMATION], team: [수출통제] }
+SO-0018: { do: [HOLD_SHIPMENT, REQUEST_CONFIRMATION], team: [수출통제] }
+SO-0019: { do: [HOLD_SHIPMENT, REQUEST_CONFIRMATION], team: [수출통제] }
+SO-0021: { do: [HOLD_SHIPMENT, REQUEST_CONFIRMATION], team: [수출통제] }
+PO-0001: { do: [REQUEST_CONFIRMATION], team: [관세] }
+PO-0004: { do: [REQUEST_CONFIRMATION], team: [관세] }
+SO-0001: { do: [REQUEST_CONFIRMATION], team: [관세] }
+SO-0002: { do: [REQUEST_CONFIRMATION], team: [관세] }
+SO-0003: { do: [REQUEST_CONFIRMATION], team: [관세, 영업] }
+SO-0005: { do: [REQUEST_CONFIRMATION], team: [구매] }
+SO-0008: { do: [REQUEST_CONFIRMATION], team: [관세, 영업] }
+co_S01: { do: [REQUEST_CONFIRMATION], team: [수출통제] }
+co_S07: { do: [REQUEST_CONFIRMATION], team: [수출통제] }
+co_RU-VM-3004: { do: [REQUEST_CONFIRMATION], team: [수출통제] }

@@ -27,6 +27,9 @@ CREATE TABLE IF NOT EXISTS findings (id text PRIMARY KEY, change_id text NOT NUL
 CREATE TABLE IF NOT EXISTS exclusions (change_id text NOT NULL, order_id text NOT NULL, doc jsonb NOT NULL, PRIMARY KEY(change_id, order_id));
 CREATE TABLE IF NOT EXISTS reviews (
   finding_id text PRIMARY KEY, decision text NOT NULL, reason_code text, comment text NOT NULL DEFAULT '', decided_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS action_events (
+  seq bigserial PRIMARY KEY, action_id text NOT NULL, kind text NOT NULL, doc jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS action_events_action ON action_events(action_id);
 CREATE TABLE IF NOT EXISTS agent_runs (
   id bigserial PRIMARY KEY, kind text NOT NULL, input text NOT NULL, steps jsonb NOT NULL, output jsonb NOT NULL,
   tokens int NOT NULL, latency_ms int NOT NULL, guard_warnings int NOT NULL, created_at timestamptz NOT NULL DEFAULT now());

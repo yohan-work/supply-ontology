@@ -8,6 +8,7 @@ import { loadChanges } from "../src/parse/knowledge.ts";
 import { loadRules } from "../src/rules/rules.ts";
 import { runImpact } from "../src/impact/engine.ts";
 import { screen } from "../src/screening/match.ts";
+import type { DraftRun } from "../src/agent/actions.ts";
 import type { Extract } from "../src/parse/extract.ts";
 import type { EvalFailure, EvalMetric, EvalReport, QaRecord } from "../src/ui/state.ts";
 
@@ -80,6 +81,19 @@ atMost("에이전트", "답할 수 있는데 넘긴 비율", over, ansN, 0.1, "�
 atMost("에이전트", "화면에 나간 인용 없는 문장", [...qa.values()].flatMap((a) => a.sentences).filter((s) => !s.cites.length).length, sent, 0.02, "인용 검사기를 통과한 문장 기준");
 track("에이전트", "인용 검사기가 뺀 문장", `${removed}/${removed + sent}`, "조회하지 않은 인용, 근거에 없는 숫자");
 track("운영", "답변 시간 중앙값", `${(lat.sort((a, b) => a - b)[Math.floor(lat.length / 2)]! / 1000).toFixed(0)}초`, "질문 20개, 구독 CLI 호출", lat[Math.floor(lat.length / 2)]! < 30_000, "30초 미만");
+
+// 5. Drafted actions
+const run = read<DraftRun>("fixtures/agent/actions.json"), want = yaml<Record<string, { do: string[]; team: string[] }>>("eval/gold/actions.yaml"), got = new Map<string, string>(run.drafts.flatMap((d) => (d.kind === "PROPOSED" ? [[`${d.targetId}|${d.type}`, d.params.team] as const] : [])));
+let need = 0, have = 0, teamOk = 0, extra = 0, calm = 0;
+for (const [id, w] of Object.entries(want)) {
+  for (const t of w.do) { need++; if (got.has(`${id}|${t}`)) have++; else failures.push({ area: "조치 초안", id: `${id}.${t}`, cause: "모델", detail: "필요한 조치를 제안하지 않음" }); }
+  const team = got.get(`${id}|REQUEST_CONFIRMATION`); if (team && w.team.includes(team)) teamOk++; else failures.push({ area: "조치 초안", id: `${id}.team`, cause: "모델", detail: `담당 팀 ${team ?? "없음"}, 기대 ${w.team.join("·")}` });
+  if (!w.do.includes("HOLD_SHIPMENT")) { calm++; if (got.has(`${id}|HOLD_SHIPMENT`)) { extra++; failures.push({ area: "조치 초안", id, cause: "규칙", detail: "막을 이유가 없는 주문을 보류하자고 함" }); } }
+}
+atLeast("조치 초안", "필요한 조치를 제안한 비율", have, need, 0.95, `대상 ${Object.keys(want).length}개의 기대 조치와 비교. 기대값은 초안을 본 뒤에 써서 참고용`);
+atLeast("조치 초안", "맞는 담당 팀", teamOk, Object.keys(want).length, 0.9, "확인 요청의 담당 팀");
+atMost("조치 초안", "막을 이유가 없는데 보류 제안", extra, calm, 0, "관세만 걸렸거나 회사가 대상인 경우");
+track("조치 초안", "검사기가 뺀 초안", `${run.dropped.length}/${run.dropped.length + run.drafts.length}`, "쓸 수 없는 조치, 중복, 근거 없는 숫자, 법적 결론");
 
 const date = process.env.EVAL_DATE ?? new Date().toISOString().slice(0, 10), report: EvalReport = { date, metrics, failures };
 if (!process.argv.includes("--check")) {

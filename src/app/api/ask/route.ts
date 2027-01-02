@@ -1,11 +1,11 @@
 import { z } from "zod";
 import { isOffline } from "../../../ui/load-state.ts";
+import { notLocal } from "../local.ts";
 
 export async function POST(req: Request) {
   if (isOffline()) return Response.json({ error: "오프라인 모드에서는 녹화된 질문만 볼 수 있어요." }, { status: 409 });
   // The CLI login is personal, so only this machine may trigger it.
-  const host = new URL(req.url).hostname, origin = req.headers.get("origin");
-  if (!["localhost", "127.0.0.1"].includes(host) || (origin && !["localhost", "127.0.0.1"].includes(new URL(origin).hostname))) return Response.json({ error: "로컬에서만 쓸 수 있어요." }, { status: 403 });
+  const no = notLocal(req); if (no) return no;
   const b = z.object({ question: z.string().trim().min(2).max(500) }).safeParse(await req.json().catch(() => null));
   if (!b.success) return Response.json({ error: "질문을 2자 이상 500자 이하로 적어 주세요." }, { status: 400 });
   const { loadWorld, logRun } = await import("../../../agent/world.ts");
