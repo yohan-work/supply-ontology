@@ -1,8 +1,10 @@
 "use client";
 import { Button, Callout, HTMLSelect, Tag, TextArea } from "@blueprintjs/core";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { REASON_CODES, type Review } from "../../ontology/types.ts";
 import { Empty, KindTag, Obj, RuleChip, SourceLink, StatusTag, useApp } from "../../ui/shell.tsx";
+import { ActionPanel } from "../../ui/action-panel.tsx";
 import { REASONS, usd } from "../../ui/tokens.ts";
 
 const RANK = { LICENSE: 0, SCREENING_HIT: 0, DATA_GAP: 2, COST: 1 };
@@ -36,10 +38,12 @@ export default function Queue() {
       <div className="tags"><KindTag f={f} /><StatusTag id={f.id} /></div><h1>{f.title}</h1><p className="lead">{f.reason}</p>
       {f.formula && <p>계산식 {f.formula} = <b>추정 {usd(f.estimateUsd!)}</b>, {f.payer}</p>}
       {f.needsHuman.length > 0 && <Callout intent="warning" compact title="직접 확인해 주세요">{f.needsHuman.join(", ")}</Callout>}
+      {app.graph.nodes.get(f.affectedId)?.type === "Order" && <p><Link href={`/simulate?order=${f.affectedId}`}>이 주문의 조건을 바꿔 보기</Link></p>}
       <h2>영향 경로</h2><div className="trail">{f.path.map((p, i) => <span key={p}>{i > 0 && " → "}<Obj id={p} /></span>)}</div>
       <h2>쓰인 규칙</h2><ul className="rules">{f.rules.map((r) => <li key={r}><RuleChip code={r} /> {app.rules.find((x) => x.code === r)?.statement}</li>)}</ul>
       <h2>출처</h2><ul>{f.sources.map((s) => <li key={s}><SourceLink id={s} /></li>)}</ul>
       <div className="actions"><Button intent="success" icon="tick" text="승인" endIcon={<kbd>A</kbd>} onClick={approve} /><Button icon="edit" text="수정 필요" endIcon={<kbd>E</kbd>} onClick={() => start("EDITED")} /><Button intent="danger" variant="outlined" icon="cross" text="반려" endIcon={<kbd>R</kbd>} onClick={() => start("REJECTED")} /><span className="muted">이동 <kbd>J</kbd> <kbd>K</kbd></span></div>
       {form && <form className="reason" onSubmit={(e) => { e.preventDefault(); if (reason) void save({ findingId: f.id, decision: form, reasonCode: reason as Review["reasonCode"], comment: note }); }}><Tag minimal>{form === "EDITED" ? "수정 필요" : "반려"}</Tag><HTMLSelect ref={sel} value={reason} onChange={(e) => setReason(e.target.value)} aria-label="사유"><option value="">사유를 고르세요</option>{REASON_CODES.map((r) => <option key={r} value={r}>{REASONS[r]!.label}</option>)}</HTMLSelect><TextArea value={note} maxLength={2000} onChange={(e) => setNote(e.target.value)} placeholder="바로잡을 내용 (선택)" aria-label="메모" /><Button type="submit" intent="primary" text="저장" disabled={!reason} /></form>}
-      {err && <Callout intent="danger" compact>{err}</Callout>}</>}</section></div>;
+      {err && <Callout intent="danger" compact>{err}</Callout>}
+      <ActionPanel key={f.affectedId} targetId={f.affectedId} /></>}</section></div>;
 }

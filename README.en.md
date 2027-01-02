@@ -34,6 +34,11 @@ The app UI and the linked documents are in Korean.
 - **Deterministic decisions**: code and 17 rules decide which orders are affected and the amounts. The LLM only reads and summarises.
 - **Citation guard**: summaries and answers may cite only records retrieved in that run, and large numbers must appear in the evidence before they are shown.
 - **Human review**: every finding can be approved, marked as needing changes, or rejected.
+- **Actions and approval**: an analyst proposes a shipment hold, a confirmation request or a release, and an approver runs it. Every step is logged, and a hold cannot be lifted while a finding is unresolved.
+- **AI-drafted actions**: Sonnet drafts what to check and which document would settle it. A draft must pass the same rules as a person's proposal before it waits for approval.
+- **Work system connection**: approved actions go to Notion and results come back ([setup, in Korean](docs/notion.md); not yet tried on a real workspace). Without it, a built-in board is used.
+- **What-if**: change the ship date, destination or end user and run the same engine again.
+- **Check your own data**: compare order and partner CSV files with 16,076 real listed parties, the HTS and the Commerce Country Chart. Files are not stored.
 - **Ontology explorer**: expand relations from simulated orders to real tariff codes, ECCNs and screening lists, as of any date.
 
 ## Quick start
@@ -120,7 +125,7 @@ Everything outside the simulated company is real data from official sources. The
 | Organisations, vessels and aircraft on sanctions and export control lists | 16,076 |
 | Federal Register documents | 809 |
 | Export control classifications (ECCN) | 641 |
-| Countries | 214 |
+| Countries | 209 |
 | Relations between them | 89,928 |
 
 Example: ECCN `3A001` → reason for control `NS 2` → 157 countries that require a license. Linking methods and limits are in [docs/sources.md](docs/sources.md).

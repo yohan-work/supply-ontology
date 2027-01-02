@@ -13,16 +13,20 @@ const COUNTRY: Record<string, [string, string]> = {
 const n = (v: string) => (v === "" ? null : Number(v));
 export interface ResolveLog { crm: string; erp: string | null; method: "REG_NO" | "NAME_COUNTRY" | "UNMATCHED"; score: number }
 
-export function buildOntology(changes: Change[], read: Read = readSeed) {
+/** Replaces the small demo lists when the rows come from a user's own files. */
+export interface Lookup { countries: { iso2: string; name: string; groups: string[] }[]; hts: { code: string; description: string; general: string }[]; origin: "USER" }
+
+export function buildOntology(changes: Change[], read: Read = readSeed, lookup?: Lookup) {
   const nodes = new Map<string, OntNode>(), edges = new Map<string, OntEdge>();
-  const put = (x: Omit<OntNode, "origin" | "systems"> & Partial<OntNode>) => { nodes.set(x.id, { origin: "SIMULATED", systems: [], ...x }); return x.id; };
+  const put = (x: Omit<OntNode, "origin" | "systems"> & Partial<OntNode>) => { nodes.set(x.id, { origin: lookup?.origin ?? "SIMULATED", systems: [], ...x }); return x.id; };
   const link = (type: string, from: string, to: string, props: Record<string, unknown> = {}, extra: Partial<OntEdge> = {}) => {
     const id = `${type}:${from}:${to}`;
     edges.set(id, { id, type, from, to, props, sourceId: "src_seed", validFrom: null, validTo: null, ...extra });
   };
-  const groups = JSON.parse(readFileSync("fixtures/staged/country_groups.json", "utf8")) as Record<string, string[]>;
-  for (const [iso2, [ko, en]] of Object.entries(COUNTRY)) put({ id: `cty_${iso2}`, type: "Country", name: ko, props: { iso2, groups: groups[en] ?? [] }, origin: "PUBLIC" });
-  const hts = JSON.parse(readFileSync("fixtures/staged/hts_subset.json", "utf8")) as { code: string; description: string; general: string }[];
+  const groups = lookup ? {} : (JSON.parse(readFileSync("fixtures/staged/country_groups.json", "utf8")) as Record<string, string[]>);
+  for (const c of lookup?.countries ?? []) put({ id: `cty_${c.iso2}`, type: "Country", name: c.name, props: { iso2: c.iso2, groups: c.groups }, origin: "PUBLIC" });
+  if (!lookup) for (const [iso2, [ko, en]] of Object.entries(COUNTRY)) put({ id: `cty_${iso2}`, type: "Country", name: ko, props: { iso2, groups: groups[en] ?? [] }, origin: "PUBLIC" });
+  const hts = lookup?.hts ?? JSON.parse(readFileSync("fixtures/staged/hts_subset.json", "utf8")) as { code: string; description: string; general: string }[];
   for (const h of hts) put({ id: `hs_${h.code}`, type: "HSCode", name: h.code, props: { description: h.description, general: h.general, jurisdiction: "US" }, origin: "PUBLIC" });
 
   // PLM: items and bill of materials

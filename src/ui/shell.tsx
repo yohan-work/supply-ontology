@@ -1,9 +1,12 @@
 "use client";
-import { Button, Classes, HotkeysProvider, HTMLTable, Icon, InputGroup, MenuItem, Navbar, NavbarGroup, NavbarHeading, NonIdealState, Popover, Tab, Tabs, Tag, Tooltip } from "@blueprintjs/core";
+import { Button, Classes, HotkeysProvider, HTMLSelect, HTMLTable, Icon, InputGroup, MenuItem, Navbar, NavbarGroup, NavbarHeading, NonIdealState, Popover, Tab, Tabs, Tag, Tooltip } from "@blueprintjs/core";
 import { Omnibar } from "@blueprintjs/select";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { CommandSchema, decide, project, ROLES, type ActionEvent, type ActionRecord, type Command, type Role } from "../actions/model.ts";
+import { ROLE_LABEL } from "../actions/labels.ts";
+import { builtin } from "../connectors/types.ts";
 import { Graph } from "../ontology/graph.ts";
 import type { Finding, OntEdge, OntNode, Review } from "../ontology/types.ts";
 import type { AppState } from "./state.ts";
@@ -11,19 +14,45 @@ import type { Neighbourhood } from "../ontology/reference.ts";
 import type { Loaded } from "./ontology-tree.ts";
 import { DECISION, IMPACT, LINK, TYPE, usd } from "./tokens.ts";
 
-interface Ctx extends AppState { graph: Graph; loaded: Loaded; load: (ids: string[]) => Promise<void>; loadError: string | null; asOf: string; select: (id: string | null) => void; selected: string | null; review: (r: Review) => Promise<string | null>; statusOf: (id: string) => keyof typeof DECISION; activeAt: (f: Finding) => boolean }
+interface Ctx extends AppState { graph: Graph; loaded: Loaded; load: (ids: string[]) => Promise<void>; loadError: string | null; asOf: string; select: (id: string | null) => void; selected: string | null; review: (r: Review) => Promise<string | null>; statusOf: (id: string) => keyof typeof DECISION; activeAt: (f: Finding) => boolean; actions: Map<string, ActionRecord>; act: (c: Command) => Promise<string | null>; sync: () => Promise<string>; role: Role }
 const AppCtx = createContext<Ctx | null>(null);
 export const useApp = () => { const c = useContext(AppCtx); if (!c) throw new Error("Shell is missing"); return c; };
-/** Offline reviews live in this browser. Memory is the fallback when storage is blocked. */
-const LS = "tradegraph.reviews", EVT = "tradegraph:reviews";
-let memory: string | null = null;
-const offlineStore = {
-  get: () => { try { return localStorage.getItem(LS) ?? memory; } catch { return memory; } },
-  set: (v: string) => { memory = v; try { localStorage.setItem(LS, v); } catch { /* blocked */ } dispatchEvent(new Event(EVT)); },
-  subscribe: (f: () => void) => { addEventListener(EVT, f); addEventListener("storage", f); return () => { removeEventListener(EVT, f); removeEventListener("storage", f); }; },
-};
-const parseReviews = (raw: string | null): Review[] => { try { const v: unknown = JSON.parse(raw ?? "[]"); return Array.isArray(v) ? (v as Review[]) : []; } catch { return []; } };
-const NAV = [["/changes", "git-commit", "변경 피드"], ["/ontology", "diagram-tree", "온톨로지"], ["/review", "inbox", "검토 큐"], ["/eval", "timeline-line-chart", "평가"], ["/systems", "data-connection", "데이터 연결"]] as const;
+/** Offline work lives in this browser. Memory is the fallback when storage is blocked. */
+const EVT = "tradegraph:store";
+function browserStore<T>(key: string) {
+  let memory: string | null = null;
+  const get = () => { try { return localStorage.getItem(key) ?? memory; } catch { return memory; } };
+  const read = (raw: string | null): T[] => { try { const v: unknown = JSON.parse(raw ?? "[]"); return Array.isArray(v) ? (v as T[]) : []; } catch { return []; } };
+  return { get, read,
+    set: (v: T[]) => { memory = JSON.stringify(v); try { localStorage.setItem(key, memory); } catch { /* blocked */ } dispatchEvent(new Event(EVT)); },
+    subscribe: (f: () => void) => { addEventListener(EVT, f); addEventListener("storage", f); return () => { removeEventListener(EVT, f); removeEventListener("storage", f); }; } };
+}
+const reviewStore = browserStore<Review>("tradegraph.reviews"), eventStore = browserStore<ActionEvent>("tradegraph.actions");
+const NAV = [["/changes", "git-commit", "변경 피드"], ["/ontology", "diagram-tree", "온톨로지"], ["/review", "inbox", "검토 큐"], ["/actions", "take-action", "조치"], ["/simulate", "fork", "가정해 보기"], ["/import", "import", "내 데이터"], ["/eval", "timeline-line-chart", "평가"], ["/systems", "data-connection", "데이터 연결"]] as const;
+
+const replay = (offline: boolean, seeded: ActionEvent[], raw: string | null, logged: ActionEvent[]) => project(offline ? [...seeded, ...eventStore.read(raw)] : logged);
+/** Runs commands through the server, or through the same rules in the browser when there is no server to write to. */
+function useActionLog({ offline, actionEvents, findings }: AppState, graph: Graph, role: Role) {
+  const [logged, setLogged] = useState(actionEvents), raw = useSyncExternalStore(eventStore.subscribe, eventStore.get, () => null);
+  const actions = useMemo(() => replay(offline, actionEvents, raw, logged), [offline, actionEvents, raw, logged]);
+  const post = async (body: unknown) => {
+    const res = await fetch("/api/actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).catch(() => null), v = (await res?.json().catch(() => null)) as { error?: string | null; events?: ActionEvent[]; synced?: number } | null;
+    if (v?.events) setLogged(v.events);
+    return { synced: v?.synced ?? 0, error: v?.error ?? (res?.ok ? null : "처리하지 못했어요. 다시 시도해 주세요.") };
+  };
+  const act = async (c: Command) => {
+    if (!offline) return (await post({ role, command: c })).error;
+    const cmd = CommandSchema.safeParse(c); if (!cmd.success) return cmd.error.issues[0]!.message;
+    // Read the store again: another tab may have changed it since the last render.
+    const stored = eventStore.read(eventStore.get()), at = new Date().toISOString(), id = `a_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+    const d = decide({ graph, findings, reviews: reviewStore.read(reviewStore.get()) }, [...actionEvents, ...stored], cmd.data, role, id, at);
+    if (!d.ok) return d.error;
+    const sent: ActionEvent[] = c.do === "APPROVE" ? [{ actionId: d.actionId, at, actor: "SYSTEM", kind: "DISPATCHED", connector: builtin.name, ref: `TG-${d.actionId.slice(-6).toUpperCase()}`, url: null }] : [];
+    eventStore.set([...stored, ...(d.event ? [d.event] : []), ...sent]); return null;
+  };
+  const sync = async () => { const r = await post({ sync: true }); return r.error ?? (r.synced ? `${r.synced}건의 결과를 가져왔어요.` : "새로 끝난 업무가 없어요."); };
+  return { actions, act, sync };
+}
 
 export function Shell({ state, children }: { state: AppState; children: React.ReactNode }) {
   const path = usePathname();
@@ -46,8 +75,8 @@ export function Shell({ state, children }: { state: AppState; children: React.Re
     });
   }, []);
   const [selected, select] = useState<string | null>(null), [asOf, setAsOf] = useState("2027-01-01"), [search, setSearch] = useState(false);
-  const [saved, setSaved] = useState(state.reviews), local = useSyncExternalStore(offlineStore.subscribe, offlineStore.get, () => null);
-  const reviews = useMemo(() => (state.offline ? parseReviews(local) : saved), [state.offline, local, saved]);
+  const [saved, setSaved] = useState(state.reviews), local = useSyncExternalStore(reviewStore.subscribe, reviewStore.get, () => null);
+  const reviews = useMemo(() => (state.offline ? reviewStore.read(local) : saved), [state.offline, local, saved]);
   useEffect(() => { const h = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearch((v) => !v); } }; addEventListener("keydown", h); return () => removeEventListener("keydown", h); }, []);
   const review = useCallback(async (r: Review) => {
     if (!state.offline) {
@@ -55,24 +84,25 @@ export function Shell({ state, children }: { state: AppState; children: React.Re
       if (!res?.ok) return "저장하지 못했어요. 다시 시도해 주세요.";
     }
     const add = (old: Review[]) => [...old.filter((x) => x.findingId !== r.findingId), r];
-    if (state.offline) offlineStore.set(JSON.stringify(add(parseReviews(offlineStore.get())))); else setSaved(add);
+    if (state.offline) reviewStore.set(add(reviewStore.read(reviewStore.get()))); else setSaved(add);
     return null;
   }, [state.offline]);
+  const [role, setRole] = useState<Role>("ANALYST"), { actions, act, sync } = useActionLog(state, graph, role);
   const ctx = useMemo<Ctx>(() => ({
-    ...state, reviews, graph, loaded: extra.loaded, load, loadError, asOf, select, selected, review,
+    ...state, reviews, actions, act, sync, role, graph, loaded: extra.loaded, load, loadError, asOf, select, selected, review,
     statusOf: (id) => reviews.find((r) => r.findingId === id)?.decision ?? "OPEN",
     activeAt: (f) => {
       const c = state.changes.find((x) => x.id === f.changeId)!, m = c.tariffs.find((t) => t.id === f.measureId);
       return (m?.effective_from ?? c.effective_at ?? "9999") <= asOf;
     },
-  }), [state, reviews, graph, asOf, selected, review, extra.loaded, load, loadError]);
+  }), [state, reviews, graph, asOf, selected, review, extra.loaded, load, loadError, actions, act, sync, role]);
   const items = useMemo(() => state.nodes.filter((n) => n.type !== "Country"), [state.nodes]);
   return (
     <HotkeysProvider><AppCtx.Provider value={ctx}>
       <div className="app">
         <Navbar className="top">
           <NavbarGroup><NavbarHeading><b>TradeGraph</b></NavbarHeading><Button size="small" icon="search" text="검색" endIcon={<kbd>⌘K</kbd>} onClick={() => setSearch(true)} /></NavbarGroup>
-          <NavbarGroup align="right"><label className="asof">기준일 <InputGroup size="small" type="date" value={asOf} onChange={(e) => e.target.value && setAsOf(e.target.value)} aria-label="기준일" /></label><Tooltip content="회사·제품·주문은 모두 가상 데이터예요. 규정, 세번, 제재 목록은 공식 원문에서 받은 실제 데이터예요."><Tag className="sim" icon="lab-test">SIMULATED 데이터</Tag></Tooltip></NavbarGroup>
+          <NavbarGroup align="right"><label className="asof">역할 <HTMLSelect value={role} onChange={(e) => setRole(e.target.value as Role)} aria-label="역할" options={ROLES.map((r) => ({ value: r, label: ROLE_LABEL[r] }))} /></label><label className="asof">기준일 <InputGroup size="small" type="date" value={asOf} onChange={(e) => e.target.value && setAsOf(e.target.value)} aria-label="기준일" /></label><Tooltip content="회사·제품·주문은 모두 가상 데이터예요. 규정, 세번, 제재 목록은 공식 원문에서 받은 실제 데이터예요."><Tag className="sim" icon="lab-test">SIMULATED 데이터</Tag></Tooltip></NavbarGroup>
         </Navbar>
         <nav className="rail" aria-label="주 메뉴">{NAV.map(([href, icon, label]) => <Link key={href} href={href} className={path.startsWith(href) ? "on" : ""} aria-current={path.startsWith(href) ? "page" : undefined}><Icon icon={icon} size={18} /><span>{label}</span></Link>)}</nav>
         <main>{children}</main>
