@@ -71,7 +71,10 @@ export function buildOntology(changes: Change[], read: Read = readSeed, lookup?:
     const child = byReg.get(o.child_ref!);
     if (!child) throw new Error(`Ownership row refers to unknown company ${o.child_ref}`);
     nodes.get(child)!.props.ownership_status = o.status;
-    if (o.parent_ref) link("OWNED_BY", child, byReg.get(o.parent_ref)!, { pct: Number(o.pct) });
+    if (!o.parent_ref) continue;
+    // Dates are optional. Two periods with the same owner stay separate edges.
+    const to = byReg.get(o.parent_ref)!, validFrom = o.valid_from || null, validTo = o.valid_to || null;
+    link("OWNED_BY", child, to, { pct: Number(o.pct) }, { validFrom, validTo, ...(validFrom && { id: `OWNED_BY:${child}:${to}:${validFrom}` }) });
   }
 
   // Regulation layer

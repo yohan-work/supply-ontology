@@ -54,6 +54,10 @@ describe("own data check", () => {
     expect(e({ "erp/partners": undefined })).toContain("partners.csv:null:"); expect(e({ "erp/partners": small["erp/partners"].replace("code,name", "id,name") })).toEqual(["partners.csv:1:code"]); expect(e({ "erp/partners": small["erp/partners"].replace("X2,", "X1,") })[0]).toBe("partners.csv:4:code");
     expect(e({ "crm/ownership": "child_ref,parent_name,parent_ref,parent_country,pct,status\nX3,,,,,GAP\nX7,,,,,GAP" })).toEqual(["ownership.csv:3:child_ref"]);
   });
+  it("treats a missing ownership file as unknown owners and checks its dates", () => {
+    expect(report(run({ "crm/ownership": "" })).findings.find((f) => f.affectedId === "SO-0017")?.kind).toBe("DATA_GAP");
+    const bad = run({ "crm/ownership": "child_ref,parent_name,parent_ref,parent_country,pct,status,valid_to\nDE-RR-1005,,NL-NEW,NL,80,KNOWN,2027-13-01" }); expect(bad.ok).toBe(false); if (!bad.ok) expect(bad.issues[0]).toMatchObject({ file: "ownership.csv", row: 2, field: "valid_to" });
+  });
   it("warns about destinations the chart does not cover", () => { expect(report(check({ ...small, "erp/orders": small["erp/orders"].replace(",DE,", ",HK,") }, changes, rules, ref)).issues.map((i) => i.field)).toEqual(["HK"]); });
   it("skips no name that the full comparison would report", () => {
     const names = ref.ofType("ListedParty").flatMap((l) => [l.name, ...((l.props.aliases as string[] | undefined) ?? [])]), may = prefilter(names);

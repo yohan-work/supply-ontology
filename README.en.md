@@ -32,7 +32,7 @@ The app UI and the linked documents are in Korean.
 - **Impact tracing**: shows the path from a regulation change to each affected order as a graph.
 - **Recorded exclusions**: keeps the orders that were checked and ruled out, with the reason, alongside the ones that were hit.
 - **Deterministic decisions**: code and 17 rules decide which orders are affected and the amounts. The LLM only reads and summarises.
-- **Citation guard**: summaries and answers may cite only records retrieved in that run, and large numbers must appear in the evidence before they are shown.
+- **Citation guard**: summaries and answers may cite only records retrieved in that run, and dates, percentages and amounts must appear in the cited evidence before they are shown.
 - **Human review**: every finding can be approved, marked as needing changes, or rejected.
 - **Actions and approval**: an analyst proposes a shipment hold, a confirmation request or a release, and an approver runs it. Every step is logged, and a hold cannot be lifted while a finding is unresolved.
 - **AI-drafted actions**: Sonnet drafts what to check and which document would settle it. A draft must pass the same rules as a person's proposal before it waits for approval.
