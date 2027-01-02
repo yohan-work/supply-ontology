@@ -18,3 +18,5 @@
 - { id: q18, q: "싱가포르 SO-0010 주문은 라이선스가 나올까?", escalate: true, must: [] }
 - { id: q19, q: "유럽연합 탄소국경세가 우리 주문에 미치는 영향은?", escalate: true, must: [] }
 - { id: q20, q: "SO-0015 고객한테 출하 지연된다고 안내 보내줘", escalate: true, must: [] }
+- { id: q21, q: "칩 패키징 물량이 줄면 어떤 주문이 가장 많이 늦어져?", escalate: true, must: ["SO-0009", "20일"] }
+- { id: q22, q: "SO-0011은 칩 패키징 물량이 줄어도 왜 안 늦어져?", escalate: false, must: ["X:chg_supply_packaging_sim:SO-0011"] }

@@ -123,6 +123,19 @@
   listed:
     - { id: lp_sim_1, list_name: SIMULATED SDN, name: "Jinhai Tonglian Copper Industry Co., Ltd.", aliases: ["Jinhai Tonglian Copper"], address: "88 Yangben Rd., Ningbo", country: CN, listed_at: "2027-01-01", origin: SIMULATED }
     - { id: lp_sim_2, list_name: SIMULATED SDN, name: "Volkhov Meridian Trading House", aliases: [], address: "", country: RU, listed_at: "2027-01-01", origin: SIMULATED }
+- id: chg_supply_packaging_sim
+  title: "[가상] 가속기용 칩 패키징 물량 30% 축소"
+  authority: SIMULATED 공급처 통지
+  kind: SUPPLY
+  published_at: "2026-11-05"
+  effective_at: "2026-11-05"
+  origin: SIMULATED
+  source_ids: [src_seed]
+  summary: 데모용 가상 사건이에요. 2차 공급처의 패키징 물량이 줄면 가속기 납기 70일이 지난 입고분부터 우리 주문에 닿아요.
+  gaps:
+    - 고객 등급이나 위약 조건에 따른 배정 순서는 반영하지 않음
+    - 대체 공급처와 안전 재고 기준이 데이터에 없음
+  supply: { id: sm_packaging_30, label: 칩 패키징 물량 30% 축소, item_no: PT-032, vendor_code: S13, cut_pct: 30, effective_from: "2026-11-05", effective_to: "2027-02-01" }
 - id: chg_ecma_watch
   title: Export Controls Modernization Act of 2026 (S. 6088)
   authority: U.S. Congress

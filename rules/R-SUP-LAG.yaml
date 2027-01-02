@@ -1,0 +1,8 @@
+code: R-SUP-LAG
+statement: "2차 이하 공급처의 물량 축소는 그 사이 단계의 납기를 모두 더한 날이 지난 입고분부터 닿는다"
+rationale: "이미 만들고 있는 물량은 그대로 들어온다고 본다. 실제로는 공정 재고와 선적 방식에 따라 달라진다."
+author_type: DEV_ASSUMPTION
+confidence: 0.65
+source_ids: []
+params: {}
+review_after: 2027-06-30

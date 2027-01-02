@@ -1,10 +1,10 @@
 import type { Graph } from "../ontology/graph.ts";
 import type { Finding } from "../ontology/types.ts";
 
-/** Hides steps the page already shows elsewhere: the change itself, countries and sub-assemblies between chip and product. */
+/** Hides steps the page already shows elsewhere: the change itself, countries and our own sub-assemblies between part and product. */
 export function visiblePath(g: Graph, path: string[]): string[] {
-  const parts = path.filter((id) => g.get(id).type === "Part");
-  return path.filter((id) => { const t = g.get(id).type; return t !== "RegulationChange" && t !== "Country" && (t !== "Part" || id === parts[0]); });
+  const first = path.find((id) => g.get(id).type === "Part");
+  return path.filter((id) => { const t = g.get(id).type; return t !== "RegulationChange" && t !== "Country" && (t !== "Part" || id === first || g.get(id).props.category !== "ASSEMBLY"); });
 }
 const BASE: Record<string, number> = { RegulationChange: 0, TariffMeasure: 1, ControlMeasure: 1, ListedParty: 1, HSCode: 2, ECCN: 2, Part: 3, Product: 5, Order: 6, Company: 7, Country: 9 };
 export interface Placed { id: string; x: number; y: number; findings: Finding[] }
@@ -17,7 +17,7 @@ export function layoutPaths(g: Graph, findings: Finding[]): { nodes: Placed[]; e
     let prev = -1;
     const path = visiblePath(g, f.path);
     path.forEach((id, i) => {
-      const t = g.get(id).type, listing = t === "Company" && f.kind === "SCREENING_HIT";
+      const t = g.get(id).type, listing = t === "Company" && (f.kind === "SCREENING_HIT" || f.path.indexOf(id) === 1);
       prev = Math.max(prev + 1, listing ? 3 : BASE[t]!);
       col.set(id, Math.max(col.get(id) ?? 0, prev));
       (by.get(id) ?? by.set(id, []).get(id)!).push(f);

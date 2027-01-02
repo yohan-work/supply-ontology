@@ -1,0 +1,8 @@
+code: R-SUP-FIFO
+statement: "부품은 필요일이 빠른 주문부터 배정하고, 앞 주문을 채우기 전에는 뒤 주문에 주지 않는다"
+rationale: "실제 배정은 고객 등급, 위약금, 부분 출하로 바뀔 수 있다."
+author_type: DEV_ASSUMPTION
+confidence: 0.6
+source_ids: []
+params: {}
+review_after: 2027-06-30

@@ -1,0 +1,8 @@
+code: R-SUP-GAP
+statement: "입고 계획이나 납기 정보가 없으면 지연이 없다고 보지 않고 데이터 공백으로 남긴다"
+rationale: "모르는 날짜는 만들지 않는다."
+author_type: DEV_ASSUMPTION
+confidence: 0.5
+source_ids: []
+params: {}
+review_after: 2027-06-30

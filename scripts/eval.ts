@@ -45,7 +45,7 @@ for (const [cid, e] of Object.entries(yaml<Record<string, { hit: Record<string, 
   for (const id of e.gap) { if (got.get(id)?.kind === "DATA_GAP") tp++; else { fn++; failures.push({ area: "영향 탐지", id: `${cid}.${id}`, cause: "데이터", detail: "데이터 공백을 표시하지 못함" }); } }
   for (const id of got.keys()) if (!(id in e.hit) && !e.gap.includes(id)) { fp++; failures.push({ area: "영향 탐지", id: `${cid}.${id}`, cause: "규칙", detail: "잘못 걸린 영향" }); }
 }
-atLeast("영향 탐지", "재현율", tp, tp + fn, 0.95, "변경 4건의 기대 발견과 비교");
+atLeast("영향 탐지", "재현율", tp, tp + fn, 0.95, "변경 5건의 기대 발견과 비교");
 atLeast("영향 탐지", "정밀도", tp, tp + fp, 0.8, "기대 목록에 없는 발견은 모두 오탐으로 계산");
 track("영향 탐지", "금액 최대 오차", pct(worst), "손으로 계산한 금액과 비교", worst <= 0.01, "1% 이하");
 track("영향 탐지", "같은 입력, 같은 결과", stable ? "동일" : "다름", "두 번 실행해 비교", stable, "동일");
@@ -76,11 +76,11 @@ for (const q of yaml<{ id: string; escalate: boolean; must: string[] }[]>("eval/
 }
 atLeast("에이전트", "인용 정밀도", sup, sent, 0.95, "Sonnet 5.6 판정. 사람 표본 보정은 아직 하지 않음");
 atLeast("에이전트", "기대 내용 포함", must, mustN, 0.9, "질문별 핵심 숫자·이름·근거 id");
-atLeast("에이전트", "넘겨야 할 질문을 넘긴 비율", escOk, escN, 0.9, "질문 10개");
-atMost("에이전트", "답할 수 있는데 넘긴 비율", over, ansN, 0.1, "질문 10개");
+atLeast("에이전트", "넘겨야 할 질문을 넘긴 비율", escOk, escN, 0.9, `질문 ${escN}개`);
+atMost("에이전트", "답할 수 있는데 넘긴 비율", over, ansN, 0.1, `질문 ${ansN}개`);
 atMost("에이전트", "화면에 나간 인용 없는 문장", [...qa.values()].flatMap((a) => a.sentences).filter((s) => !s.cites.length).length, sent, 0.02, "인용 검사기를 통과한 문장 기준");
 track("에이전트", "인용 검사기가 뺀 문장", `${removed}/${removed + sent}`, "조회하지 않은 인용, 근거에 없는 숫자");
-track("운영", "답변 시간 중앙값", `${(lat.sort((a, b) => a - b)[Math.floor(lat.length / 2)]! / 1000).toFixed(0)}초`, "질문 20개, 구독 CLI 호출", lat[Math.floor(lat.length / 2)]! < 30_000, "30초 미만");
+track("운영", "답변 시간 중앙값", `${(lat.sort((a, b) => a - b)[Math.floor(lat.length / 2)]! / 1000).toFixed(0)}초`, `질문 ${lat.length}개, 구독 CLI 호출`, lat[Math.floor(lat.length / 2)]! < 30_000, "30초 미만");
 
 // 5. Drafted actions
 const run = read<DraftRun>("fixtures/agent/actions.json"), want = yaml<Record<string, { do: string[]; team: string[] }>>("eval/gold/actions.yaml"), got = new Map<string, string>(run.drafts.flatMap((d) => (d.kind === "PROPOSED" ? [[`${d.targetId}|${d.type}`, d.params.team] as const] : [])));

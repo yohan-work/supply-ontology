@@ -83,7 +83,7 @@ describe("list changes", () => {
 });
 
 it("is deterministic and explains every order", () => {
-  for (const id of [REFINED, COPPER, CHIP, LIST]) {
+  for (const id of [REFINED, COPPER, CHIP, LIST, "chg_supply_packaging_sim"]) {
     const a = impact(id); expect(a).toEqual(impact(id));
     const seen = new Set([...a.findings.map((f) => f.affectedId), ...a.exclusions.map((x) => x.orderId)]);
     for (const o of world().graph.ofType("Order")) expect(seen).toContain(o.id);

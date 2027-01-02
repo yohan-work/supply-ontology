@@ -1,6 +1,7 @@
 import type { Graph } from "../ontology/graph.ts";
 import type { Change, Finding, Exclusion, Source } from "../ontology/types.ts";
 import type { RuleBook } from "../rules/rules.ts";
+import { addDays } from "../impact/supply.ts";
 import { locateQuote } from "../parse/quotes.ts";
 
 export interface World { graph: Graph; changes: Change[]; findings: Finding[]; exclusions: Exclusion[]; sources: Source[]; rules: RuleBook; sourceText: (id: string) => string | null }
@@ -22,6 +23,12 @@ export function runTool(w: World, c: Call, seen: Map<string, string>): unknown {
   const withRules = (codes: string[]) => codes.map((code) => { const r = w.rules.get(code); keep(`R:${code}`, r); return { cite: `R:${code}`, statement: r.statement, author_type: r.author_type, confidence: r.confidence }; });
   const changeInfo = (cid: string) => { const x = w.changes.find((y) => y.id === cid)!; return { id: cid, title: x.title, effective_at: x.effective_at, measures: x.tariffs.map((t) => t.label) }; };
   const itemOf = (oid: string) => { const p = g.nodes.has(oid) ? g.one(oid, "OF_PRODUCT") : null, h = p && g.one(p, "CLASSIFIED_AS"); return p ? { item: g.get(p).name, hts: h ? g.get(h).name : null } : null; };
+  // Who and where belong to the record: an answer about a finding names them, and a citation must carry them.
+  const about = (oid: string) => {
+    const n = g.nodes.get(oid); if (!n) return {};
+    const at = (t: string) => { const x = g.one(oid, t); return x ? g.get(x).name : null; };
+    return n.type === "Order" ? { order: { id: oid, buyer: at("BUYER"), seller: at("SELLER"), end_user: at("END_USER"), destination: at("SHIPS_TO"), ship_date: n.props.ship_date, qty: n.props.qty, status: n.props.status } } : { company: { id: oid, systems: n.systems, role: n.props.role, country: at("LOCATED_IN") } };
+  };
   switch (c.tool) {
     case "search_entities": {
       const q = (c.query ?? "").toLowerCase();
@@ -38,17 +45,20 @@ export function runTool(w: World, c: Call, seen: Map<string, string>): unknown {
     }
     case "get_change": {
       const x = w.changes.find((y) => y.id === (c.change_id ?? id)); if (!x) return { error: "not found", ids: w.changes.map((y) => y.id) };
-      for (const sid of x.source_ids) keep(`S:${sid}`, x);
-      keep(`E:${x.id}`, x);
-      return { ...x, tariffs: x.tariffs.map((t) => ({ ...t, hs_prefixes: t.hs_prefixes.length > 12 ? `${t.hs_prefixes.length} codes` : t.hs_prefixes })), cite_as: x.source_ids.map((y) => `S:${y}`) };
+      // `effective_to` is exclusive in the data. Spell out the last day so nobody reads it as included.
+      const lastDay = (m: { effective_to: string | null }) => m.effective_to && addDays(m.effective_to, -1);
+      const full = { ...x, tariffs: x.tariffs.map(({ effective_to, ...t }) => ({ ...t, last_day: lastDay({ effective_to }) })), supply: x.supply && (({ effective_to, ...m }) => ({ ...m, item: g.get(m.item_no).name, supplier: g.get(`co_${m.vendor_code}`).name, last_day: lastDay({ effective_to }) }))(x.supply) };
+      for (const sid of x.source_ids) keep(`S:${sid}`, full);
+      keep(`E:${x.id}`, full);
+      return { ...full, tariffs: full.tariffs.map((t) => ({ ...t, hs_prefixes: t.hs_prefixes.length > 12 ? `${t.hs_prefixes.length} codes` : t.hs_prefixes })), cite_as: x.source_ids.map((y) => `S:${y}`) };
     }
     case "get_findings": {
       const f = w.findings.filter((x) => (!c.change_id || x.changeId === c.change_id) && (!id || x.affectedId === id || x.id === id || x.path.includes(id)));
       const total = f.reduce((a, x) => a + (x.estimateUsd ?? 0), 0);
-      return { total_estimate_usd: total, findings: f.map((x) => keep(`F:${x.id}`, { cite: `F:${x.id}`, change: changeInfo(x.changeId), target: x.title, ...itemOf(x.affectedId), kind: x.kind, reason: x.reason, estimate_usd: x.estimateUsd, formula: x.formula, payer: x.payer, confidence: x.confidence, needs_human: x.needsHuman, rules: withRules(x.rules), path: x.path.map((p) => g.nodes.get(p)?.name ?? p), total_estimate_usd: total })) };
+      return { total_estimate_usd: total, findings: f.map((x) => keep(`F:${x.id}`, { cite: `F:${x.id}`, change: changeInfo(x.changeId), target: x.title, ...about(x.affectedId), ...itemOf(x.affectedId), kind: x.kind, reason: x.reason, estimate_usd: x.estimateUsd, formula: x.formula, payer: x.payer, confidence: x.confidence, needs_human: x.needsHuman, rules: withRules(x.rules), path: x.path.map((p) => g.nodes.get(p)?.name ?? p), total_estimate_usd: total })) };
     }
     case "get_exclusions":
-      return w.exclusions.filter((x) => (!c.change_id || x.changeId === c.change_id) && (!id || x.orderId === id)).map((x) => keep(`X:${x.changeId}:${x.orderId}`, { cite: `X:${x.changeId}:${x.orderId}`, change: changeInfo(x.changeId), order: x.orderId, ...itemOf(x.orderId), reason: x.reason, rules: withRules(x.rules) }));
+      return w.exclusions.filter((x) => (!c.change_id || x.changeId === c.change_id) && (!id || x.orderId === id)).map((x) => keep(`X:${x.changeId}:${x.orderId}`, { cite: `X:${x.changeId}:${x.orderId}`, change: changeInfo(x.changeId), ...about(x.orderId), ...itemOf(x.orderId), result: x.code, reason: x.reason, rules: withRules(x.rules) }));
     case "get_source": {
       const sid = id.replace(/^S:/, ""), s = w.sources.find((x) => x.id === sid); if (!s) return { error: "not found", ids: w.sources.map((x) => x.id) };
       const text = w.sourceText(sid) ?? "", at = c.query ? locateQuote(text, c.query) : null;

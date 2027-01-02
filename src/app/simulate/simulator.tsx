@@ -28,7 +28,7 @@ export function Simulator({ initial }: { initial: string }) {
     </div>
     <div className="tags"><Button intent="primary" icon="calculator" text="다시 계산" disabled={!n || busy} loading={busy} onClick={() => void run()} /><Button text="처음 값으로" disabled={!n} onClick={() => pick(id)} /><span className="muted">{n ? `조건 ${n}개를 바꿨어요.` : "조건을 하나 이상 바꿔 주세요."}</span></div>
     {err && <Callout intent="danger" compact role="alert">{err}</Callout>}
-    {out && <><h2>{out.some((x) => x.changed) ? `결과가 달라진 규정 ${out.filter((x) => x.changed).length}건` : "달라진 결과가 없어요"}</h2><HTMLTable className="wide feed"><thead><tr><th>규정 변경</th><th>지금</th><th>바꾼 뒤</th></tr></thead><tbody>{out.map((x) => <tr key={x.changeId} className={x.changed ? "" : "same"}><td>{app.changes.find((c) => c.id === x.changeId)?.title} {x.changed && <Tag minimal intent="primary">달라짐</Tag>}</td><td><Cell v={x.before} /></td><td><Cell v={x.after} /></td></tr>)}</tbody></HTMLTable>
+    {out && <><h2>{out.some((x) => x.changed) ? `결과가 달라진 변경 ${out.filter((x) => x.changed).length}건` : "달라진 결과가 없어요"}</h2><HTMLTable className="wide feed"><thead><tr><th>변경</th><th>지금</th><th>바꾼 뒤</th></tr></thead><tbody>{out.map((x) => <tr key={x.changeId} className={x.changed ? "" : "same"}><td>{app.changes.find((c) => c.id === x.changeId)?.title} {x.changed && <Tag minimal intent="primary">달라짐</Tag>}</td><td><Cell v={x.before} /></td><td><Cell v={x.after} /></td></tr>)}</tbody></HTMLTable>
       <Callout compact icon="info-sign">걸리는 규칙이 없어졌다고 해서 출하해도 된다는 뜻은 아니에요. 규정을 피할 목적으로 목적지나 최종 사용자를 바꾸는 것은 그 자체로 위반일 수 있으니 담당자가 사실을 확인해야 해요.</Callout></>}
   </div>;
 }

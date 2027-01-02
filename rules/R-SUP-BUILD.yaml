@@ -1,0 +1,8 @@
+code: R-SUP-BUILD
+statement: "부품은 선적 5일 전까지 있어야 한다"
+rationale: "조립과 시험에 걸리는 시간의 가정. 모든 제품에 같은 값을 쓴다."
+author_type: DEV_ASSUMPTION
+confidence: 0.65
+source_ids: []
+params: {"assembly_days": 5}
+review_after: 2027-06-30

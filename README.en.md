@@ -31,7 +31,7 @@ The app UI and the linked documents are in Korean.
 
 - **Impact tracing**: shows the path from a regulation change to each affected order as a graph.
 - **Recorded exclusions**: keeps the orders that were checked and ruled out, with the reason, alongside the ones that were hit.
-- **Deterministic decisions**: code and 17 rules decide which orders are affected and the amounts. The LLM only reads and summarises.
+- **Deterministic decisions**: code and 22 rules decide which orders are affected and the amounts. The LLM only reads and summarises.
 - **Citation guard**: summaries and answers may cite only records retrieved in that run, and dates, percentages and amounts must appear in the cited evidence before they are shown.
 - **Human review**: every finding can be approved, marked as needing changes, or rejected.
 - **Actions and approval**: an analyst proposes a shipment hold, a confirmation request or a release, and an approver runs it. Every step is logged, and a hold cannot be lifted while a finding is unresolved.
@@ -76,12 +76,13 @@ Live questions use your personal Claude login, so they work only on your own mac
 
 ## Scenarios
 
-| Regulation change | What a simple search misses |
+| Change | What a simple search misses |
 |---|---|
 | **15% tariff on refined copper** | It does not reach busbar or cable sales orders. It applies only to 3 raw material imports by the US entity (estimated USD 170,250). |
 | **50% and 25% tariffs on copper products** | Cables under the same tariff code are in or out of scope depending on a 15% copper weight threshold. If the copper mass is missing, no amount is made up and the order is left as a data gap. |
 | **AI chip export controls** | An order shipping to Japan is caught because of a Germany → Netherlands → China ownership chain. |
 | **Sanctions listing (simulated)** | A supplier that is not on the list is caught because two listed parties own 30% + 25% of it. |
+| **30% cut in chip packaging supply (simulated)** | A cut at a second-tier supplier we never buy from reaches us with receipts due after the 70-day accelerator lead time. 5 of 11 server orders may ship 1 to 20 days late. |
 
 ## Screens
 
@@ -97,7 +98,7 @@ Live questions use your personal Claude login, so they work only on your own mac
 flowchart TD
     A["ERP · PLM · CRM<br>simulated CSV"] -->|adapters, customer matching| O
     B["Regulations · HTS · screening lists"] -->|ingest, quote check| O
-    O[("Ontology<br>Postgres objects + edges, validity periods")] --> E["Impact engine<br>deterministic code + 17 rules"]
+    O[("Ontology<br>Postgres objects + edges, validity periods")] --> E["Impact engine<br>deterministic code + 22 rules"]
     E -->|findings, exclusion reasons| L["Sonnet 5.6<br>summaries · questions"]
     L --> G["Citation guard"]
     G --> H["Human review"]
@@ -132,17 +133,17 @@ Example: ECCN `3A001` → reason for control `NS 2` → 157 countries that requi
 
 ## Evaluation
 
-Results as of 2027-01-01.
+Results as of 2027-01-02.
 
 | Metric | Result | Target |
 |---|---|---|
 | Change parsing field accuracy | 98.1% (51/52) | at least 90% |
-| Impact detection recall | 100% (19/19) | at least 95% |
-| Impact detection precision | 100% (19/19) | at least 80% |
+| Impact detection recall | 100% (24/24) | at least 95% |
+| Impact detection precision | 100% (24/24) | at least 80% |
 | Screening recall | 100% (20/20) | at least 95% |
 | Screening false positive rate | 0% (0/20) | at most 10% |
-| Citation precision | 98.6% (70/71) | at least 95% |
-| Questions correctly handed to a person | 100% (10/10) | at least 90% |
+| Citation precision | 98.8% (82/83) | at least 95% |
+| Questions correctly handed to a person | 100% (11/11) | at least 90% |
 
 > [!WARNING]
 > The gold sets are small and were written by the same side that built the engine. Sonnet also judged the citations, with no calibration against a human sample. Do not read these numbers as real-world accuracy.

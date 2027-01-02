@@ -10,8 +10,8 @@ export const OUTCOMES = ["CLEARED", "ISSUE_CONFIRMED", "NO_REPLY"] as const;
 export const ROLES = ["ANALYST", "APPROVER"] as const;
 export type Role = (typeof ROLES)[number];
 export type Actor = Role | "AGENT" | "SYSTEM";
-/** Findings that stop a shipment until someone clears them. A duty, or data missing only for a duty, does not. */
-export const blocks = (f: Finding) => f.kind === "LICENSE" || f.kind === "SCREENING_HIT" || (f.kind === "DATA_GAP" && !f.rules.includes("R-TAR-GAP"));
+/** Findings that stop a shipment until someone clears them. A duty, a late part, or data missing only for those, does not. */
+export const blocks = (f: Finding) => f.kind === "LICENSE" || f.kind === "SCREENING_HIT" || (f.kind === "DATA_GAP" && !f.rules.includes("R-TAR-GAP") && !f.rules.includes("R-SUP-GAP"));
 
 export const ParamsSchema = z.object({ team: z.enum(TEAMS), message: z.string().trim().min(5, "내용을 5자 이상 적어 주세요.").max(1000) });
 export type Params = z.infer<typeof ParamsSchema>;
