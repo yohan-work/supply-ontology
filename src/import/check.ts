@@ -78,17 +78,23 @@ export function check(files: Partial<Record<FileKey, string>>, changes: Change[]
   const g = new Graph(o.nodes, o.edges), run = real.map((c) => runImpact(g, c, rules)), warn: Issue[] = [];
   // No chart row and no group means the destination is not listed on its own, not that it is unrestricted.
   for (const c of used) if (!ref.to(`cty_${c}`, "REQUIRES_LICENSE_TO").length && !((country(c)!.props.groups as string[] | undefined)?.length) && c !== "US") warn.push({ file: "국가", row: null, field: c, message: `${country(c)!.name}: EAR 국가표와 국가그룹에서 허가 요건을 찾지 못했어요. 직접 확인해 주세요.` });
-  const listed = ref.ofType("ListedParty");
   return { ok: true, report: {
     orders: rows["erp/orders"].length, partners: partners.size, items: items.size, findings: run.flatMap((r) => r.findings), exclusions: run.flatMap((r) => r.exclusions),
-    names: Object.fromEntries([...o.nodes].map((n) => [n.id, n.name])), lists: screenAll(o.nodes.filter((n) => n.type === "Company" && n.props.role !== "SELF"), listed, ref, rules), chart: chart(g, ref), issues: warn, listSize: listed.length,
+    names: Object.fromEntries([...o.nodes].map((n) => [n.id, n.name])), lists: screenAll(o.nodes.filter((n) => n.type === "Company" && n.props.role !== "SELF"), ref, rules), chart: chart(g, ref), issues: warn, listSize: ref.ofType("ListedParty").length,
   } };
 }
 
+interface Index { names: { l: OntNode; name: string; places: string[] }[]; may: (name: string) => number[] }
+const indexes = new WeakMap<Graph, Index>();
+/** Depends only on the public list, so it is built once per reference graph. */
+function index(ref: Graph): Index {
+  let x = indexes.get(ref);
+  if (!x) { const names = ref.ofType("ListedParty").flatMap((l) => { const places = ref.from(l.id, "LOCATED_IN").map((e) => e.to.slice(4)); return [l.name, ...((l.props.aliases as string[] | undefined) ?? [])].map((name) => ({ l, name, places })); }); indexes.set(ref, (x = { names, may: prefilter(names.map((n) => n.name)) })); }
+  return x;
+}
 /** Compares each company with every listed name and alias. An alias counts as much as the main name. */
-export function screenAll(companies: OntNode[], listed: OntNode[], ref: Graph, rules: RuleBook): ListHit[] {
-  const out: ListHit[] = [], names = listed.flatMap((l) => { const places = ref.from(l.id, "LOCATED_IN").map((e) => e.to.slice(4)); return [l.name, ...((l.props.aliases as string[] | undefined) ?? [])].map((name) => ({ l, name, places })); });
-  const may = prefilter(names.map((n) => n.name));
+export function screenAll(companies: OntNode[], ref: Graph, rules: RuleBook): ListHit[] {
+  const out: ListHit[] = [], { names, may } = index(ref);
   for (const c of companies) {
     const hits = new Map<string, ListHit>(), mine = String(c.props.country ?? "");
     for (const i of may(c.name)) {
@@ -99,17 +105,25 @@ export function screenAll(companies: OntNode[], listed: OntNode[], ref: Graph, r
   }
   return out;
 }
+/** Letters present in a word, one bit each. Two letters may share a bit, which only loosens the bound below. */
+const mask = (w: string) => { let m = 0; for (let i = 0; i < w.length; i++) m |= 1 << (w.charCodeAt(i) & 31); return m; };
+const bits = (x: number) => { let n = 0; for (; x; x &= x - 1) n++; return n; };
+/** Highest Jaro-Winkler score two words could reach, from their lengths and the letters only one of them has. */
+function bound(a: string, am: number, b: string, bm: number) {
+  const m = Math.min(a.length - bits(am & ~bm), b.length - bits(bm & ~am)); if (m <= 0) return 0;
+  const j = (m / a.length + m / b.length + 1) / 3; return j + 0.4 * (1 - j);
+}
 /**
  * Skips only names whose score must be zero. `screen` needs either one similar word (Jaro-Winkler 0.88)
- * or a whole string above 0.94, and the length ratio alone bounds the second.
+ * or a whole string above 0.94, and `bound` rules most pairs out without comparing them.
  */
 export function prefilter(names: string[]) {
-  const words = new Map<string, number[]>(), flat = names.map((n, i) => { const v = normalize(n); for (const w of new Set(v.split(" "))) (words.get(w) ?? words.set(w, []).get(w)!).push(i); return v.replace(/ /g, ""); });
-  const bound = (x: number, y: number) => { const m = Math.min(x, y), j = (m / x + m / y + 1) / 3; return j + 0.4 * (1 - j); };
+  const words = new Map<string, number[]>(), flat = names.map((n, i) => { const v = normalize(n); for (const w of new Set(v.split(" "))) (words.get(w) ?? words.set(w, []).get(w)!).push(i); const f = v.replace(/ /g, ""); return { f, m: mask(f) }; });
+  const vocabulary = [...words].map(([w, ids]) => ({ w, m: mask(w), ids }));
   return (name: string): number[] => {
-    const v = normalize(name), mine = v.split(" "), whole = v.replace(/ /g, ""), out = new Set<number>();
-    for (const [w, ids] of words) if (mine.some((m) => bound(m.length, w.length) >= 0.88 && jaro(m, w) >= 0.88)) for (const i of ids) out.add(i);
-    flat.forEach((f, i) => { if (!out.has(i) && f && whole && bound(f.length, whole.length) > 0.94 && jaro(whole, f) > 0.94) out.add(i); });
+    const v = normalize(name), mine = v.split(" ").map((w) => ({ w, m: mask(w) })), whole = v.replace(/ /g, ""), wm = mask(whole), out = new Set<number>();
+    for (const x of vocabulary) if (mine.some((y) => bound(y.w, y.m, x.w, x.m) >= 0.88 && jaro(y.w, x.w) >= 0.88)) for (const i of x.ids) out.add(i);
+    flat.forEach(({ f, m }, i) => { if (!out.has(i) && bound(f, m, whole, wm) > 0.94 && jaro(whole, f) > 0.94) out.add(i); });
     return [...out].sort((a, b) => a - b);
   };
 }
