@@ -14,7 +14,7 @@ export default function Report() {
   const { id } = useParams<{ id: string }>(), app = useApp(), c = app.changes.find((x) => x.id === id)!;
   const fs = app.findings.filter((f) => f.changeId === id), ex = app.exclusions.filter((x) => x.changeId === id), sum = app.summaries.find((s) => s.changeId === id);
   const total = fs.reduce((a, f) => a + (f.estimateUsd ?? 0), 0), ours = fs.filter((f) => f.payer === "우리 부담").reduce((a, f) => a + f.estimateUsd!, 0);
-  const near = ex.filter((x) => !["NOT_US_IMPORT", "NOT_EXPORT", "NO_LISTED_PARTY", "NO_CONTROLLED_CHIP", "OWNERSHIP_UNKNOWN"].includes(x.code)), unknown = ex.filter((x) => x.code === "OWNERSHIP_UNKNOWN");
+  const near = ex.filter((x) => !["NOT_US_IMPORT", "NOT_EXPORT", "NO_LISTED_PARTY", "NO_CONTROLLED_CHIP", "OWNERSHIP_UNKNOWN", "NOT_SALE", "ALREADY_DELIVERED", "NO_CUT_PART"].includes(x.code)), unknown = ex.filter((x) => x.code === "OWNERSHIP_UNKNOWN");
   const done = fs.filter((f) => app.statusOf(f.id) !== "OPEN").length, fixed = fs.filter((f) => ["EDITED", "REJECTED"].includes(app.statusOf(f.id))).length;
   const csv = () => {
     const rows = [["order_or_company", "kind", "estimate_usd", "payer", "confidence", "status", "reason", "rules"], ...fs.map((f) => [f.title, f.kind, f.estimateUsd, f.payer, f.confidence, app.statusOf(f.id), f.reason, f.rules.join(" ")])];
@@ -34,7 +34,7 @@ export default function Report() {
     {ex.length > unknown.length && <><h2>확인했지만 대상이 아닌 주문</h2><p className="muted">전체 {ex.length - unknown.length}건 중 헷갈리기 쉬운 {near.length}건이에요. 나머지는 미국 수입이 아니거나 통제 품목이 없는 것처럼 범위 밖이에요.</p>{near.length > 0 && <HTMLTable compact striped className="wide"><thead><tr><th>주문</th><th>제외 이유</th><th>규칙</th></tr></thead><tbody>{near.map((x) => <tr key={x.orderId}><td className="nowrap"><Obj id={x.orderId} /></td><td>{x.reason}</td><td className="chips">{x.rules.map((r) => <RuleChip key={r} code={r} />)}</td></tr>)}</tbody></HTMLTable>}</>}
   </div>;
 }
-const SUGGEST: Record<string, string[]> = { chg_copper_refined_2027: ["q01", "q04", "q05", "q08"], chg_copper_articles_2026_04: ["q02", "q03", "q06", "q14"], chg_ai_chip_2026_11: ["q11", "q12", "q13", "q18"], chg_listing_sim: ["q16", "q17"], chg_ecma_watch: ["q15"] };
+const SUGGEST: Record<string, string[]> = { chg_copper_refined_2027: ["q01", "q04", "q05", "q08"], chg_copper_articles_2026_04: ["q02", "q03", "q06", "q14"], chg_ai_chip_2026_11: ["q11", "q12", "q13", "q18"], chg_listing_sim: ["q16", "q17"], chg_ecma_watch: ["q15"], chg_supply_packaging_sim: ["q21", "q22"] };
 function Ask({ changeId }: { changeId: string }) {
   const app = useApp(), [q, setQ] = useState(""), [busy, setBusy] = useState(false), [a, setA] = useState<AgentAnswer | null>(null), [err, setErr] = useState("");
   const picks = (SUGGEST[changeId] ?? []).map((i) => app.qa.find((x) => x.id === i)).filter((x) => !!x);

@@ -18,3 +18,5 @@ SO-0008: { do: [REQUEST_CONFIRMATION], team: [관세, 영업] }
 co_S01: { do: [REQUEST_CONFIRMATION], team: [수출통제] }
 co_S07: { do: [REQUEST_CONFIRMATION], team: [수출통제] }
 co_RU-VM-3004: { do: [REQUEST_CONFIRMATION], team: [수출통제] }
+SO-0009: { do: [REQUEST_CONFIRMATION], team: [구매, 영업] }
+SO-0017: { do: [REQUEST_CONFIRMATION], team: [구매, 영업] }

@@ -1,49 +1,48 @@
 [
  {
   "changeId": "chg_copper_refined_2027",
-  "headline": "미국 정련동 관세로 발주 3건 비용 부담 가능성",
+  "headline": "정련동 관세로 추정 $170,250 우리 부담 가능성",
   "whatChanged": [
    {
-    "text": "미국이 2027-01-01부터 정련동과 동합금 괴의 대상 세번에 15% 관세를 적용해요.",
+    "text": "2027-01-01부터 미국에 수입되는 대상 정련동·동합금 괴에 15% 관세가 붙고, 2028-01-01부터는 30%가 돼요.",
     "cites": [
      "S:src_proc_2026_12",
      "S:src_annex_2026_12"
     ]
    },
    {
-    "text": "2028-01-01부터는 세율이 30%로 올라요.",
+    "text": "버스바·케이블 같은 가공품은 이번 조치의 대상이 아니에요.",
     "cites": [
-     "S:src_proc_2026_12"
+     "S:src_proc_2026_12",
+     "S:src_annex_2026_12"
     ]
    }
   ],
   "impact": [
    {
-    "text": "PO-0001, PO-0003, PO-0004의 추정 관세는 합계 $170,250이고, 세 건 모두 우리 부담일 가능성이 있어요.",
+    "text": "가장 급한 건 PO-0001로, 추정 통관일이 2027-01-05이고 추정 관세 $59,400를 우리가 부담할 가능성이 있어요.",
     "cites": [
-     "F:f_3bc2000dce",
+     "F:f_3bc2000dce"
+    ]
+   },
+   {
+    "text": "이어서 PO-0003(추정 통관 2027-02-08, 15%)은 추정 $47,250, PO-0004(계획 주문, 추정 통관 2028-01-08, 30%)는 추정 $63,600이며, PO-0001까지 합쳐 추정 $170,250를 모두 우리가 부담할 가능성이 있어요.",
+    "cites": [
      "F:f_2d93587c2a",
      "F:f_5bf8a74803",
-     "R:R-TAR-PAYER"
+     "F:f_3bc2000dce"
     ]
    },
    {
-    "text": "추정액은 PO-0001(통관 2027-01-05, 15%) $59,400, PO-0003(2027-02-08, 15%) $47,250, PO-0004(2028-01-08, 30%) $63,600이에요.",
-    "cites": [
-     "F:f_3bc2000dce",
-     "F:f_2d93587c2a",
-     "F:f_5bf8a74803"
-    ]
-   },
-   {
-    "text": "PO-0002는 추정 통관일이 2026-12-22로 적용 기간 전이라 제외했어요.",
+    "text": "비슷해 보여도 PO-0002는 추정 통관일 2026-12-22이 시행 전이라, PO-0005·PO-0006은 한국행이라 미국 수입이 아니어서 제외했어요.",
     "cites": [
      "X:chg_copper_refined_2027:PO-0002",
-     "R:R-TAR-ENTRY"
+     "X:chg_copper_refined_2027:PO-0005",
+     "X:chg_copper_refined_2027:PO-0006"
     ]
    },
    {
-    "text": "SO-0001~0005, SO-0008, SO-0023은 대상 동 소재가 들어 있지만, 수입하는 버스바·케이블의 세번은 대상이 아니라 제외했어요.",
+    "text": "미국행 버스바·케이블·하네스 주문인 SO-0001~0005, SO-0008, SO-0023은 대상 동 부품이 들어 있어도 수입 물품의 세번이 대상이 아니라 제외했어요.",
     "cites": [
      "X:chg_copper_refined_2027:SO-0001",
      "X:chg_copper_refined_2027:SO-0002",
@@ -51,45 +50,48 @@
      "X:chg_copper_refined_2027:SO-0004",
      "X:chg_copper_refined_2027:SO-0005",
      "X:chg_copper_refined_2027:SO-0008",
-     "X:chg_copper_refined_2027:SO-0023",
-     "R:R-TAR-ARTICLE"
+     "X:chg_copper_refined_2027:SO-0023"
     ]
    }
   ],
   "nextChecks": [
    {
-    "text": "PO-0001의 통관 일정을 바로 확인하고, PO-0002가 실제로 2027-01-01 전에 통관됐는지도 확인해 주세요.",
+    "text": "PO-0001의 실제 통관 예정일과 신고할 HTS 세번을 바로 확인해 주세요.",
     "cites": [
      "F:f_3bc2000dce",
-     "X:chg_copper_refined_2027:PO-0002",
-     "R:R-TAR-ENTRY"
+     "R:R-TAR-ENTRY",
+     "R:R-HS-8"
     ]
    },
    {
-    "text": "PO-0004는 통관이 2028년 초로 추정돼 세율 경계에 가까우니, 실제 통관 예정일을 확인해 주세요.",
+    "text": "PO-0004는 선적일이 2027-12-15라서, 2027년 안에 통관할 수 있으면 15%가 적용될 가능성이 있으니 일정을 확인해 주세요.",
     "cites": [
      "F:f_5bf8a74803",
-     "R:R-TAR-ENTRY"
+     "R:R-TAR-ENTRY",
+     "S:src_proc_2026_12"
     ]
    },
    {
-    "text": "과세가격을 단가 × 수량으로 본 것과 비용 부담 주체는 개발 가정이라, 실제 신고가격과 거래 조건을 확인해 주세요.",
+    "text": "우리 부담 여부와 주문 단가 × 수량으로 잡은 과세가격은 가정이니, 세 주문의 거래 조건과 신고 가격을 확인해 주세요.",
     "cites": [
-     "R:R-VAL-DECL",
-     "R:R-TAR-PAYER"
+     "F:f_3bc2000dce",
+     "F:f_2d93587c2a",
+     "F:f_5bf8a74803",
+     "R:R-TAR-PAYER",
+     "R:R-VAL-DECL"
     ]
    }
   ],
   "removed": [],
-  "tokens": 13964,
-  "latencyMs": 11023
+  "tokens": 17698,
+  "latencyMs": 12572
  },
  {
   "changeId": "chg_copper_articles_2026_04",
-  "headline": "동 제품 관세로 추정 $440,325 부담 가능성",
+  "headline": "미국행 주문 4건, 동 관세 추정 $440,325 가능성",
   "whatChanged": [
    {
-    "text": "2026-04-06부터 동 바·선·판·관 등에는 50%, 일부 절연 전선에는 동 무게가 15% 이상이면 25% 관세가 적용될 가능성이 있어요.",
+    "text": "2026-04-06부터 동 바·선·판·관 등은 50%, 일부 절연 전선은 동 무게가 15% 이상이면 25% 관세 대상이에요.",
     "cites": [
      "S:src_proc_11021",
      "S:src_annex_11021"
@@ -98,90 +100,91 @@
    {
     "text": "세율은 동 함량이 아니라 전체 과세가격에 곱해요.",
     "cites": [
-     "S:src_proc_11021",
-     "R:R-TAR-FULLVAL"
+     "S:src_proc_11021"
     ]
    }
   ],
   "impact": [
    {
-    "text": "전체 추정 $440,325 중 우리 부담 가능성이 있는 주문은 SO-0001(추정 $186,000)과 SO-0002(추정 $84,000)예요.",
+    "text": "추정액이 큰 순서는 SO-0001 $186,000(우리 부담), SO-0003 $127,200(고객 부담), SO-0002 $84,000(우리 부담), SO-0008 $43,125(고객 부담)로, 합계는 추정 $440,325예요.",
     "cites": [
      "F:f_8485636d35",
-     "F:f_a8fa39d0dd",
-     "R:R-TAR-PAYER"
-    ]
-   },
-   {
-    "text": "SO-0003(추정 $127,200)과 SO-0008(추정 $43,125)은 고객인 Pinecrest Hyperscale Labs LLC 부담 가능성이 있어요.",
-    "cites": [
      "F:f_3f8a2f5e76",
-     "F:f_c5928b42b9",
-     "R:R-TAR-PAYER"
+     "F:f_a8fa39d0dd",
+     "F:f_c5928b42b9"
     ]
    },
    {
-    "text": "SO-0005 맞춤 전원 하네스는 동 질량이 없어 판단과 금액 추정을 못 했고, 위 합계에 금액이 잡혀 있지 않아요.",
+    "text": "SO-0005 맞춤 전원 하네스는 동 질량이 없어 대상인지 판단하지 못했고, 합계에도 빠져 있어요.",
     "cites": [
-     "F:f_4ea6a62014",
-     "R:R-TAR-GAP"
+     "F:f_4ea6a62014"
     ]
    },
    {
-    "text": "서버 주문 SO-0006·0007·0009는 동 부품이 있어도 완제품 세번이 대상이 아니고, SO-0004는 동 비중 8.1%, SO-0023은 추정 통관일 2026-03-20이 적용 전이라 제외했어요.",
+    "text": "SO-0004 케이블은 동 무게가 8.1%라 제외했고, 서버 주문 SO-0006·0007·0009는 동 부품이 있어도 완제품 세번이 대상이 아니라 제외했어요.",
     "cites": [
+     "X:chg_copper_articles_2026_04:SO-0004",
      "X:chg_copper_articles_2026_04:SO-0006",
      "X:chg_copper_articles_2026_04:SO-0007",
-     "X:chg_copper_articles_2026_04:SO-0009",
-     "X:chg_copper_articles_2026_04:SO-0004",
+     "X:chg_copper_articles_2026_04:SO-0009"
+    ]
+   },
+   {
+    "text": "미국행 동 원재료 PO-0001~0004는 세번이 대상이 아니고, 납품된 SO-0023은 추정 통관일이 시행 전이라 제외했어요.",
+    "cites": [
+     "X:chg_copper_articles_2026_04:PO-0001",
+     "X:chg_copper_articles_2026_04:PO-0002",
+     "X:chg_copper_articles_2026_04:PO-0003",
+     "X:chg_copper_articles_2026_04:PO-0004",
      "X:chg_copper_articles_2026_04:SO-0023"
     ]
    }
   ],
   "nextChecks": [
    {
-    "text": "SO-0005 하네스의 동 질량을 확보해 15% 기준을 넘는지 확인해 주세요.",
-    "cites": [
-     "F:f_4ea6a62014",
-     "R:R-TAR-METAL15"
-    ]
-   },
-   {
-    "text": "단가×수량으로 잡은 과세가격, 추정 통관일, 거래 조건에 따른 부담 주체를 실제 서류로 확인해 주세요.",
+    "text": "SO-0001과 SO-0002는 선적 예정일이 지났는데 미완료 상태라, 실제 선적 여부와 통관일을 먼저 확인해 주세요.",
     "cites": [
      "F:f_8485636d35",
-     "F:f_a8fa39d0dd",
-     "F:f_3f8a2f5e76",
-     "F:f_c5928b42b9",
-     "R:R-VAL-DECL",
-     "R:R-TAR-ENTRY",
-     "R:R-TAR-PAYER"
+     "F:f_a8fa39d0dd"
     ]
    },
    {
-    "text": "대상 주문에 포고령의 더 낮은 세율 조항이 적용될 가능성이 있는지도 확인해 주세요.",
+    "text": "SO-0005 하네스의 동 질량을 받아 15% 이상인지 확인해 주세요.",
     "cites": [
-     "S:src_proc_11021"
+     "F:f_4ea6a62014",
+     "R:R-TAR-METAL15",
+     "R:R-TAR-GAP"
+    ]
+   },
+   {
+    "text": "부담 주체와 금액은 가정에 기댄 값이라, 거래 조건(DDP 여부)·수입자·실제 과세가격을 확인해 주세요.",
+    "cites": [
+     "R:R-TAR-PAYER",
+     "R:R-VAL-DECL",
+     "F:f_8485636d35",
+     "F:f_3f8a2f5e76",
+     "F:f_a8fa39d0dd",
+     "F:f_c5928b42b9"
     ]
    }
   ],
   "removed": [],
-  "tokens": 15543,
-  "latencyMs": 12736
+  "tokens": 19285,
+  "latencyMs": 14259
  },
  {
   "changeId": "chg_ai_chip_2026_11",
-  "headline": "GPU 서버 주문 5건에 수출 라이선스 필요 가능성",
+  "headline": "AI 서버 5건 허가 필요 가능성, 2건은 거부 추정",
   "whatChanged": [
    {
-    "text": "2026-11-19부터 3A090·4A090(3A090.c 제외) 목적지 통제에 싱가포르·말레이시아 등 5개국이 추가됐어요.",
+    "text": "2026-11-19부터 싱가포르·말레이시아 등 5개국이 첨단 AI 칩 목적지 통제에 추가됐어요.",
     "cites": [
-     "S:src_ear_742_6",
-     "S:src_bis_ifr"
+     "S:src_bis_ifr",
+     "S:src_ear_742_6"
     ]
    },
    {
-    "text": "그 밖의 목적지라도 최종 사용자의 본사나 최종 모회사가 D:5 국가·마카오에 있으면 라이선스가 필요해요.",
+    "text": "다른 나라로 보내도 최종 사용자의 본사나 최종 모회사가 D:5 국가·마카오에 있으면 라이선스가 필요해요.",
     "cites": [
      "S:src_ear_744_23",
      "S:src_country_groups"
@@ -190,15 +193,16 @@
   ],
   "impact": [
    {
-    "text": "SO-0012와 SO-0021은 Rheintal Rechenwerk GmbH의 최종 모회사가 중국 소재라 라이선스가 필요할 가능성이 있고, 심사 방향이 거부 추정이라 가장 급해요.",
+    "text": "가장 위험한 건 SO-0012(독일, 01-16 선적)와 SO-0021(일본, 02-03 선적)로, 최종 사용자의 최종 모회사가 중국에 있어 거부 추정 대상일 가능성이 있어요.",
     "cites": [
      "F:f_680f1f5ad8",
      "F:f_7f22581424",
+     "S:src_ear_744_23",
      "R:R-OWN-01"
     ]
    },
    {
-    "text": "SO-0010(싱가포르)과 SO-0019(말레이시아)는 건별 심사, SO-0015(베트남)는 승인 추정 방향으로 라이선스가 필요할 가능성이 있어요.",
+    "text": "SO-0010(싱가포르, 01-14)과 SO-0019(말레이시아, 02-01)는 건별 심사, SO-0015(베트남, 01-25)는 승인 추정이지만 모두 라이선스가 필요할 가능성이 있고, 금액·부담자·지연 일수는 산정되지 않았어요.",
     "cites": [
      "F:f_315d73d6e4",
      "F:f_b2add93763",
@@ -206,63 +210,55 @@
     ]
    },
    {
-    "text": "SO-0018은 Poldervaart Nodeworks B.V.의 지분 정보가 없어 판단을 보류했고, 안전하다고 볼 수 없어요. 금액과 비용 부담 주체는 산정되지 않았어요.",
+    "text": "SO-0018(네덜란드, 01-28)은 지분 정보가 없어 최종 모회사를 확인할 수 없으니 안전하다고 보면 안 돼요.",
     "cites": [
      "F:f_93ab992b58",
      "R:R-OWN-GAP"
     ]
    },
    {
-    "text": "GPU 서버 주문 중 SO-0011은 최종 모회사가 미국이라 제외했고, SO-0006·0009·0014·0017은 목적지와 최종 모회사가 통제 조건에 해당하지 않아 제외했어요.",
+    "text": "SO-0011(싱가포르)은 최종 모회사가 미국이라 5개국 목적지 요건에서 제외했지만, 743.10 보고 요건은 확인해야 해요.",
     "cites": [
      "X:chg_ai_chip_2026_11:SO-0011",
-     "X:chg_ai_chip_2026_11:SO-0006",
-     "X:chg_ai_chip_2026_11:SO-0009",
-     "X:chg_ai_chip_2026_11:SO-0014",
-     "X:chg_ai_chip_2026_11:SO-0017",
      "R:R-DEST-USHQ"
     ]
    }
   ],
   "nextChecks": [
    {
-    "text": "대상 주문의 선적 여부와 라이선스 보유 여부를 먼저 확인하고, 한국에서 조립한 서버에 EAR이 적용된다는 가정과 모회사 추적 방식도 검증해 주세요.",
+    "text": "선적일이 가장 빠른 SO-0010과 SO-0012부터 선적 보류 여부와 라이선스 신청 일정을 확인해 주세요.",
     "cites": [
-     "F:f_680f1f5ad8",
-     "F:f_7f22581424",
      "F:f_315d73d6e4",
-     "F:f_b2add93763",
-     "F:f_d536ad73dc",
-     "R:R-EAR-SCOPE",
-     "R:R-OWN-01"
+     "F:f_680f1f5ad8"
     ]
    },
    {
-    "text": "SO-0018의 지분 구조를 확보하고, SO-0011은 743.10 보고 요건을 확인해 주세요.",
+    "text": "한국에서 조립한 서버가 EAR 적용 대상이라는 가정과, SO-0012·SO-0021의 지분 구조를 확인해 주세요.",
+    "cites": [
+     "R:R-EAR-SCOPE",
+     "R:R-OWN-01",
+     "F:f_680f1f5ad8",
+     "F:f_7f22581424"
+    ]
+   },
+   {
+    "text": "Poldervaart Nodeworks B.V.의 지분 자료를 받아 SO-0018을 다시 판정해 주세요.",
     "cites": [
      "F:f_93ab992b58",
-     "X:chg_ai_chip_2026_11:SO-0011"
-    ]
-   },
-   {
-    "text": "D그룹 통제의 목적지 목록에는 AE만 적혀 있으니, SO-0015의 베트남이 해당 국가그룹에 속하는지 원문으로 확인해 주세요.",
-    "cites": [
-     "F:f_d536ad73dc",
-     "S:src_country_groups",
-     "S:src_ear_742_6"
+     "R:R-OWN-GAP"
     ]
    }
   ],
   "removed": [],
-  "tokens": 14254,
-  "latencyMs": 13146
+  "tokens": 18202,
+  "latencyMs": 16312
  },
  {
   "changeId": "chg_listing_sim",
-  "headline": "[가상] 빌릿 발주 2건과 공급처 2곳, 제재 검토 필요",
+  "headline": "동 빌릿 발주 2건, 제재 대상 거래 가능성",
   "whatChanged": [
    {
-    "text": "데모용 가상 변경으로, SIMULATED SDN 목록에 Jinhai Tonglian Copper Industry Co., Ltd.(CN)와 Volkhov Meridian Trading House(RU)가 2027-01-01자로 신규 등재됐어요.",
+    "text": "2027-01-01자 가상 제재 목록에 Jinhai Tonglian Copper Industry Co., Ltd.와 Volkhov Meridian Trading House 2곳이 새로 올랐어요(데모용).",
     "cites": [
      "S:src_ofac_401",
      "S:src_seed"
@@ -271,7 +267,7 @@
   ],
   "impact": [
    {
-    "text": "무산소동 빌릿 발주 PO-0003과 PO-0006은 거래 상대 Jinhai Tonglian Copper Co. Ltd.가 등재명과 일치 점수 0.92로 나와, 제재 대상과 연결됐을 가능성이 있어요.",
+    "text": "미선적 발주 PO-0003(01-09 선적, 미국행)과 PO-0006(01-13 선적, 한국행)은 판매자 Jinhai Tonglian Copper Co. Ltd.가 등재 대상과 일치할 가능성이 있어요(점수 0.92).",
     "cites": [
      "F:f_0e3e31daf1",
      "F:f_6a67a944fd",
@@ -279,112 +275,171 @@
     ]
    },
    {
-    "text": "전원 분배 보드, 광섬유 심선, 버스바 절연 지지대를 공급하는 Meridian Fjordlink Components B.V.도 두 대상의 지분이 30%와 25%로 합계 55%라서 제재 대상으로 볼 가능성이 있고, Volkhov Meridian Trading House 자체도 일치 점수 1.00이에요.",
+    "text": "공급처 Meridian Fjordlink Components B.V.도 Volkhov 30%와 Jinhai 25%를 합쳐 55% 소유라 제재 대상으로 볼 가능성이 있고, 전원 분배 보드·광섬유 심선·버스바 절연 지지대를 공급해요.",
     "cites": [
      "F:f_d74c38378d",
-     "F:f_3bd4a2daa5",
      "R:R-OWN-50"
     ]
    },
    {
-    "text": "금액 추정치와 비용 부담자는 산정되지 않았으니, 합계 0을 영향이 없다는 뜻으로 보면 안 돼요.",
+    "text": "금액, 비용 부담자, 지연 일수는 산정되지 않았으니 합계 0을 손실 없음으로 보면 안 돼요.",
     "cites": [
      "F:f_0e3e31daf1",
      "F:f_6a67a944fd",
-     "F:f_4888c21621",
-     "F:f_d74c38378d",
-     "F:f_3bd4a2daa5"
+     "F:f_d74c38378d"
     ]
    },
    {
-    "text": "품목이 비슷해 보이는 PO-0004를 비롯해 PO-0001, PO-0002, PO-0005와 SO-0001~SO-0024는 거래 상대가 등재 대상과 연결되지 않아 제외했어요.",
+    "text": "Andes Cobrizo의 PO-0001·0002·0004·0005와 Poldervaart의 SO-0018·0024는 이름이 일치하지 않아 영향 건에서 빠졌지만, 지분 정보가 없어 안전하다고 확인된 건 아니에요.",
     "cites": [
-     "X:chg_listing_sim:PO-0004",
      "X:chg_listing_sim:PO-0001",
      "X:chg_listing_sim:PO-0002",
+     "X:chg_listing_sim:PO-0004",
      "X:chg_listing_sim:PO-0005",
-     "X:chg_listing_sim:SO-0001",
-     "X:chg_listing_sim:SO-0002",
-     "X:chg_listing_sim:SO-0003",
-     "X:chg_listing_sim:SO-0004",
-     "X:chg_listing_sim:SO-0005",
-     "X:chg_listing_sim:SO-0006",
-     "X:chg_listing_sim:SO-0007",
-     "X:chg_listing_sim:SO-0008",
-     "X:chg_listing_sim:SO-0009",
-     "X:chg_listing_sim:SO-0010",
-     "X:chg_listing_sim:SO-0011",
-     "X:chg_listing_sim:SO-0012",
-     "X:chg_listing_sim:SO-0013",
-     "X:chg_listing_sim:SO-0014",
-     "X:chg_listing_sim:SO-0015",
-     "X:chg_listing_sim:SO-0016",
-     "X:chg_listing_sim:SO-0017",
      "X:chg_listing_sim:SO-0018",
-     "X:chg_listing_sim:SO-0019",
-     "X:chg_listing_sim:SO-0020",
-     "X:chg_listing_sim:SO-0021",
-     "X:chg_listing_sim:SO-0022",
-     "X:chg_listing_sim:SO-0023",
-     "X:chg_listing_sim:SO-0024"
+     "X:chg_listing_sim:SO-0024",
+     "R:R-OWN-GAP"
     ]
    }
   ],
   "nextChecks": [
    {
-    "text": "Jinhai 거래처와 등재 대상이 같은 회사인지 국가와 주소로 확인하고, 확인 전에는 PO-0003과 PO-0006의 진행 여부를 검토해 주세요.",
+    "text": "PO-0003과 PO-0006의 선적·대금 진행을 보류할지 먼저 검토하고, Jinhai의 법인명·주소·국가가 등재 항목과 같은지 사람이 확인해 주세요.",
     "cites": [
-     "F:f_4888c21621",
      "F:f_0e3e31daf1",
      "F:f_6a67a944fd",
-     "R:R-SCR-ADDR"
-    ]
-   },
-   {
-    "text": "Meridian Fjordlink의 지분 30%와 25%를 증빙으로 확인하고, 이 공급처와 진행 중인 거래가 있는지도 살펴봐 주세요.",
-    "cites": [
-     "F:f_d74c38378d",
-     "R:R-OWN-50"
-    ]
-   },
-   {
-    "text": "이름 비교와 국가 불일치 처리에는 개발 가정 규칙이 쓰였으니, Volkhov를 포함한 일치 결과를 사람이 확정해 주세요.",
-    "cites": [
-     "F:f_3bd4a2daa5",
+     "F:f_4888c21621",
      "R:R-SCR-COMMON",
      "R:R-SCR-ADDR"
+    ]
+   },
+   {
+    "text": "Volkhov의 동일성과 Meridian Fjordlink의 지분율을 확인하고, 이 공급처에 걸린 발주가 있는지도 조회해 주세요.",
+    "cites": [
+     "F:f_3bd4a2daa5",
+     "F:f_d74c38378d"
+    ]
+   },
+   {
+    "text": "Andes Cobrizo와 Poldervaart의 지분 정보를 확보해 50% 기준을 다시 확인해 주세요.",
+    "cites": [
+     "X:chg_listing_sim:PO-0001",
+     "X:chg_listing_sim:PO-0004",
+     "X:chg_listing_sim:PO-0005",
+     "X:chg_listing_sim:SO-0018",
+     "X:chg_listing_sim:SO-0024",
+     "R:R-OWN-50",
+     "R:R-OWN-GAP"
     ]
    }
   ],
   "removed": [],
-  "tokens": 14159,
-  "latencyMs": 16094
+  "tokens": 18702,
+  "latencyMs": 13888
  },
  {
-  "changeId": "chg_ecma_watch",
-  "headline": "수출통제 현대화법, 지금은 관찰 대상이에요",
+  "changeId": "chg_supply_packaging_sim",
+  "headline": "가속기 서버 주문 5건, 최대 20일 지연 가능성",
   "whatChanged": [
    {
-    "text": "미국 의회의 Export Controls Modernization Act of 2026(S. 6088)은 양원 통과본을 원문으로 확인했어요.",
+    "text": "가상 공급처 통지로, 2차 공급처 Taoyu Arcfield Packaging의 2.5D 칩 패키지 물량이 2026-11-05부터 2027-01-31까지 30% 줄어요.",
     "cites": [
-     "S:src_s6088"
-    ]
-   },
-   {
-    "text": "발효는 보도만 있고 1차 출처로 확인하지 못해서 관찰(WATCH) 상태예요.",
-    "cites": [
-     "S:src_s6088"
+     "S:src_seed"
     ]
    }
   ],
   "impact": [
    {
-    "text": "발효를 확인하지 못해 영향 계산에서 제외했어요.",
+    "text": "지연이 긴 순서로 SO-0009(Northvale) 20일, SO-0019(Kestrel Ridge) 19일, SO-0017(Kansai Mirai) 11일, SO-0018(Poldervaart) 5일, SO-0021(Kansai Mirai) 1일 늦어질 가능성이 있어요.",
+    "cites": [
+     "F:f_614034bd12",
+     "F:f_ca04619f7c",
+     "F:f_ab30dff5f7",
+     "F:f_705d9a2982",
+     "F:f_f8854d8041"
+    ]
+   },
+   {
+    "text": "5건의 금액 추정과 비용 부담자는 산출되지 않았으니, 비용이 없다고 보면 안 돼요.",
+    "cites": [
+     "F:f_614034bd12",
+     "F:f_ca04619f7c",
+     "F:f_ab30dff5f7",
+     "F:f_705d9a2982",
+     "F:f_f8854d8041"
+    ]
+   },
+   {
+    "text": "같은 가속기 서버 주문인 SO-0006, SO-0010, SO-0011, SO-0012, SO-0014, SO-0015는 필요일에 맞춰 부품을 확보할 수 있어 제외했어요.",
+    "cites": [
+     "X:chg_supply_packaging_sim:SO-0006",
+     "X:chg_supply_packaging_sim:SO-0010",
+     "X:chg_supply_packaging_sim:SO-0011",
+     "X:chg_supply_packaging_sim:SO-0012",
+     "X:chg_supply_packaging_sim:SO-0014",
+     "X:chg_supply_packaging_sim:SO-0015"
+    ]
+   }
+  ],
+  "nextChecks": [
+   {
+    "text": "5건 모두 신뢰도가 0.6이라, 입고 일정과 감축·배정·선적 5일 전 확보 가정이 실제와 맞는지 확인해 주세요.",
+    "cites": [
+     "F:f_614034bd12",
+     "F:f_ca04619f7c",
+     "F:f_ab30dff5f7",
+     "F:f_705d9a2982",
+     "F:f_f8854d8041",
+     "R:R-SUP-LAG",
+     "R:R-SUP-CUT",
+     "R:R-SUP-FIFO",
+     "R:R-SUP-BUILD"
+    ]
+   },
+   {
+    "text": "고객 등급·위약 조건에 따른 배정 순서와 대체 공급처, 안전 재고는 반영되거나 확인된 게 없으니 따로 확인해 주세요.",
+    "cites": [
+     "S:src_seed"
+    ]
+   },
+   {
+    "text": "지연 가능성이 있는 5건은 계약상 납기와 지연 책임 조항을 확인해 주세요.",
+    "cites": [
+     "F:f_614034bd12",
+     "F:f_ca04619f7c",
+     "F:f_ab30dff5f7",
+     "F:f_705d9a2982",
+     "F:f_f8854d8041"
+    ]
+   }
+  ],
+  "removed": [
+   {
+    "text": "납기 70일이 지난 입고분부터 닿아서, 우리 주문에는 2027-01-14 입고분부터 영향이 있을 가능성이 있어요.",
+    "why": "인용한 근거에 없는 값: 2027-01-14"
+   }
+  ],
+  "tokens": 17650,
+  "latencyMs": 11044
+ },
+ {
+  "changeId": "chg_ecma_watch",
+  "headline": "수출통제 현대화법안, 지금은 지켜보는 단계예요",
+  "whatChanged": [
+   {
+    "text": "미국 의회의 Export Controls Modernization Act of 2026(S. 6088) 양원 통과본을 원문으로 확인했어요.",
+    "cites": [
+     "S:src_s6088"
+    ]
+   },
+   {
+    "text": "발효는 보도만 있고 1차 출처로는 확인하지 못했어요.",
     "cites": [
      "S:src_s6088"
     ]
    }
   ],
+  "impact": [],
   "nextChecks": [
    {
     "text": "발효일과 Public Law 번호를 1차 출처에서 확인해 주세요.",
@@ -393,7 +448,7 @@
     ]
    },
    {
-    "text": "통과본에서 읽은 범위에는 ultimate parent company의 지분율 정의가 없었으니, 전체 원문과 관련 규정에 기준이 있는지 확인해 주세요.",
+    "text": "통과본에서 읽은 범위에는 ultimate parent company의 지분율 정의가 없으니, 다른 조항이나 관련 규정에 기준이 있는지 확인해 주세요.",
     "cites": [
      "S:src_s6088"
     ]
@@ -401,11 +456,15 @@
   ],
   "removed": [
    {
-    "text": "현재 추정 영향액은 0달러이고 확인된 대상 주문은 없지만, 영향이 없다는 뜻은 아니에요.",
+    "text": "발효를 확인하지 못해 영향 계산에서 뺐고, 현재 추정 합계는 0달러이며 잡힌 영향 항목은 없어요.",
+    "why": "인용한 근거에 없는 값: 0"
+   },
+   {
+    "text": "이 0달러는 영향이 없다는 판단이 아니니, 발효가 확인되면 다시 검토해야 할 가능성이 있어요.",
     "why": "인용한 근거에 없는 값: 0"
    }
   ],
-  "tokens": 2445,
-  "latencyMs": 4607
+  "tokens": 2500,
+  "latencyMs": 4687
  }
 ]

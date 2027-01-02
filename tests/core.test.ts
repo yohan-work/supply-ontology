@@ -60,6 +60,10 @@ describe("citation guard", () => {
 describe("agent tools", () => {
   const r = impact("chg_ai_chip_2026_11"), w: World = { graph: world().graph, changes, findings: r.findings, exclusions: r.exclusions, sources: loadSources(), rules, sourceText: () => "abc" };
   it("registers what it returns as evidence", () => { const seen = new Map<string, string>(); runTool(w, { tool: "get_findings", id: "SO-0012" }, seen); expect([...seen.keys()].some((k) => k.startsWith("F:"))).toBe(true); expect(seen.has("R:R-OWN-01")).toBe(true); });
+  it("a finding carries who and where, and an end date is given as the last day", () => {
+    const seen = new Map<string, string>(); runTool(w, { tool: "get_findings", id: "SO-0012" }, seen); expect([...seen].find(([k]) => k.startsWith("F:"))![1]).toMatch(/"destination":"독일"/);
+    const c = JSON.stringify(runTool(w, { tool: "get_change", change_id: "chg_supply_packaging_sim" }, seen)); expect(c).toContain('"last_day":"2027-01-31"'); expect(c).not.toContain("effective_to");
+  });
   it("recorded answers and summaries pass the guard as it is now", () => {
     const all = changes.filter((c) => c.kind !== "WATCH").map((c) => impact(c.id)), full: World = { ...w, findings: all.flatMap((x) => x.findings), exclusions: all.flatMap((x) => x.exclusions), sourceText: (id) => { try { return readSourceText(id); } catch { return null; } } };
     const read = <T,>(f: string) => JSON.parse(readFileSync(`fixtures/agent/${f}.json`, "utf8")) as T;

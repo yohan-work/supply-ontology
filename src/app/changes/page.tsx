@@ -7,7 +7,7 @@ import { usd } from "../../ui/tokens.ts";
 export default function Changes() {
   const { changes, findings, exclusions, candidates, asOf, statusOf } = useApp();
   return <div className="page">
-    <h1>변경 피드</h1><p className="lead">규정 변경마다 닿은 주문과, 확인했지만 빠진 주문을 함께 보여 줘요.</p>
+    <h1>변경 피드</h1><p className="lead">규정이나 공급이 바뀔 때마다 닿은 주문과, 확인했지만 빠진 주문을 함께 보여 줘요.</p>
     <HTMLTable interactive className="wide feed"><thead><tr><th>변경</th><th>시행일</th><th>상태</th><th className="n">영향</th><th className="n">제외</th><th className="n">추정 관세</th><th className="n">검토 전</th></tr></thead>
       <tbody>{changes.map((c) => {
         const f = findings.filter((x) => x.changeId === c.id), sum = f.reduce((a, x) => a + (x.estimateUsd ?? 0), 0), watch = c.kind === "WATCH";

@@ -43,7 +43,11 @@ export function buildOntology(changes: Change[], read: Read = readSeed, lookup?:
     const id = put({ id: `co_${p.code}`, type: "Company", name: p.name!, systems: [`ERP:${p.code}`], props: { role: p.role, country: p.country, registration_no: p.registration_no, address: p.address, ownership_status: "NOT_COLLECTED" } });
     byReg.set(p.registration_no!, id); link("LOCATED_IN", id, `cty_${p.country}`);
   }
-  for (const x of read("erp/supply")) link("SUPPLIED_BY", x.item_no!, `co_${x.vendor_code}`, { share_pct: Number(x.share_pct), lead_time_days: Number(x.lead_time_days) });
+  const plan = read("erp/supply_plan");
+  for (const x of read("erp/supply")) {
+    const due = plan.filter((r) => r.item_no === x.item_no && r.vendor_code === x.vendor_code).map((r) => ({ on: r.due_date!, qty: Number(r.qty), on_hand: r.status === "ON_HAND" }));
+    link("SUPPLIED_BY", x.item_no!, `co_${x.vendor_code}`, { share_pct: Number(x.share_pct), lead_time_days: Number(x.lead_time_days), ...(due.length && { plan: due }) });
+  }
   for (const o of read("erp/orders")) {
     const id = put({ id: o.order_no!, type: "Order", name: o.order_no!, systems: [`ERP:${o.order_no}`], props: { direction: o.direction, qty: Number(o.qty), unit_price_usd: Number(o.unit_price_usd), incoterm: o.incoterm, ship_to: o.ship_to, ship_date: o.ship_date, transit_days: Number(o.transit_days), status: o.status } });
     link("OF_PRODUCT", id, o.item_no!); link("BUYER", id, `co_${o.buyer}`); link("SELLER", id, `co_${o.seller}`); link("END_USER", id, `co_${o.end_user}`); link("SHIPS_TO", id, `cty_${o.ship_to}`);
@@ -90,6 +94,7 @@ export function buildOntology(changes: Change[], read: Read = readSeed, lookup?:
       link("CREATES", c.id, m.id, {}, { sourceId: m.source_id });
       for (const e of [...nodes.values()].filter((x) => x.type === "ECCN" && m.eccn_prefixes.some((p) => x.name.startsWith(p)))) link("TARGETS", m.id, e.id, {}, { sourceId: m.source_id, validFrom: m.effective_from });
     }
+    if (c.supply) link("CUTS_SUPPLY", c.id, c.supply.item_no, { cut_pct: c.supply.cut_pct }, { validFrom: c.supply.effective_from, validTo: c.supply.effective_to });
     for (const l of c.listed) { put({ id: l.id, type: "ListedParty", name: l.name, origin: l.origin, props: { list: l.list_name, country: l.country } }); link("CREATES", c.id, l.id); }
   }
   for (const e of edges.values()) if (!nodes.has(e.from) || !nodes.has(e.to)) throw new Error(`Dangling edge ${e.id}`);

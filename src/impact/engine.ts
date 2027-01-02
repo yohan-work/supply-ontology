@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import type { Graph } from "../ontology/graph.ts";
-import type { Change, Exclusion, Finding, ImpactResult, OntNode } from "../ontology/types.ts";
+import type { Change, Exclusion, Finding, ImpactResult, OntNode, SupplyMeasure } from "../ontology/types.ts";
 import type { RuleBook } from "../rules/rules.ts";
+import { addDays, daysBetween, supplyImpact } from "./supply.ts";
 import { screen } from "../screening/match.ts";
 
-const day = (iso: string, add: number) => new Date(Date.parse(iso + "T00:00:00Z") + add * 864e5).toISOString().slice(0, 10);
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 /** Picks the Korean particle that fits the last syllable, e.g. josa("싱가포르", "이", "가"). */
 export const josa = (w: string, withFinal: string, without: string) => {
@@ -34,14 +34,30 @@ export function runImpact(g: Graph, change: Change, rules: RuleBook): ImpactResu
   if (change.tariffs.length) for (const o of orders) tariff(o);
   if (change.controls.length) for (const o of orders) control(o);
   if (change.listed.length) listing();
+  if (change.supply) supply(change.supply);
   findings.sort((a, b) => a.affectedId.localeCompare(b.affectedId));
   return { findings, exclusions, scanned: orders.length };
+
+  function supply(m: SupplyMeasure) {
+    const used = ["R-SUP-LAG", "R-SUP-CUT", "R-SUP-FIFO", "R-SUP-BUILD"], n = (x: number) => x.toLocaleString("en-US");
+    const why = { NOT_SALE: "판매 주문이 아님", ALREADY_DELIVERED: "이미 인도한 주문", NO_CUT_PART: `${josa(g.get(m.item_no).name, "이", "가")} 들어가지 않는 품목` };
+    for (const [id, r] of supplyImpact(g, m, rules)) {
+      const base = { affectedId: id, affectedType: "Order" as const, title: g.get(id).name, estimateUsd: null, formula: null, payer: null, sources: change.source_ids, measureId: m.id };
+      if (r.kind === "OUT") skip(id, r.code, why[r.code], []);
+      else if (r.kind === "COVERED") skip(id, "SUPPLY_COVERED", r.at > r.needBy ? `${r.part.name} ${n(r.need)}개는 축소 전 계획에서도 필요일 ${r.needBy}보다 늦은 ${r.at}에 채워짐. 이번 축소로 더 늦어지지는 않음` : `${r.part.name} ${n(r.need)}개를 필요일 ${r.needBy}에 맞춰 확보할 수 있음`, used);
+      else if (r.kind === "GAP") add({ ...base, kind: "DATA_GAP", path: [change.id, ...r.path], rules: ["R-SUP-GAP"], reason: r.missing === "PLAN" ? `${r.part.name}의 입고 계획이 없거나 모자라 지연 여부를 계산할 수 없음` : `${r.part.name}의 납기 정보가 없어 물량 축소가 언제 닿는지 알 수 없음` });
+      else {
+        const late = r.after && daysBetween(r.needBy, r.after), already = daysBetween(r.needBy, r.before), ship = String(g.get(id).props.ship_date);
+        add({ ...base, kind: "DELAY", path: [change.id, ...r.path], rules: used, reason: `${r.part.name} ${n(r.need)}개가 ${r.needBy}까지 필요하지만 ${r.firstCut} 입고분부터 물량이 줄어 ${late ? `${r.after}에야 채워짐. 선적일이 ${ship}에서 ${addDays(ship, late)}까지 ${late}일 늦어질 가능성${already ? `. 그중 ${already}일은 축소 전 계획에서도 늦음` : ""}` : "지금 입고 계획으로는 채울 수 없음. 새 선적일을 정할 수 없음"}.` });
+      }
+    }
+  }
 
   function tariff(o: OntNode) {
     if (s(o, "ship_to") !== "US") return skip(o.id, "NOT_US_IMPORT", "미국 수입이 아님", []);
     const item = g.get(g.one(o.id, "OF_PRODUCT")!);
     const hs = g.one(item.id, "CLASSIFIED_AS");
-    const entry = day(s(o, "ship_date"), num(o, "transit_days") ?? 0);
+    const entry = addDays(s(o, "ship_date"), num(o, "transit_days") ?? 0);
     if (!hs) return add({ kind: "DATA_GAP", affectedId: o.id, affectedType: "Order", title: o.name, reason: `${item.name}의 HTS 분류가 없음`, estimateUsd: null, formula: null, payer: null, path: [change.id, item.id, o.id], rules: ["R-TAR-GAP"], sources: ["src_seed"], measureId: null });
     const code = g.get(hs).name;
     const covered = change.tariffs.filter((t) => t.hs_prefixes.some((h) => code === h || code.startsWith(h + ".") || code.replace(/\./g, "").startsWith(h.replace(/\./g, ""))));

@@ -10,8 +10,8 @@ export const OUTCOMES = ["CLEARED", "ISSUE_CONFIRMED", "NO_REPLY"] as const;
 export const ROLES = ["ANALYST", "APPROVER"] as const;
 export type Role = (typeof ROLES)[number];
 export type Actor = Role | "AGENT" | "SYSTEM";
-/** Findings that stop a shipment until someone clears them. A duty, or data missing only for a duty, does not. */
-export const blocks = (f: Finding) => f.kind === "LICENSE" || f.kind === "SCREENING_HIT" || (f.kind === "DATA_GAP" && !f.rules.includes("R-TAR-GAP"));
+/** Findings that stop a shipment until someone clears them. A duty, a late part, or data missing only for those, does not. */
+export const blocks = (f: Finding) => f.kind === "LICENSE" || f.kind === "SCREENING_HIT" || (f.kind === "DATA_GAP" && !f.rules.includes("R-TAR-GAP") && !f.rules.includes("R-SUP-GAP"));
 
 export const ParamsSchema = z.object({ team: z.enum(TEAMS), message: z.string().trim().min(5, "내용을 5자 이상 적어 주세요.").max(1000) });
 export type Params = z.infer<typeof ParamsSchema>;
@@ -106,6 +106,12 @@ export function blocker(c: Ctx, actions: Map<string, ActionRecord>, type: Action
 }
 export const allowed = (c: Ctx, actions: Map<string, ActionRecord>, targetId: string) => ACTION_TYPES.filter((t) => !blocker(c, actions, t, targetId));
 export const basisFor = (c: Ctx, type: ActionType, targetId: string): Basis[] => liveFindings(c, targetId).filter((f) => type === "REQUEST_CONFIRMATION" || blocks(f)).map((f) => ({ findingId: f.id, reason: f.reason }));
+
+/** Agent drafts worth storing. A new basis gives a new id, so an open action of the same kind is matched by target too. */
+export function freshDrafts(events: ActionEvent[], drafts: ActionEvent[]): ActionEvent[] {
+  const have = project(events), open = new Set([...have.values()].filter((a) => OPEN.includes(a.status)).map((a) => `${a.targetId}|${a.type}`));
+  return drafts.filter((d) => d.kind === "PROPOSED" && !have.has(d.actionId) && !open.has(`${d.targetId}|${d.type}`));
+}
 
 const WHO: Record<Command["do"], Role> = { PROPOSE: "ANALYST", CANCEL: "ANALYST", COMPLETE: "ANALYST", RETRY: "ANALYST", APPROVE: "APPROVER", REJECT: "APPROVER" };
 export type Decision = { ok: true; event: ActionEvent | null; actionId: string } | { ok: false; error: string };

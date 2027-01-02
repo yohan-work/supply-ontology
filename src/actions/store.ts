@@ -5,7 +5,7 @@ import { notion } from "../connectors/notion.ts";
 import { builtin, type Connector, type WorkItem } from "../connectors/types.ts";
 import { loadGraph, listReviews, pool } from "../ontology/db.ts";
 import { ACTION_LABEL } from "./labels.ts";
-import { decide, project, type ActionEvent, type ActionRecord, type CommandSchema, type Ctx, type Role } from "./model.ts";
+import { decide, freshDrafts, project, type ActionEvent, type ActionRecord, type CommandSchema, type Ctx, type Role } from "./model.ts";
 
 export function connector(): Connector {
   const t = process.env.NOTION_TOKEN, d = process.env.NOTION_DATA_SOURCE_ID;
@@ -55,7 +55,7 @@ export async function sync(via: Connector = connector()): Promise<number> {
     return { events: fresh.map((r): ActionEvent => ({ actionId: r.actionId, at, actor: "SYSTEM", kind: "COMPLETED", outcome: r.outcome, note: r.note })), value: fresh.length };
   });
 }
-/** Stores agent drafts as proposals. Drafts that no longer pass, or repeat an open action, are skipped. */
+/** Stores agent drafts as proposals. Drafts already stored, or that repeat an open action, are skipped. */
 export async function saveDrafts(drafts: ActionEvent[]): Promise<number> {
-  return append((events) => { const have = project(events), fresh = drafts.filter((d) => !have.has(d.actionId)); return { events: fresh, value: fresh.length }; });
+  return append((events) => { const fresh = freshDrafts(events, drafts); return { events: fresh, value: fresh.length }; });
 }

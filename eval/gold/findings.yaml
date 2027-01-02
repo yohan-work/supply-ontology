@@ -11,6 +11,11 @@ chg_ai_chip_2026_11:
   hit: { SO-0010: null, SO-0012: null, SO-0015: null, SO-0019: null, SO-0021: null }
   gap: [SO-0018]
   miss: [SO-0006, SO-0009, SO-0011, SO-0014, SO-0016, SO-0017, SO-0022]
+# Delays worked out by hand from the supply plan: SO-0017 11 days, SO-0019 19, SO-0018 5, SO-0021 1, SO-0009 20.
+chg_supply_packaging_sim:
+  hit: { SO-0009: null, SO-0017: null, SO-0018: null, SO-0019: null, SO-0021: null }
+  gap: []
+  miss: [SO-0006, SO-0010, SO-0011, SO-0012, SO-0014, SO-0015, SO-0007, SO-0001, PO-0001]
 chg_listing_sim:
   hit: { PO-0003: null, PO-0006: null, co_S01: null, co_S07: null, co_RU-VM-3004: null }
   gap: []

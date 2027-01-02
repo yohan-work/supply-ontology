@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeHold, allowed, blocker, CommandSchema, decide, project, uncleared, type ActionEvent, type Command, type Ctx, type Role } from "../src/actions/model.ts";
+import { activeHold, allowed, blocker, CommandSchema, decide, freshDrafts, project, uncleared, type ActionEvent, type Command, type Ctx, type Role } from "../src/actions/model.ts";
 import { workItem } from "../src/actions/store.ts";
 import { vet } from "../src/agent/actions.ts";
 import { notion, PROP } from "../src/connectors/notion.ts";
@@ -68,6 +68,11 @@ describe("action policy", () => {
 });
 
 describe("agent drafts", () => {
+  it("does not store a second draft when only the basis of an open one changed", () => {
+    const draft = (actionId: string, reason: string): ActionEvent => ({ actionId, at: "", actor: "AGENT", kind: "PROPOSED", type: "REQUEST_CONFIRMATION", targetId: "SO-0018", params, basis: [{ findingId: "f", reason }], cites: [] });
+    const old = draft("g_old", "a"), next = draft("g_new", "b"); expect(freshDrafts([], [next])).toEqual([next]); expect(freshDrafts([old], [next])).toEqual([]);
+    expect(freshDrafts([old, { actionId: "g_old", at: "", actor: "APPROVER", kind: "REJECTED", note: "" }], [old, next])).toEqual([next]);
+  });
   const f = findings.find((x) => x.affectedId === "SO-0021")!, ok = { target_id: "SO-0021", action: "HOLD_SHIPMENT" as const, team: "물류" as const, message: "지분 확인이 끝날 때까지 멈춰 주세요.", cites: [`F:${f.id}`] };
   it.each([
     ["a duty-only order on hold", { ...ok, target_id: "PO-0001" }, "쓸 수 없는"], ["an unknown order", { ...ok, target_id: "SO-9999" }, "쓸 수 없는"], ["a release", { ...ok, action: "RELEASE_HOLD" as const }, "쓸 수 없는"],

@@ -7,7 +7,7 @@ import { Empty, KindTag, Obj, RuleChip, SourceLink, StatusTag, useApp } from "..
 import { ActionPanel } from "../../ui/action-panel.tsx";
 import { REASONS, usd } from "../../ui/tokens.ts";
 
-const RANK = { LICENSE: 0, SCREENING_HIT: 0, DATA_GAP: 2, COST: 1 };
+const RANK = { LICENSE: 0, SCREENING_HIT: 0, DATA_GAP: 2, COST: 1, DELAY: 1 };
 export default function Queue() {
   const app = useApp(), [all, setAll] = useState(false), [cur, setCur] = useState<string | null>(null), [form, setForm] = useState<"EDITED" | "REJECTED" | null>(null);
   const [reason, setReason] = useState(""), [note, setNote] = useState(""), [err, setErr] = useState(""), sel = useRef<HTMLSelectElement>(null);

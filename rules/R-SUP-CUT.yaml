@@ -1,0 +1,8 @@
+code: R-SUP-CUT
+statement: "축소 기간에 닿는 입고는 축소율 × 공급 비중만큼 똑같이 줄고, 이미 가진 재고는 줄지 않는다"
+rationale: "공급처가 고객별로 다르게 배정하면 달라진다. 소수점 아래는 버린다."
+author_type: DEV_ASSUMPTION
+confidence: 0.65
+source_ids: []
+params: {}
+review_after: 2027-06-30

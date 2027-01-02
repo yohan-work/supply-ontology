@@ -60,18 +60,26 @@ export const ListedPartySchema = z.object({
 });
 export type ListedParty = z.infer<typeof ListedPartySchema>;
 
+/** A supplier at any tier delivers less of one item. `effective_to` is exclusive. */
+export const SupplyMeasureSchema = z.object({
+  id: z.string(), label: z.string(), item_no: z.string(), vendor_code: z.string(), cut_pct: z.number().gt(0).max(100),
+  effective_from: z.string(), effective_to: z.string().nullable(),
+});
+export type SupplyMeasure = z.infer<typeof SupplyMeasureSchema>;
+
 export const ChangeSchema = z.object({
-  id: z.string(), title: z.string(), authority: z.string(), kind: z.enum(["TARIFF", "CONTROL", "LIST", "WATCH"]),
+  id: z.string(), title: z.string(), authority: z.string(), kind: z.enum(["TARIFF", "CONTROL", "LIST", "SUPPLY", "WATCH"]),
   published_at: z.string(), effective_at: z.string().nullable(), source_ids: z.array(z.string()),
   origin: OriginSchema, summary: z.string(),
   tariffs: z.array(TariffMeasureSchema).default([]),
   controls: z.array(ControlMeasureSchema).default([]),
   listed: z.array(ListedPartySchema).default([]),
+  supply: SupplyMeasureSchema.nullable().default(null),
   gaps: z.array(z.string()).default([]),
 });
 export type Change = z.infer<typeof ChangeSchema>;
 
-export type ImpactKind = "COST" | "LICENSE" | "SCREENING_HIT" | "DATA_GAP";
+export type ImpactKind = "COST" | "LICENSE" | "SCREENING_HIT" | "DELAY" | "DATA_GAP";
 export interface Finding {
   id: string; changeId: string; kind: ImpactKind; affectedId: string; affectedType: "Order" | "Company";
   title: string; reason: string; estimateUsd: number | null; formula: string | null; payer: string | null;
