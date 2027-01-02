@@ -71,7 +71,7 @@ describe("agent drafts", () => {
   const f = findings.find((x) => x.affectedId === "SO-0021")!, ok = { target_id: "SO-0021", action: "HOLD_SHIPMENT" as const, team: "물류" as const, message: "지분 확인이 끝날 때까지 멈춰 주세요.", cites: [`F:${f.id}`] };
   it.each([
     ["a duty-only order on hold", { ...ok, target_id: "PO-0001" }, "쓸 수 없는"], ["an unknown order", { ...ok, target_id: "SO-9999" }, "쓸 수 없는"], ["a release", { ...ok, action: "RELEASE_HOLD" as const }, "쓸 수 없는"],
-    ["a legal verdict", { ...ok, message: "라이선스가 필요 없어요. 진행하세요." }, "법적 결론"], ["a made-up source", { ...ok, cites: ["F:f_0"] }, "조회하지 않은"], ["a made-up amount", { ...ok, message: "추정액 $999,999를 확인해 주세요." }, "근거에 없는 숫자"],
+    ["a legal verdict", { ...ok, message: "라이선스가 필요 없어요. 진행하세요." }, "법적 결론"], ["a made-up source", { ...ok, cites: ["F:f_0"] }, "조회하지 않은"], ["a made-up amount", { ...ok, message: "추정액 $999,999를 확인해 주세요." }, "근거에 없는 값"],
   ])("drops %s", (_, d, why) => { const r = vet(ctx(), [d], ""); expect(r.drafts).toEqual([]); expect(r.dropped[0]!.why).toContain(why); });
   it("only proposes, and repeats get the same id", () => {
     const a = vet(ctx(), [ok, ok], "1"), b = vet(ctx(), [ok], "2"); expect(a.drafts).toHaveLength(1); expect(a.dropped).toHaveLength(1);

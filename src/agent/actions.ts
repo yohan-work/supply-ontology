@@ -22,7 +22,8 @@ export function vet(ctx: Ctx, raw: RawDraft[], at: string): Pick<DraftRun, "draf
     const message = d.message.trim();
     if (message.length < 5 || message.length > 1000) { out("내용 길이가 맞지 않음"); continue; }
     if (VERDICT.test(message)) { out("법적 결론처럼 읽히는 문장"); continue; }
-    const evidence = new Map(liveFindings(ctx, d.target_id).map((f) => [`F:${f.id}`, JSON.stringify(f)]));
+    // The prompt shows the target's own fields next to its findings, so they count as evidence too.
+    const facts = JSON.stringify(ctx.graph.get(d.target_id).props), evidence = new Map(liveFindings(ctx, d.target_id).map((f) => [`F:${f.id}`, `${JSON.stringify(f)} ${facts}`]));
     const g = citationGuard([{ text: message, cites: d.cites }], evidence);
     if (!g.kept.length) { out(g.removed[0]!.why); continue; }
     seen.add(key);

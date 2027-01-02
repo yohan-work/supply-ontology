@@ -50,6 +50,16 @@ describe("chip controls", () => {
     const g = world({ "crm/ownership": (r) => [...r, { child_ref: "CN-QX-3002", parent_name: "x", parent_ref: "DE-RR-1005", parent_country: "DE", pct: "60", status: "KNOWN" }] }).graph;
     expect(ultimateParent(g, "co_C05", rules).gap).toBe("co_CN-QX-3002");
   });
+  it("R-OWN-GAP: ownership nobody collected is a gap, not a pass", () => {
+    const drop = (r: Record<string, string>[]) => r.filter((x) => x.child_ref !== "NL-PN-1009"), blank = patch("child_ref", "NL-PN-1009", { status: "" });
+    for (const edit of [drop, blank]) expect(find(impact(CHIP, { "crm/ownership": edit }), "SO-0018")?.kind).toBe("DATA_GAP");
+  });
+  it("R-OWN-01: uses the stake held on the ship date", () => {
+    const held = (set: Record<string, string>) => find(impact(CHIP, { "crm/ownership": patch("child_ref", "NL-RB-3001", set) }), "SO-0021")?.kind;
+    expect(held({ valid_from: "2027-02-03" })).toBe("LICENSE"); expect(held({ valid_to: "2027-02-04" })).toBe("LICENSE");
+    // The old owner left and no new one is on record, so the parent is unknown rather than clear.
+    expect(held({ valid_to: "2027-02-03" })).toBe("DATA_GAP"); expect(held({ valid_from: "2027-02-04" })).toBe("DATA_GAP");
+  });
   it("R-DEST-USHQ: a US parent lifts the Singapore destination rule", () => { const r = impact(CHIP); expect(out(r, "SO-0011")).toBe("US_PARENT"); expect(find(r, "SO-0010")?.kind).toBe("LICENSE"); });
   it("R-ECCN-INCORP: a server without a controlled chip is excluded", () => { expect(out(impact(CHIP), "SO-0016")).toBe("NO_CONTROLLED_CHIP"); });
   it("R-EAR-SCOPE: every license finding goes to a person", () => { for (const f of impact(CHIP).findings) expect(f.needsHuman.length).toBeGreaterThan(0); });
@@ -60,6 +70,14 @@ describe("list changes", () => {
   it("R-OWN-50: 30% and 25% add up", () => { expect(find(impact(LIST), "co_S07")?.reason).toContain("55%"); });
   it("R-OWN-50: exactly 50% counts and 49% does not", () => {
     const p = (pct: string) => !!find(impact(LIST, { "crm/ownership": patch("parent_ref", "CN-JT-2001", { pct }) }), "co_S07"); expect(p("20")).toBe(true); expect(p("19")).toBe(false);
+  });
+  it("R-OWN-50: a stake that ended before the listing does not count, a later one does", () => {
+    const hit = (set: Record<string, string>) => !!find(impact(LIST, { "crm/ownership": patch("parent_ref", "CN-JT-2001", set) }), "co_S07");
+    expect(hit({ valid_to: "2027-01-01" })).toBe(false); expect(hit({ valid_to: "2027-01-02" })).toBe(true); expect(hit({ valid_from: "2027-03-01" })).toBe(true);
+  });
+  it("R-OWN-GAP: says when the 50% test could not be done", () => {
+    const r = impact(LIST); for (const id of ["PO-0001", "SO-0018"]) expect(out(r, id)).toBe("OWNERSHIP_UNKNOWN");
+    expect(r.exclusions.find((x) => x.orderId === "SO-0018")?.reason).toContain("Poldervaart"); expect(out(r, "SO-0001")).toBe("NO_LISTED_PARTY");
   });
   it("lists open orders with a listed supplier", () => { const r = impact(LIST); expect(find(r, "PO-0003")).toBeDefined(); expect(find(r, "PO-0005")).toBeUndefined(); });
 });

@@ -1,11 +1,12 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import type { AgentAnswer, ImpactSummary } from "../src/agent/agent.ts";
 import { citationGuard } from "../src/agent/guard.ts";
 import { runTool, type World } from "../src/agent/tools.ts";
 import { activeAt } from "../src/ontology/graph.ts";
 import { parseCsv } from "../src/ontology/csv.ts";
 import { ReviewSchema } from "../src/ontology/types.ts";
-import { loadSources } from "../src/parse/knowledge.ts";
+import { loadSources, readSourceText } from "../src/parse/knowledge.ts";
 import { locateQuote } from "../src/parse/quotes.ts";
 import { normalize, screen } from "../src/screening/match.ts";
 import { layoutPaths } from "../src/ui/layout-graph.ts";
@@ -45,10 +46,26 @@ describe("citation guard", () => {
     const g = citationGuard([{ text: "맞음 $59,400", cites: ["F:1"] }, { text: "인용 없음", cites: [] }, { text: "모르는 근거", cites: ["F:2"] }, { text: "틀린 금액 $9,400", cites: ["F:1"] }], seen);
     expect(g.kept).toHaveLength(1); expect(g.removed).toHaveLength(3);
   });
+  const facts = new Map([["F:a", '{"reason":"정련동 15% 대상. 추정 통관일 2027-01-05.","estimate_usd":59400}'], ["F:b", '{"estimate_usd":186000}'], ["S:c", '{"rate":0.25,"quote":"at least 15 percent","pct":80}']]);
+  const keeps = (text: string, ...cites: string[]) => citationGuard([{ text, cites }], facts).kept.length === 1;
+  it("drops a wrong percentage, date or amount", () => {
+    for (const t of ["세율은 99%예요.", "세율은 5%예요.", "세율은 1.5%예요.", "통관일은 2030-12-31이에요.", "통관일은 2027년 1월 6일이에요.", "1월 6일에 통관해요.", "추정액은 9400 USD예요."]) expect(keeps(t, "F:a"), t).toBe(false);
+  });
+  it("accepts the same value in another notation", () => {
+    for (const t of ["세율은 15%예요.", "통관일은 2027년 1월 5일이에요.", "1월 5일에 통관해요.", "추정액은 $59,400이에요.", "추정액은 59400달러예요."]) expect(keeps(t, "F:a"), t).toBe(true);
+    for (const t of ["세율은 25%예요.", "동 무게 15% 이상이에요.", "지분은 80%예요."]) expect(keeps(t, "S:c"), t).toBe(true);
+  });
+  it("looks only at the records the sentence cites", () => { expect(keeps("추정액은 $186,000이에요.", "F:a")).toBe(false); expect(keeps("추정액은 $186,000이에요.", "F:a", "F:b")).toBe(true); });
 });
 describe("agent tools", () => {
   const r = impact("chg_ai_chip_2026_11"), w: World = { graph: world().graph, changes, findings: r.findings, exclusions: r.exclusions, sources: loadSources(), rules, sourceText: () => "abc" };
   it("registers what it returns as evidence", () => { const seen = new Map<string, string>(); runTool(w, { tool: "get_findings", id: "SO-0012" }, seen); expect([...seen.keys()].some((k) => k.startsWith("F:"))).toBe(true); expect(seen.has("R:R-OWN-01")).toBe(true); });
+  it("recorded answers and summaries pass the guard as it is now", () => {
+    const all = changes.filter((c) => c.kind !== "WATCH").map((c) => impact(c.id)), full: World = { ...w, findings: all.flatMap((x) => x.findings), exclusions: all.flatMap((x) => x.exclusions), sourceText: (id) => { try { return readSourceText(id); } catch { return null; } } };
+    const read = <T,>(f: string) => JSON.parse(readFileSync(`fixtures/agent/${f}.json`, "utf8")) as T;
+    for (const q of read<AgentAnswer[]>("qa")) { const seen = new Map<string, string>(); for (const c of q.steps.flatMap((s) => s.calls)) runTool(full, c, seen); expect(citationGuard(q.sentences, seen).removed, q.question).toEqual([]); }
+    for (const s of read<ImpactSummary[]>("summaries")) { const seen = new Map<string, string>(); for (const tool of ["get_change", "get_findings", "get_exclusions"]) runTool(full, { tool, change_id: s.changeId }, seen); expect(citationGuard([...s.whatChanged, ...s.impact, ...s.nextChecks], seen).removed, s.changeId).toEqual([]); }
+  });
   it("has no tool that writes", () => { expect(runTool(w, { tool: "approve", id: "x" }, new Map())).toHaveProperty("error"); });
 });
 it("lays out paths left to right", () => {

@@ -86,7 +86,7 @@ export function runImpact(g: Graph, change: Change, rules: RuleBook): ImpactResu
     const chips = hit(item) ? [[item.id]] : g.bomPaths(item.id, hit);
     if (!chips.length) return skip(o.id, "NO_CONTROLLED_CHIP", `${item.name}에 3A090·4A090 품목이 없음`, ["R-ECCN-INCORP"]);
     const dest = g.get(g.one(o.id, "SHIPS_TO")!), user = g.get(g.one(o.id, "END_USER")!);
-    const own = ultimateParent(g, user.id, rules);
+    const own = ultimateParent(g, user.id, rules, s(o, "ship_date"));
     const hq = (id: string) => g.get(g.one(id, "LOCATED_IN")!);
     const parent = g.get(own.chain.at(-1)!), parentHq = hq(parent.id), userHq = hq(user.id);
     const groups = (c: OntNode) => c.props.groups as string[];
@@ -129,6 +129,9 @@ export function runImpact(g: Graph, change: Change, rules: RuleBook): ImpactResu
 
   function listing() {
     const companies = g.ofType("Company").filter((c) => s(c, "role") !== "SELF");
+    // Stakes that start later still count: missing one would clear a party too early.
+    const since = change.effective_at ?? "";
+    const holders = (id: string) => g.from(id, "OWNED_BY").filter((e) => !e.validTo || e.validTo > since);
     const blocked = new Map<string, { path: string[]; rules: string[]; reason: string }>();
     for (const c of companies) for (const l of change.listed) {
       const r = screen({ name: c.name, address: s(c, "address"), country: s(c, "country") }, l, rules);
@@ -139,7 +142,7 @@ export function runImpact(g: Graph, change: Change, rules: RuleBook): ImpactResu
       grew = false;
       for (const c of companies) {
         if (blocked.has(c.id)) continue;
-        const owners = g.from(c.id, "OWNED_BY").filter((e) => blocked.has(e.to));
+        const owners = holders(c.id).filter((e) => blocked.has(e.to));
         const pct = owners.reduce((a, e) => a + Number(e.props.pct), 0);
         if (owners.length && pct >= rules.num("R-OWN-50", "threshold_pct")) {
           blocked.set(c.id, { path: [...blocked.get(owners[0]!.to)!.path, c.id], rules: ["R-SCR-COMMON", "R-SCR-ADDR", "R-OWN-50"], reason: `등재 대상 ${owners.map((e) => `${g.get(e.to).name} ${e.props.pct}%`).join(" + ")} = 합계 ${pct}% 소유` });
@@ -158,17 +161,34 @@ export function runImpact(g: Graph, change: Change, rules: RuleBook): ImpactResu
         add({ kind: "SCREENING_HIT", affectedId: o.id, affectedType: "Order", title: o.name, reason: `거래 상대 ${josa(g.get(id).name, "이", "가")} 등재 대상과 연결됨. ${b.reason}`, estimateUsd: null, formula: null, payer: null, path: [...b.path, o.id], rules: b.rules, sources: change.source_ids, measureId: null });
       }
     }
-    for (const o of orders) if (!hitOrders.has(o.id)) skip(o.id, "NO_LISTED_PARTY", "거래 상대가 등재 대상과 연결되지 않음", ["R-SCR-COMMON"]);
+    for (const o of orders) {
+      if (hitOrders.has(o.id)) continue;
+      const unknown = [...new Set(["BUYER", "SELLER", "END_USER"].map((t) => g.one(o.id, t)!))].filter((id) => s(g.get(id), "role") !== "SELF").map((id) => openOwnership(id)).find((id) => id !== null);
+      if (unknown) skip(o.id, "OWNERSHIP_UNKNOWN", `거래 상대 이름은 등재 대상과 일치하지 않음. ${g.get(unknown).name}의 지분 정보가 없어 지분 합계 50% 기준은 확인하지 못함`, ["R-SCR-COMMON", "R-OWN-50", "R-OWN-GAP"]);
+      else skip(o.id, "NO_LISTED_PARTY", "거래 상대가 등재 대상과 연결되지 않음", ["R-SCR-COMMON"]);
+    }
+    /** First company in the ownership tree whose owners are not on record, or null when the tree is complete. */
+    function openOwnership(id: string, seen = new Set<string>()): string | null {
+      if (seen.has(id)) return null;
+      seen.add(id);
+      const up = holders(id);
+      if (!ownersKnown(g.get(id), up.length)) return id;
+      for (const e of up) { const gap = openOwnership(e.to, seen); if (gap) return gap; }
+      return null;
+    }
   }
 }
 
-/** Climbs majority ownership. `gap` is the company where ownership data stops. */
-export function ultimateParent(g: Graph, id: string, rules: RuleBook): { chain: string[]; gap: string | null } {
+/** Only a positive record counts as known. Anything else, including a status nobody filled in, is a gap. */
+const ownersKnown = (c: OntNode, owners: number) => c.props.ownership_status === "INDEPENDENT" || (c.props.ownership_status === "KNOWN" && owners > 0);
+
+/** Climbs majority ownership as of a date. `gap` is the company where ownership data stops. */
+export function ultimateParent(g: Graph, id: string, rules: RuleBook, asOf?: string): { chain: string[]; gap: string | null } {
   const limit = rules.num("R-OWN-01", "threshold_pct"), chain = [id];
   for (let i = 0; i < rules.num("R-OWN-01", "max_depth"); i++) {
     const cur = chain.at(-1)!;
-    const up = g.from(cur, "OWNED_BY").find((e) => Number(e.props.pct) > limit);
-    if (!up) return { chain, gap: g.get(cur).props.ownership_status === "UNKNOWN" ? cur : null };
+    const owners = g.from(cur, "OWNED_BY", asOf), up = owners.find((e) => Number(e.props.pct) > limit);
+    if (!up) return { chain, gap: ownersKnown(g.get(cur), owners.length) ? null : cur };
     if (chain.includes(up.to)) return { chain, gap: cur };
     chain.push(up.to);
   }

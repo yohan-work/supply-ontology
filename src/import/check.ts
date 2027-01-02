@@ -10,14 +10,14 @@ import { jaro, normalize, screen } from "../screening/match.ts";
 
 const s = z.string().trim(), req = s.min(1, "값이 필요해요"), opt = s.default("");
 const num = req.refine((v) => Number.isFinite(Number(v)) && Number(v) >= 0, "0 이상의 숫자여야 해요"), numOpt = opt.refine((v) => v === "" || (Number.isFinite(Number(v)) && Number(v) >= 0), "0 이상의 숫자여야 해요");
-const day = req.regex(/^\d{4}-\d{2}-\d{2}$/, "YYYY-MM-DD 형식이어야 해요").refine((v) => { const t = Date.parse(v + "T00:00:00Z"); return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === v; }, "없는 날짜예요"), iso = req.regex(/^[A-Z]{2}$/, "두 글자 국가 코드여야 해요");
+const day = req.regex(/^\d{4}-\d{2}-\d{2}$/, "YYYY-MM-DD 형식이어야 해요").refine((v) => { const t = Date.parse(v + "T00:00:00Z"); return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === v; }, "없는 날짜예요"), dayOpt = z.union([z.literal(""), day]).default(""), iso = req.regex(/^[A-Z]{2}$/, "두 글자 국가 코드여야 해요");
 /** Column contract of each file. The same files the simulated ERP, PLM and CRM export. */
 export const FILES = {
   "erp/partners": { file: "partners.csv", key: "code", required: true, row: z.object({ code: req, name: req, role: z.enum(["SELF", "CUSTOMER", "SUPPLIER"], "SELF, CUSTOMER, SUPPLIER 중 하나여야 해요"), country: iso, registration_no: opt, address: opt }) },
   "plm/items": { file: "items.csv", key: "item_no", required: true, row: z.object({ item_no: req, name: req, kind: z.enum(["PRODUCT", "PART", "MATERIAL"], "PRODUCT, PART, MATERIAL 중 하나여야 해요"), category: opt, hts10: opt, eccn: opt, weight_kg: numOpt, copper_kg: numOpt, unit_cost_usd: numOpt }) },
   "erp/orders": { file: "orders.csv", key: "order_no", required: true, row: z.object({ order_no: req, direction: z.enum(["SALE", "PURCHASE"], "SALE 또는 PURCHASE여야 해요"), buyer: req, seller: req, end_user: req, item_no: req, qty: num, unit_price_usd: num, incoterm: opt, ship_to: iso, ship_date: day, transit_days: num, status: opt }) },
   "plm/bom": { file: "bom.csv", key: null, required: false, row: z.object({ parent: req, child: req, qty: num }) },
-  "crm/ownership": { file: "ownership.csv", key: null, required: false, row: z.object({ child_ref: req, parent_name: opt, parent_ref: opt, parent_country: opt, pct: numOpt, status: opt }) },
+  "crm/ownership": { file: "ownership.csv", key: null, required: false, row: z.object({ child_ref: req, parent_name: opt, parent_ref: opt, parent_country: opt, pct: numOpt, status: opt, valid_from: dayOpt, valid_to: dayOpt }) },
 } as const;
 export type FileKey = keyof typeof FILES;
 export const LIMITS = { bytes: 1_000_000, orders: 1000, partners: 200, items: 2000, other: 5000 };
