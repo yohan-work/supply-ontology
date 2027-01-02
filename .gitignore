@@ -11,3 +11,7 @@ test-results/
 playwright-report/
 .DS_Store
 reports/
+
+# Hand-over files, kept locally
+docs/demo/*.mp4
+docs/demo/yolab-entry.md
