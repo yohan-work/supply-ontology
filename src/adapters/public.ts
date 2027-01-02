@@ -13,8 +13,10 @@ const ALIAS: Record<string, string> = {
   Seycheles: "SC", Seychelles: "SC", "Sint Maarten (the Dutch two-fifths of the island of Saint Martin)": "SX", "South Sudan, Republic of": "SS", "Trinidad and Tobago": "TT", "T\u00fcrkiye": "TR", Turkey: "TR",
 };
 const en = new Intl.DisplayNames(["en"], { type: "region", fallback: "none" }), ko = new Intl.DisplayNames(["ko"], { type: "region", fallback: "none" });
+/** Withdrawn codes share a name with their successor: DD is also "Germany". Keep only the current code. */
+const current = (c: string) => new Intl.Locale(`und-${c}`).region ?? c;
 const ISO = new Map<string, string>();
-for (let a = 65; a < 91; a++) for (let b = 65; b < 91; b++) { const c = String.fromCharCode(a, b), n = en.of(c); if (n && !ISO.has(n)) ISO.set(n, c); }
+for (let a = 65; a < 91; a++) for (let b = 65; b < 91; b++) { const c = String.fromCharCode(a, b), n = en.of(c); if (n && !ISO.has(n)) ISO.set(n, current(c)); }
 export const isoOf = (name: string): string | null => { const n = name.replace(/\u2019/g, "'").trim(); return ALIAS[n] ?? ISO.get(n) ?? null; };
 
 const LISTS_OF_ORGS = /^(Entity List|Unverified List|Military End User)/;
